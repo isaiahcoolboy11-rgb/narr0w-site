@@ -11,17 +11,9 @@ Static marketing and legal site for NARR0W. Deploys as a free Render Static Site
 
 Clean URLs are directories with `index.html`.
 
-## Before this goes live
+## Legal details
 
-Replace every highlighted placeholder (the effective date is set to December 1, 2026):
-
-- `[LEGAL NAME]`
-- `[STATE]`
-- `[MAILING ADDRESS]`
-- `[CONTACT EMAIL]`
-- `[RETENTION]` (how long usage and diagnostic events are kept)
-
-Do not invent these. Leave them until they are filled in.
+Effective date is December 1, 2026. Operator: Isaiah Howard. Contact: support@narr0wapp.com. Usage and diagnostic events are kept for 12 months, then deleted. These Terms are governed by the laws of the United States and the state in which Isaiah Howard resides.
 
 ## Host
 
