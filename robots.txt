@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://narr0wapp.com/sitemap.xml
