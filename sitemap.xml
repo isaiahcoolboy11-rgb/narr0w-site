@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://narr0wapp.com/</loc>
-  </url>
-  <url>
-    <loc>https://narr0wapp.com/privacy</loc>
-  </url>
-  <url>
-    <loc>https://narr0wapp.com/terms</loc>
-  </url>
-  <url>
-    <loc>https://narr0wapp.com/support</loc>
-  </url>
+  <url><loc>https://narr0wapp.com/</loc></url>
+  <url><loc>https://narr0wapp.com/shop/</loc></url>
+  <url><loc>https://narr0wapp.com/founder/</loc></url>
+  <url><loc>https://narr0wapp.com/privacy</loc></url>
+  <url><loc>https://narr0wapp.com/terms</loc></url>
+  <url><loc>https://narr0wapp.com/support</loc></url>
 </urlset>

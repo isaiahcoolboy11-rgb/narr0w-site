@@ -1,898 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>NARR0W</title>
-  <meta name="description" content="Your Bible keeps losing to your phone. NARR0W is its leverage.">
-  <meta name="theme-color" content="#000000">
-  <link rel="canonical" href="https://narr0wapp.com/">
-  <meta property="og:site_name" content="NARR0W">
-  <meta property="og:title" content="NARR0W">
-  <meta property="og:description" content="Your Bible keeps losing to your phone. NARR0W is its leverage.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://narr0wapp.com/">
-  <meta property="og:image" content="https://narr0wapp.com/assets/img/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="NARR0W">
-  <meta name="twitter:description" content="Your Bible keeps losing to your phone. NARR0W is its leverage.">
-  <meta name="twitter:image" content="https://narr0wapp.com/assets/img/og.png">
-  <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <style>
-@font-face {
-  font-family: Inter;
-  src: url("/assets/fonts/inter-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-:root {
-  --bg: #000;
-  --text: #f5f5f7;
-  --secondary: #8a8a94;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --ease-out: ease-out;
-  --reveal: 400ms;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  background: var(--bg);
-  color: var(--text);
-  color-scheme: dark;
-  font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-body {
-  margin: 0;
-  min-height: 100svh;
-  background: var(--bg);
-  color: var(--text);
-  display: flex;
-  flex-direction: column;
-}
-
-.page-404 main {
-  flex: 1 0 auto;
-  display: flex;
-  flex-direction: column;
-}
-
-a {
-  color: var(--text);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  text-decoration-color: transparent;
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
-}
-
-a:hover {
-  text-decoration-color: currentColor;
-}
-
-a:focus-visible {
-  outline: 1px solid var(--secondary);
-  outline-offset: 4px;
-}
-
-.skip {
-  position: absolute;
-  left: 1rem;
-  top: -4rem;
-  background: #111;
-  color: var(--text);
-  padding: 0.5rem 0.8rem;
-  z-index: 20;
-}
-
-.skip:focus {
-  top: 1rem;
-}
-
-/* Header (inner pages only)
-   -------------------------------------------------- */
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.1rem 1.5rem;
-  position: sticky;
-  top: 0;
-  background: var(--bg);
-  z-index: 5;
-  border-bottom: 1px solid transparent;
-}
-
-.logo {
-  display: block;
-  width: min(9.25rem, 42vw);
-  line-height: 0;
-  text-decoration: none;
-}
-
-.logo img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.nav {
-  display: flex;
-  gap: 1.25rem;
-  align-items: center;
-}
-
-.nav a {
-  color: var(--secondary);
-  text-decoration: none;
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.nav a:hover,
-.nav a[aria-current="page"] {
-  color: var(--text);
-}
-
-/* Hero
-   -------------------------------------------------- */
-.hero {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding:
-    max(4.5rem, env(safe-area-inset-top))
-    1.25rem
-    max(2.75rem, env(safe-area-inset-bottom));
-}
-
-.wm {
-  position: relative;
-  width: min(88vw, 64rem);
-  line-height: 0;
-  overflow: hidden;
-  isolation: isolate;
-  animation: reveal 700ms cubic-bezier(0.2, 0.7, 0, 1) both;
-}
-
-.wordmark {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* 2px vertical slit centered on the 0 (71.467% of the mark), then full width */
-@keyframes reveal {
-  from {
-    clip-path: inset(0 calc(28.533% - 1px) 0 calc(71.467% - 1px));
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-.sheen {
-  position: absolute;
-  top: -40%;
-  bottom: -40%;
-  left: 0;
-  width: 14%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.04) 28%,
-    rgba(255, 255, 255, 0.72) 50%,
-    rgba(255, 255, 255, 0.04) 72%,
-    transparent 100%
-  );
-  transform: translateX(-160%) rotate(20deg);
-  transform-origin: center;
-  mix-blend-mode: screen;
-  pointer-events: none;
-  opacity: 0;
-  animation: sheen 600ms ease-in-out 500ms 1 both;
-}
-
-@keyframes sheen {
-  0% {
-    transform: translateX(-160%) rotate(20deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(780%) rotate(20deg);
-    opacity: 0;
-  }
-}
-
-.wordmark .cross {
-  animation: glint 280ms ease-in-out 1000ms 1 both;
-}
-
-@keyframes glint {
-  0%,
-  100% {
-    filter: brightness(1);
-  }
-  40% {
-    filter: brightness(2.15);
-  }
-}
-
-.verse {
-  margin: 1.7rem 0 0;
-  color: #8a8a94;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-indent: 0.32em;
-  text-transform: uppercase;
-  line-height: 1.7;
-}
-
-.verse .ref {
-  white-space: nowrap;
-}
-
-.hero-fade {
-  animation: rise 400ms ease-out 1100ms both;
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.hero .store {
-  margin-top: 2.15rem;
-}
-
-/* App Store button
-   -------------------------------------------------- */
-.store {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.65rem 1.15rem 0.65rem 0.95rem;
-  border: 1px solid var(--hairline);
-  border-radius: 0.7rem;
-  color: var(--text);
-  text-decoration: none;
-  background: transparent;
-  letter-spacing: 0;
-}
-
-.store:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-  text-decoration: none;
-}
-
-.store svg {
-  width: 1.55rem;
-  height: 1.55rem;
-  display: block;
-  flex: none;
-}
-
-.store .store-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.1;
-  text-align: left;
-}
-
-.store small {
-  font-size: 0.58rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--secondary);
-}
-
-.store strong {
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-/* Sections
-   -------------------------------------------------- */
-.section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 5.5rem 1.5rem;
-}
-
-.section-screen {
-  min-height: 100svh;
-}
-
-.one-liner {
-  margin: 0;
-  text-align: center;
-  max-width: 20em;
-  font-size: clamp(1.55rem, 4.2vw, 2.2rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  color: var(--text);
-}
-
-.one-liner .line {
-  display: block;
-}
-
-/* Device
-   -------------------------------------------------- */
-.device {
-  position: relative;
-  width: min(22.5rem, 72vw);
-  margin: 0 auto;
-}
-
-.device-light {
-  position: absolute;
-  left: 50%;
-  top: -22%;
-  width: 90%;
-  height: 46%;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 255, 255, 0.2) 0%,
-    rgba(255, 255, 255, 0.05) 38%,
-    transparent 70%
-  );
-  filter: blur(18px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.device-body {
-  position: relative;
-  z-index: 1;
-  background: #070707;
-  border-radius: 2.55rem;
-  padding: 0.58rem;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 0 0 1px var(--hairline),
-    0 28px 70px rgba(0, 0, 0, 0.7);
-}
-
-.device-screen {
-  border-radius: 2.05rem;
-  overflow: hidden;
-  background: #000;
-  line-height: 0;
-}
-
-.device-screen img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* Beats
-   -------------------------------------------------- */
-.beats {
-  width: min(28rem, 100%);
-  display: flex;
-  flex-direction: column;
-  gap: 3.4rem;
-}
-
-.beat h2 {
-  margin: 0 0 0.55rem;
-  color: var(--secondary);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.beat p {
-  margin: 0;
-  color: var(--text);
-  font-size: 1.15rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.45;
-}
-
-.close-block {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-}
-
-.close-block .closing {
-  flex: 1 1 auto;
-  min-height: 0;
-  gap: 3.75rem;
-  padding-bottom: 2.5rem;
-}
-
-.cta {
-  min-height: auto;
-  padding: 0;
-  text-align: center;
-}
-
-.cta-note {
-  margin: 1.15rem 0 0;
-  color: var(--secondary);
-  font-size: 17px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-/* Footer
-   -------------------------------------------------- */
-.site-footer {
-  padding: 1.7rem 1.5rem max(2.2rem, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--hairline);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  color: var(--secondary);
-  font-size: 0.82rem;
-  letter-spacing: -0.01em;
-}
-
-.site-footer nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.15rem;
-}
-
-.site-footer a {
-  color: var(--secondary);
-  text-decoration: none;
-}
-
-.site-footer .brand {
-  color: var(--secondary);
-  text-decoration: none;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.site-footer a:hover {
-  color: var(--text);
-}
-
-/* Legal + support
-   -------------------------------------------------- */
-.legal,
-.support {
-  width: min(36rem, calc(100% - 2.5rem));
-  margin: 0 auto;
-  padding: 4.5rem 0 5.5rem;
-}
-
-.legal h1,
-.support h1,
-.lost h1 {
-  margin: 0 0 0.65rem;
-  font-size: clamp(1.85rem, 5vw, 2.4rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: var(--text);
-}
-
-.lede,
-.effective {
-  margin: 0 0 2.4rem;
-  color: var(--secondary);
-  font-size: 17px;
-}
-
-.legal h2,
-.support h2 {
-  margin: 2.4rem 0 0.7rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-.legal p,
-.support p,
-.legal li,
-.support li,
-.legal dd {
-  color: var(--text);
-  font-size: 17px;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-}
-
-.legal p,
-.support p {
-  margin: 0 0 1rem;
-}
-
-.legal ul,
-.support ul {
-  margin: 0 0 1rem;
-  padding: 0 0 0 1.15rem;
-}
-
-.legal li,
-.support li {
-  margin: 0 0 0.4rem;
-}
-
-.collect {
-  margin: 0 0 1rem;
-}
-
-.collect div {
-  margin: 0 0 1.1rem;
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.collect div:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.collect dt {
-  margin: 0 0 0.2rem;
-  color: var(--text);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.collect dd {
-  margin: 0;
-  color: var(--secondary);
-}
-
-.ph {
-  display: inline;
-  padding: 0.02em 0.28em;
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
-  border-bottom: 1px dashed var(--secondary);
-}
-
-.faq {
-  margin: 1.4rem 0 0;
-}
-
-.faq h2 {
-  margin: 0 0 0.55rem;
-}
-
-.faq section {
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--hairline);
-}
-
-.faq section:last-child {
-  border-bottom: 1px solid var(--hairline);
-}
-
-.lost {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 4rem 1.5rem 3rem;
-}
-
-.lost p {
-  margin: 0;
-  color: var(--secondary);
-}
-
-/* Scroll reveal (IO adds .in)
-   -------------------------------------------------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity var(--reveal) var(--ease-out), transform var(--reveal) var(--ease-out);
-}
-
-.reveal.in {
-  opacity: 1;
-  transform: none;
-}
-
-@media (scripting: none) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Shot helpers (used only when taking screenshots)
-   -------------------------------------------------- */
-/* Mid-open slit centered on the 0 (about 22% of the mark wide). */
-[data-shot="mid"] .wm {
-  animation: none !important;
-  clip-path: inset(0 14.533% 0 57.467%);
-}
-
-[data-shot="mid"] .sheen,
-[data-shot="mid"] .wordmark .cross,
-[data-shot="mid"] .hero-fade {
-  animation: none !important;
-}
-
-[data-shot="mid"] .sheen {
-  opacity: 0;
-}
-
-[data-shot="mid"] .hero-fade {
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-[data-shot="done"] .wm,
-[data-shot="done"] .sheen,
-[data-shot="done"] .wordmark .cross,
-[data-shot="done"] .hero-fade {
-  animation: none !important;
-}
-
-[data-shot="done"] .wm {
-  clip-path: inset(0 0 0 0);
-}
-
-[data-shot="done"] .sheen {
-  display: none;
-}
-
-[data-shot="done"] .hero-fade,
-[data-shot="done"] .reveal {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wm,
-  .sheen,
-  .wordmark .cross,
-  .hero-fade {
-    animation: none !important;
-  }
-
-  .wm {
-    clip-path: none;
-  }
-
-  .sheen {
-    display: none;
-  }
-
-  .hero-fade,
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-@media (max-width: 720px) {
-  .logo {
-    width: min(7.5rem, 38vw);
-  }
-
-  .verse {
-    letter-spacing: 0.28em;
-    text-indent: 0;
-    max-width: 20rem;
-  }
-
-  .verse .dot {
-    display: none;
-  }
-
-  .verse .ref {
-    display: block;
-    margin-top: 0.55em;
-    letter-spacing: 0.32em;
-  }
-
-  .section {
-    padding: 4.5rem 1.35rem;
-  }
-
-  .site-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.9rem;
-  }
-
-  .cta {
-    padding-bottom: 4.5rem;
-  }
-
-  .beats {
-    gap: 2.8rem;
-  }
-}
-
-@media (min-width: 721px) {
-  br.only-phone {
-    display: none;
-  }
-}
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NARR0W: Find the narrow way</title>
+<meta name="description" content="A week free. Borrow the book that is changing 2+ billion lives. NARR0W is not a bible app. It is a sanctuary for a bombarded generation.">
+<meta name="theme-color" content="#0f0c09">
+<link rel="canonical" href="https://narr0wapp.com/">
+<meta property="og:site_name" content="NARR0W">
+<meta property="og:title" content="NARR0W: Find the narrow way">
+<meta property="og:description" content="A week free. Borrow the book that is changing 2+ billion lives. NARR0W is not a bible app. It is a sanctuary for a bombarded generation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://narr0wapp.com/">
+<meta property="og:image" content="https://narr0wapp.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NARR0W: Find the narrow way">
+<meta name="twitter:description" content="A week free. Borrow the book that is changing 2+ billion lives. NARR0W is not a bible app. It is a sanctuary for a bombarded generation.">
+<meta name="twitter:image" content="https://narr0wapp.com/assets/img/og.png">
+<meta name="apple-itunes-app" content="app-id=6761238293">
+<link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<script>try{if(sessionStorage.getItem("narrIntro")){document.documentElement.classList.add("seen")}else{sessionStorage.setItem("narrIntro","1")}}catch(e){}</script>
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/img/exodus-560.avif 560w, /assets/img/exodus-1000.avif 1000w" imagesizes="(min-width:900px) 42vw, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/v2.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
-<body class="page-home">
-  <a class="skip" href="#content">Skip to content</a>
+<body class="home">
+<div class="intro" aria-hidden="true"><i class="half l"></i><i class="half r"></i><i class="slit"></i></div>
+<a class="skip" href="#manifesto">Skip to content</a>
+<main>
+<header class="hero">
+<div class="art"><picture><source type="image/avif" srcset="/assets/img/exodus-560.avif 560w, /assets/img/exodus-1000.avif 1000w" sizes="(min-width:900px) 42vw, 100vw"><source type="image/webp" srcset="/assets/img/exodus-560.webp 560w, /assets/img/exodus-1000.webp 1000w" sizes="(min-width:900px) 42vw, 100vw"><img src="/assets/img/exodus-1000.webp" width="1000" height="1396" alt="Oil painting of a small group walking a narrow path between two towering walls of sea, toward a gold light." fetchpriority="high" decoding="async"></picture></div>
+<div class="bar home"><p class="label eyebrow fade d1">Because narrow is the gate<span class="dot">&middot;</span>Matthew 7:14</p><nav class="nav" aria-label="Primary"><a href="/shop/">Shop</a><a href="/#app">The App</a><a href="/founder/">Founder</a></nav></div>
+<div class="hero-mid">
+<h1 class="hero-h"><span class="find fade d2">Find</span><span class="wm fade d3"><img src="/assets/img/wordmark.svg" width="7480" height="1895" alt="NARR0W"><i aria-hidden="true"></i></span></h1>
+</div>
+<div class="hero-foot fade d4">
+<p class="offer"><em>A week free.</em> Borrow the book that is changing 2+ billion lives.</p>
+<div class="hero-actions"><a class="store" href="https://apps.apple.com/app/id6761238293" data-cta="hero"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a></div>
+</div>
+<a class="cue fade d5" href="#manifesto" aria-label="Scroll down"><span>Scroll</span><i aria-hidden="true"></i></a>
+</header>
 
-  <main>
-    <section class="hero" aria-label="NARR0W">
-      <div class="wm">
-<svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7480.05 1895.42" fill="none" role="img" aria-label="NARR0W">
-  <title>NARR0W</title>
-  <defs>
-    <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1895.42">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="16%" stop-color="#f5f5f7"/>
-      <stop offset="40%" stop-color="#c6c6ce"/>
-      <stop offset="55%" stop-color="#ececf0"/>
-      <stop offset="78%" stop-color="#b0b0b8"/>
-      <stop offset="100%" stop-color="#8a8a94"/>
-    </linearGradient>
-  </defs>
-  <g class="letters" transform="translate(65.36 1747.71) scale(1 -1)" fill="url(#silver)">
-    <path d="M92.900390625 0.0V1600.0H422.8372395833333L527.3567708333333 1091.7200520833333L650.2571614583333 191.7578125H698.8170572916666L659.1575520833333 974.2018229166666L642.8977864583333 1600.0H852.9153645833333V0.0H507.8587239583333L398.1790364583333 548.9407552083334L299.83854166666663 1409.3821614583333H248.138671875L284.658203125 606.259765625L302.0579427083333 0.0Z"/>
-    <path d="M1338.0403645833333 0.0 1534.2395833333333 1600.0H1894.0061848958333L2090.205403645833 0.0H1868.6380208333333L1830.7679036458333 399.3619791666667H1597.4778645833333L1559.6077473958333 0.0ZM1617.7376302083335 591.1197916666666H1810.5081380208333L1776.658203125 942.9697265625L1742.337890625 1408.2421875H1686.337890625L1652.017578125 942.5397135416666Z"/>
-    <path d="M2574.900390625 0.0V1600.0H2889.5182291666665Q3069.226888020833 1600.0 3149.59130859375 1524.7654622395835Q3229.9557291666665 1449.5309244791667 3236.095703125 1275.7919921875Q3238.9557291666665 1203.021484375 3239.670735677083 1142.31591796875Q3240.3857421875 1081.6103515625 3239.670735677083 1023.2698567708333Q3238.9557291666665 964.9293619791666 3236.095703125 899.8990885416666Q3232.525716145833 786.6695963541666 3197.3258463541665 716.35498046875Q3162.1259765625 646.0403645833334 3088.15625 611.9306640625L3262.8258463541665 0.0H3032.978515625L2883.55859375 575.6910807291666H2791.0478515625V0.0ZM2791.0478515625 767.4488932291666H2888.658203125Q2954.23828125 767.4488932291666 2985.59326171875 797.9539388020833Q3016.9482421875 828.458984375 3019.9482421875 889.0592447916666Q3022.9482421875 953.1097005208334 3023.9482421875 1020.5851236979167Q3024.9482421875 1088.060546875 3023.9482421875 1155.3209635416665Q3022.9482421875 1222.5813802083333 3019.9482421875 1286.6318359375Q3016.9482421875 1347.8020833333333 2985.808268229167 1378.0221354166665Q2954.6682942708335 1408.2421875 2889.5182291666665 1408.2421875H2791.0478515625Z"/>
-    <path d="M3759.900390625 0.0V1600.0H4074.5182291666665Q4254.226888020833 1600.0 4334.59130859375 1524.7654622395835Q4414.955729166667 1449.5309244791667 4421.095703125 1275.7919921875Q4423.955729166667 1203.021484375 4424.670735677084 1142.31591796875Q4425.3857421875 1081.6103515625 4424.670735677084 1023.2698567708333Q4423.955729166667 964.9293619791666 4421.095703125 899.8990885416666Q4417.525716145833 786.6695963541666 4382.325846354166 716.35498046875Q4347.1259765625 646.0403645833334 4273.15625 611.9306640625L4447.825846354167 0.0H4217.978515625L4068.55859375 575.6910807291666H3976.0478515625V0.0ZM3976.0478515625 767.4488932291666H4073.658203125Q4139.23828125 767.4488932291666 4170.59326171875 797.9539388020833Q4201.9482421875 828.458984375 4204.9482421875 889.0592447916666Q4207.9482421875 953.1097005208334 4208.9482421875 1020.5851236979167Q4209.9482421875 1088.060546875 4208.9482421875 1155.3209635416665Q4207.9482421875 1222.5813802083333 4204.9482421875 1286.6318359375Q4201.9482421875 1347.8020833333333 4170.808268229166 1378.0221354166665Q4139.668294270833 1408.2421875 4074.5182291666665 1408.2421875H3976.0478515625Z"/>
-    <path d="M5280.057942708333 -16.989908854166664Q5100.479166666667 -16.989908854166664 5020.899739583334 59.66959635416667Q4941.3203125 136.3291015625 4937.6103515625 313.6279296875Q4935.180338541667 434.4186197916667 4933.96533203125 556.1140950520834Q4932.750325520833 677.8095703125 4932.750325520833 800.35498046875Q4932.750325520833 922.900390625 4933.96533203125 1044.5958658854165Q4935.180338541667 1166.2913411458333 4937.6103515625 1287.08203125Q4941.3203125 1464.2408854166667 5020.899739583334 1540.6153971354167Q5100.479166666667 1616.9899088541667 5280.057942708333 1616.9899088541667Q5460.206705729167 1616.9899088541667 5538.576171875 1540.6153971354167Q5616.945638020833 1464.2408854166667 5621.365559895833 1287.08203125Q5624.505533854167 1165.1513671875 5626.29052734375 1043.2408854166667Q5628.075520833333 921.3304036458334 5628.075520833333 799.2849934895834Q5628.075520833333 677.2395833333334 5626.29052734375 555.8291015625Q5624.505533854167 434.4186197916667 5621.365559895833 313.6279296875Q5616.945638020833 136.3291015625 5538.576171875 59.66959635416667Q5460.206705729167 -16.989908854166664 5280.057942708333 -16.989908854166664ZM5280.057942708333 161.64811197916666Q5344.218098958333 161.64811197916666 5374.218098958333 189.22314453125Q5404.218098958333 216.79817708333331 5405.218098958333 275.6884765625Q5409.7880859375 400.47916666666663 5411.573079427084 533.6595052083333Q5413.358072916667 666.83984375 5413.358072916667 802.7200520833333Q5413.358072916667 938.6002604166666 5411.358072916667 1070.70556640625Q5409.358072916667 1202.8108723958333 5405.218098958333 1325.021484375Q5404.218098958333 1383.7718098958333 5373.648111979166 1411.27685546875Q5343.078125 1438.7819010416667 5280.057942708333 1438.7819010416667Q5217.4677734375 1438.7819010416667 5186.61279296875 1411.27685546875Q5155.7578125 1383.7718098958333 5153.7578125 1325.021484375Q5149.7578125 1202.8108723958333 5147.472819010416 1070.70556640625Q5145.187825520833 938.6002604166666 5145.40283203125 802.7200520833333Q5145.617838541667 666.83984375 5147.90283203125 533.6595052083333Q5150.187825520833 400.47916666666663 5153.7578125 275.6884765625Q5155.7578125 216.79817708333331 5186.61279296875 189.22314453125Q5217.4677734375 161.64811197916666 5280.057942708333 161.64811197916666Z"/>
-    <path d="M6247.979817708333 0.0 6117.48046875 1600.0H6335.197916666667L6378.59765625 933.3619791666667L6415.477864583333 191.7578125H6464.317708333333L6483.538411458333 933.3619791666667L6580.537109375 1590.0H6886.704752604167L6984.5634765625 933.3619791666667L7001.634114583333 191.7578125H7050.473958333333L7088.214192708333 933.3619791666667L7132.473958333333 1600.0H7349.331380208333L7217.972005208333 0.0H6852.67578125L6793.296223958333 485.5611979166667L6758.975911458333 1404.8020833333333H6707.8359375L6672.655598958333 485.5611979166667L6613.276041666667 0.0Z"/>
-  </g>
-  <g class="cross" fill="url(#silver)">
-    <rect class="cross-v" x="5321.44" y="457.51" width="48.67" height="1029.41"/>
-    <rect class="cross-h" x="5164.99" y="808.99" width="361.57" height="48.67"/>
-  </g>
-</svg>
+<section class="manifesto" id="manifesto">
+<div class="wrap"><div class="grid">
+<div class="head">
+<p class="label">The manifesto</p>
+<p class="big"><span>not a bible app.</span><span class="two">a sanctuary for a bombarded generation.</span></p>
+</div>
+<div class="lines reveal">
+<p>Everything is loud.</p>
+<p>Everything wants you.</p>
+<p class="gold">NARR0W is where you stop.</p>
+</div>
+<p class="lede reveal">A community of youth who want the narrow way, and the history of the men and women who walked it, and how.</p>
+</div></div>
+</section>
 
-        <span class="sheen" aria-hidden="true"></span>
-      </div>
-      <p class="verse hero-fade">Because narrow is the gate <span class="dot" aria-hidden="true">·</span> <span class="ref">Matthew 7:14</span></p>
-      <div class="hero-fade">
-        <a class="store" href="https://apps.apple.com/app/id6761238293">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-        </svg>
-        <span class="store-copy">
-          <small>Download on the</small>
-          <strong>App Store</strong>
-        </span>
-      </a>
-      </div>
-    </section>
+<section class="app" id="app" aria-label="The app">
+<div class="wrap app-grid">
+<div class="phone reveal"><div class="screen"><picture><source type="image/avif" srcset="/assets/img/reader.avif"><source type="image/webp" srcset="/assets/img/reader.webp"><img src="/assets/img/reader.webp" width="621" height="1344" alt="The NARR0W reader on iPhone: Mark 10, in gold type on black." loading="lazy" decoding="async"></picture></div></div>
+<div class="acopy reveal">
+<p class="label">The app</p>
+<h2>The whole Bible, <em>made quiet.</em></h2>
+<p class="sub">Gold type on black. No feed, no noise, no homework. Just the book, and a week to borrow it free.</p>
+<div class="actions"><a class="store" href="https://apps.apple.com/app/id6761238293" data-cta="app"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a></div>
+</div>
+</div>
+</section>
 
-    <section id="content" class="section section-screen" aria-label="The one line">
-      <p class="one-liner reveal"><span class="line">Your Bible keeps <br class="only-phone">losing to your phone.</span><span class="line">NARR0W is its leverage.</span></p>
-    </section>
+<section class="inside" aria-label="What is inside">
+<div class="wrap">
+<div class="apphead reveal"><p class="label">What&rsquo;s inside</p></div>
+<article class="offer-row reveal">
+<div class="frame"><picture><source type="image/avif" srcset="/assets/img/genesis-560.avif 560w, /assets/img/genesis-1000.avif 1000w" sizes="(min-width:900px) 40vw, 100vw"><source type="image/webp" srcset="/assets/img/genesis-560.webp 560w, /assets/img/genesis-1000.webp 1000w" sizes="(min-width:900px) 40vw, 100vw"><img src="/assets/img/genesis-1000.webp" width="1000" height="1431" alt="Oil painting of a robed figure seen from behind, standing in luminous gold clouds above dark waters." loading="lazy" decoding="async" style="object-position:50% 40%"></picture></div>
+<div class="copy"><span class="num">01</span><h2><em>1,000+</em> rich verse breakdowns.</h2><p>Open any verse and see what is behind it.</p></div>
+</article>
+<article class="offer-row reveal">
+<div class="frame"><picture><source type="image/avif" srcset="/assets/img/revelation-560.avif 560w, /assets/img/revelation-1000.avif 1000w" sizes="(min-width:900px) 40vw, 100vw"><source type="image/webp" srcset="/assets/img/revelation-560.webp 560w, /assets/img/revelation-1000.webp 1000w" sizes="(min-width:900px) 40vw, 100vw"><img src="/assets/img/revelation-1000.webp" width="1000" height="1186" alt="Oil painting of a vast figure in storm light reaching toward a green and golden land below." loading="lazy" decoding="async" style="object-position:50% 50%"></picture></div>
+<div class="copy"><span class="num">02</span><h2>A reader with <em>nothing in the way.</em></h2><p>Clean type. Nothing between you and the page.</p></div>
+</article>
+<article class="offer-row reveal">
+<div class="frame"><picture><source type="image/avif" srcset="/assets/img/psalms-560.avif 560w, /assets/img/psalms-1000.avif 1000w" sizes="(min-width:900px) 40vw, 100vw"><source type="image/webp" srcset="/assets/img/psalms-560.webp 560w, /assets/img/psalms-1000.webp 1000w" sizes="(min-width:900px) 40vw, 100vw"><img src="/assets/img/psalms-1000.webp" width="1000" height="984" alt="Oil painting of a harpist on a rocky peak, looking out over mountains under a gold storm sky." loading="lazy" decoding="async" style="object-position:30% 50%"></picture></div>
+<div class="copy"><span class="num">03</span><h2>The Bible that <em>reads for you.</em></h2><p>The text, read aloud, so you can listen when you cannot look.</p><span class="soon">Coming soon</span></div>
+</article>
+</div>
+</section>
 
-    <section class="section section-screen" aria-label="The app">
-      <figure class="device reveal">
-        <div class="device-light" aria-hidden="true"></div>
-        <div class="device-body">
-          <div class="device-screen">
-            <picture>
-              <source srcset="/assets/img/reader.avif" type="image/avif">
-              <source srcset="/assets/img/reader.webp" type="image/webp">
-              <img src="/assets/img/reader.png" width="621" height="1344" alt="The NARR0W reader, mid-chapter." loading="lazy">
-            </picture>
-          </div>
-        </div>
-      </figure>
-    </section>
+<section class="circle" aria-label="Circle of Five">
+<div class="cbg" aria-hidden="true"><picture><source type="image/avif" srcset="/assets/img/supper-560.avif 560w, /assets/img/supper-1000.avif 1000w" sizes="100vw"><source type="image/webp" srcset="/assets/img/supper-560.webp 560w, /assets/img/supper-1000.webp 1000w" sizes="100vw"><img src="/assets/img/supper-1000.webp" width="1000" height="1778" alt="" loading="lazy" decoding="async" style="object-position:50% 35%"></picture></div>
+<div class="wrap cgrid">
+<div class="ring reveal" aria-hidden="true">
+<svg viewBox="-120 -120 240 240" focusable="false"><circle r="86" fill="none" stroke="rgba(184,153,95,.22)" stroke-width="1"/><circle r="3" fill="#d9be86"/>
+<g fill="#0f0c09" stroke="#d9be86" stroke-width="1.5"><circle cx="0" cy="-86" r="15"/><circle cx="81.8" cy="-26.6" r="15"/><circle cx="50.5" cy="69.6" r="15"/><circle cx="-50.5" cy="69.6" r="15"/><circle cx="-81.8" cy="-26.6" r="15"/></g>
+<g fill="#b8995f"><circle cx="0" cy="-86" r="3"/><circle cx="81.8" cy="-26.6" r="3"/><circle cx="50.5" cy="69.6" r="3"/><circle cx="-50.5" cy="69.6" r="3"/><circle cx="-81.8" cy="-26.6" r="3"/></g></svg>
+</div>
+<div class="ccopy reveal">
+<p class="label">Circle of Five</p>
+<h2>Go online with <em>five people</em> you trust.</h2>
+<p class="sub">Circle of Five is a private group. Five people at most. Small enough to be honest.</p>
+</div>
+</div>
+</section>
 
-    </main>
+<section class="shopprev" aria-label="The Shop">
+<div class="wrap grid">
+<div class="l reveal">
+<p class="label">The Shop</p>
+<h2>NARR0W, <em>off the screen.</em></h2>
+<p class="sub">Quiet pieces for people on the narrow way.</p>
+<a class="more" href="/shop/">See the Shop <span aria-hidden="true">&rarr;</span></a>
+</div>
+<div class="tiles">
+<article class="pcard reveal"><div class="stage"><svg viewBox="0 0 400 480" role="img" aria-label="The Gate Tee, concept: black tee with a small silver NARR0W wordmark on the chest" focusable="false"><defs>
+<linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d261d"/><stop offset="1" stop-color="#110d09"/></linearGradient>
+<radialGradient id="st" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="200" cy="438" rx="150" ry="16" fill="url(#st)"/><path d="M128 90 L172 74 Q200 100 228 74 L272 90 L352 138 L322 202 L284 182 L284 410 L116 410 L116 182 L78 202 L48 138 Z" fill="url(#gt)" stroke="rgba(239,228,207,.24)" stroke-width="1.2" stroke-linejoin="round"/><path d="M172 74 Q200 112 228 74" fill="none" stroke="rgba(239,228,207,.09)" stroke-width="1.2" stroke="rgba(239,228,207,.2)"/><path d="M128 90 Q123 140 116 182" fill="none" stroke="rgba(239,228,207,.09)" stroke-width="1.2"/><path d="M272 90 Q277 140 284 182" fill="none" stroke="rgba(239,228,207,.09)" stroke-width="1.2"/><path d="M116 396 L284 396" fill="none" stroke="rgba(239,228,207,.09)" stroke-width="1.2"/><image href="/assets/img/wordmark-sm.svg" x="148" y="170" width="104" height="26.4"/></svg></div><h3 class="pname">The Gate Tee</h3><span class="tag">Coming soon</span></article>
+<article class="pcard reveal"><div class="stage"><svg viewBox="0 0 400 480" role="img" aria-label="NARR0W Hoodie, concept: black hoodie with a small gold NARR0W wordmark on the chest" focusable="false"><defs>
+<linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d261d"/><stop offset="1" stop-color="#110d09"/></linearGradient>
+<radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="200" cy="446" rx="160" ry="16" fill="url(#sh)"/><path d="M146 98 Q148 40 200 36 Q252 40 254 98 L308 114 L370 336 L328 350 L298 232 L298 418 L102 418 L102 232 L72 350 L30 336 L92 114 Z" fill="url(#gh)" stroke="rgba(239,228,207,.24)" stroke-width="1.2" stroke-linejoin="round"/><path d="M160 98 Q200 156 240 98 Q234 58 200 54 Q166 58 160 98 Z" fill="#070504" stroke="rgba(239,228,207,.12)" stroke-width="1.2"/><path d="M188 132 L186 196 M212 132 L214 196" fill="none" stroke="#bfa267" stroke-width="3" stroke-linecap="round"/><path d="M128 336 L272 336 L288 400 L112 400 Z" fill="none" stroke="rgba(239,228,207,.09)" stroke-width="1.2"/><path d="M102 404 L298 404" fill="none" stroke="rgba(239,228,207,.09)" stroke-width="1.2"/><path d="M44 330 L82 342" fill="none" stroke="rgba(239,228,207,.09)" stroke-width="1.2"/><path d="M356 330 L318 342" fill="none" stroke="rgba(239,228,207,.09)" stroke-width="1.2"/><image href="/assets/img/wordmark-gold-sm.svg" x="148" y="244" width="104" height="26.4"/></svg></div><h3 class="pname">NARR0W Hoodie</h3><span class="tag">Coming soon</span></article>
+<article class="pcard reveal"><div class="stage"><svg viewBox="0 0 400 480" role="img" aria-label="NARR0W Cap, concept: black cap with a small silver NARR0W wordmark on the front" focusable="false"><defs>
+<linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d261d"/><stop offset="1" stop-color="#110d09"/></linearGradient>
+<radialGradient id="sc" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="200" cy="400" rx="150" ry="16" fill="url(#sc)"/><path d="M86 270 Q84 112 200 108 Q316 112 314 270 Z" fill="url(#gc)" stroke="rgba(239,228,207,.24)" stroke-width="1.2"/><path d="M60 268 Q200 236 340 268 Q362 312 200 322 Q38 312 60 268 Z" fill="#0b0805" stroke="rgba(239,228,207,.16)" stroke-width="1.2"/><circle cx="200" cy="108" r="6" fill="#1b1611" stroke="rgba(239,228,207,.2)"/><path d="M140 124 Q150 196 158 262 M260 124 Q250 196 242 262" fill="none" stroke="rgba(239,228,207,.09)" stroke-width="1.2"/><path d="M84 262 Q200 248 316 262" fill="none" stroke="rgba(239,228,207,.09)" stroke-width="1.2"/><image href="/assets/img/wordmark-sm.svg" x="156" y="186" width="88" height="22.3"/></svg></div><h3 class="pname">NARR0W Cap</h3><span class="tag">Coming soon</span></article>
+<article class="pcard reveal"><div class="stage"><svg viewBox="0 0 400 480" role="img" aria-label="NARR0W Journal, concept: black notebook with a gold NARR0W wordmark and an elastic band" focusable="false"><defs>
+<linearGradient id="gj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d261d"/><stop offset="1" stop-color="#110d09"/></linearGradient>
+<radialGradient id="sj" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="200" cy="430" rx="130" ry="16" fill="url(#sj)"/><rect x="196" y="76" width="108" height="342" rx="6" fill="#0a0806" stroke="rgba(239,228,207,.1)"/><rect x="102" y="62" width="196" height="352" rx="8" fill="url(#gj)" stroke="rgba(239,228,207,.24)" stroke-width="1.2"/><rect x="102" y="62" width="20" height="352" rx="8" fill="#090705" stroke="rgba(239,228,207,.1)"/><rect x="270" y="62" width="9" height="352" fill="#070504"/><rect x="140" y="104" width="110" height="1" fill="rgba(217,190,134,.5)"/><image href="/assets/img/wordmark-gold-sm.svg" x="145" y="116" width="100" height="25.3"/><rect x="140" y="368" width="110" height="1" fill="rgba(217,190,134,.5)"/></svg></div><h3 class="pname">NARR0W Journal</h3><span class="tag">Coming soon</span></article>
+</div>
+</div>
+</section>
 
-  <div class="close-block">
-    <section class="section closing" aria-label="Pure, social, addictive">
-      <div class="beats">
-        <article class="beat reveal">
-          <h2>Pure</h2>
-          <p>Your phone is noisy. The Word needs a clean space.</p>
-        </article>
-        <article class="beat reveal">
-          <h2>Social</h2>
-          <p>The Bible was built, taught, and proclaimed in circles.</p>
-        </article>
-        <article class="beat reveal">
-          <h2>Addictive</h2>
-          <p>This is the scroll you actually want to stay in.</p>
-        </article>
-      </div>
-      <div class="cta reveal">
-        <a class="store" href="https://apps.apple.com/app/id6761238293">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-        </svg>
-        <span class="store-copy">
-          <small>Download on the</small>
-          <strong>App Store</strong>
-        </span>
-      </a>
-        <p class="cta-note">Borrow the book free for 7 days. Or own it once.</p>
-      </div>
-    </section>
+<section class="question" aria-label="One question">
+<div class="wrap reveal">
+<p class="label">One question</p>
+<blockquote>What is the <em>smallest version</em> of my dream I can do right where I am, using what I have?</blockquote>
+</div>
+</section>
 
-  <footer class="site-footer">
-    <a class="brand" href="/">NARR0W</a>
-    <nav aria-label="Legal">
-      <a href="https://apps.apple.com/app/id6761238293">App Store</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="/support">Support</a>
-    </nav>
-  </footer>
-  </div>
+<section class="teaser" aria-label="From the founder">
+<div class="wrap teaser-grid">
+<div class="frame reveal"><picture><source type="image/avif" srcset="/assets/img/alone-560.avif 560w, /assets/img/alone-1000.avif 1000w" sizes="(min-width:900px) 40vw, 100vw"><source type="image/webp" srcset="/assets/img/alone-560.webp 560w, /assets/img/alone-1000.webp 1000w" sizes="(min-width:900px) 40vw, 100vw"><img src="/assets/img/alone-1000.webp" width="1000" height="1778" alt="Oil painting of a hooded figure with bowed head at a wooden table with bread and a cup, gold light behind." loading="lazy" decoding="async" style="object-position:50% 40%"></picture></div>
+<div class="tcopy reveal">
+<p class="label">About the founder</p>
+<blockquote class="quote">I invested three years in Bible college, and I have finally narrowed down the purest formula for a Bible app.</blockquote>
+<div class="excerpt"><p>God chooses one man for one purpose. I don&rsquo;t want to build great things. I feel I have to do a great work.</p></div>
+<div class="sign"><strong>Isaiah Howard</strong><span class="label">Founder</span></div>
+<a class="more" href="/founder/">Read the full letter <span aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
+</section>
 
-  <script>
-    (function () {
-      var nodes = document.querySelectorAll(".reveal");
-      if (!("IntersectionObserver" in window)) {
-        for (var i = 0; i < nodes.length; i++) nodes[i].classList.add("in");
-        return;
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
-      for (var j = 0; j < nodes.length; j++) io.observe(nodes[j]);
-    })();
-  </script>
+<section class="final" aria-label="Get the app">
+<div class="bg" aria-hidden="true"><picture><source type="image/avif" srcset="/assets/img/exodus-560.avif 560w, /assets/img/exodus-1000.avif 1000w" sizes="100vw"><source type="image/webp" srcset="/assets/img/exodus-560.webp 560w, /assets/img/exodus-1000.webp 1000w" sizes="100vw"><img src="/assets/img/exodus-1000.webp" width="1000" height="1396" alt="" loading="lazy" decoding="async" style="object-position:50% 62%"></picture></div>
+<div class="wrap grid reveal">
+<div class="l">
+<p class="label">Because narrow is the gate<span class="dot">&middot;</span>Matthew 7:14</p>
+<p class="find">Find</p>
+<p class="wm" style="max-width:40rem;margin:0"><img src="/assets/img/wordmark.svg" width="7480" height="1895" alt="NARR0W" loading="lazy"><i aria-hidden="true"></i></p>
+</div>
+<div class="r">
+<p class="offer"><em>A week free.</em> Borrow the book that is changing 2+ billion lives.</p>
+<a class="store" href="https://apps.apple.com/app/id6761238293" data-cta="final"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+</div>
+</div>
+</section>
+</main>
+<footer class="site">
+<div class="wrap">
+<div class="frow">
+<a class="brand" href="/" aria-label="NARR0W home"><img src="/assets/img/wordmark-sm.svg" width="7480" height="1895" alt="NARR0W"></a>
+<nav aria-label="Footer">
+<a href="/shop/">Shop</a>
+<a href="/#app">The App</a>
+<a href="/founder/">Founder</a>
+<a href="https://apps.apple.com/app/id6761238293">App Store</a>
+</nav>
+</div>
+<div class="frow legal">
+<small>&copy; 2026 NARR0W. Because narrow is the gate.</small>
+<nav aria-label="Legal">
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+<a href="/support">Support</a>
+</nav>
+</div>
+</div>
+</footer>
+<script>
+(function(){var n=document.querySelectorAll(".reveal");if(!("IntersectionObserver" in window)){n.forEach(function(e){e.classList.add("in")});return}
+var o=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});n.forEach(function(e){o.observe(e)})})();
+</script>
 </body>
 </html>
