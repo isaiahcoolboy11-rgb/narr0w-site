@@ -26,75 +26,144 @@
 <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <script>try{if(sessionStorage.getItem("narrIntro")){document.documentElement.classList.add("seen")}else{sessionStorage.setItem("narrIntro","1")}}catch(e){}</script>
-<link rel="preload" as="image" type="image/avif" href="/assets/img/road-560.avif" imagesrcset="/assets/img/road-560.avif 560w, /assets/img/road-1000.avif 1000w" imagesizes="100vw">
-<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="preload" as="image" type="image/avif" href="/assets/img/road-1000.avif" imagesrcset="/assets/img/road-560.avif 560w, /assets/img/road-1000.avif 1000w" imagesizes="(min-width:900px) 48vw, 100vw">
+<link rel="preload" href="/assets/fonts/noto-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/v5.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
-<body class="home">
+<body class="home v5">
 <div class="intro" aria-hidden="true"><i class="half l"></i><i class="half r"></i><i class="slit"></i></div>
 <a class="skip" href="#manifesto">Skip to content</a>
 <main>
 <header class="hero">
-<div class="art"><picture>
-<source type="image/avif" srcset="/assets/img/road-560.avif 560w, /assets/img/road-1000.avif 1000w" sizes="100vw">
-<source type="image/webp" srcset="/assets/img/road-560.webp 560w, /assets/img/road-1000.webp 1000w" sizes="100vw">
-<img src="/assets/img/road-1000.webp" width="1000" height="1778" alt="A lone robed figure, seen from behind, walking a narrow road toward gold light between dark hills." fetchpriority="high" decoding="async">
-</picture></div>
+<div class="art" data-parallax><picture><source type="image/avif" srcset="/assets/img/road-560.avif 560w, /assets/img/road-1000.avif 1000w" sizes="(min-width:900px) 48vw, 100vw"><source type="image/webp" srcset="/assets/img/road-560.webp 560w, /assets/img/road-1000.webp 1000w" sizes="(min-width:900px) 48vw, 100vw"><img src="/assets/img/road-1000.webp" width="1000" height="1778" alt="A lone robed figure, seen from behind, walking a narrow road toward gold light between dark hills." fetchpriority="high" decoding="async"></picture></div>
 <div class="hero-in">
-<h1 class="hero-h fade d1"><span class="wm"><img src="/assets/img/wordmark.svg" width="7480" height="1895" alt="NARR0W"><i aria-hidden="true"></i></span></h1>
-
-<div class="hero-cta fade d3"><a class="store" href="https://apps.apple.com/app/id6761238293"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a></div>
+<h1 class="wm fade d1"><img src="/assets/img/wordmark.svg" width="7480" height="1895" alt="NARR0W"><i aria-hidden="true"></i></h1>
+<div class="hero-cta fade d3"><a class="badge" href="https://apps.apple.com/app/id6761238293" aria-label="Download NARR0W on the App Store"><img src="/assets/img/app-store-white.svg" width="120" height="40" alt=""></a></div>
 </div>
-<i class="cue fade d5" aria-hidden="true"></i>
+<p class="hero-verse fade d4" aria-hidden="true">Because narrow is the gate<span>&middot;</span>Matthew 7:14</p>
 </header>
 
-<section class="sec manifesto" id="manifesto">
-<div class="wrap reveal">
-<p class="m1">Every life in Scripture is a thread, and every thread runs scarlet.</p>
-<p class="m2">NARR0W lets you follow it, chapter by chapter, all the way to Jesus.</p>
+<section class="manifesto" id="manifesto">
+<div class="wrap grid">
+<h2 class="big reveal"><span>not a bible app.</span><em>a sanctuary for a bombarded generation.</em></h2>
+<div class="side reveal">
+<p class="lines"><span>Everything is loud.</span><span>Everything wants you.</span><span>NARR0W is where you stop.</span></p>
+<p class="lede">A community of youth who want the narrow way, and the history of the men and women who walked it, and how.</p>
+</div>
 </div>
 </section>
 
-<section class="sec app" id="app">
+<section class="app" id="app" aria-label="The app">
 <div class="wrap app-grid">
-<h2 class="reveal">The Bible, made quiet.</h2>
-<div class="shot reveal"><picture><source type="image/avif" srcset="/assets/img/reader-clean-420.avif 420w, /assets/img/reader-clean.avif 621w" sizes="(min-width:900px) 22rem, 70vw"><source type="image/webp" srcset="/assets/img/reader-clean-420.webp 420w, /assets/img/reader-clean.webp 621w" sizes="(min-width:900px) 22rem, 70vw"><img src="/assets/img/reader-clean.webp" width="621" height="1178" alt="The NARR0W reader on iPhone: Mark 10 in gold type on black." loading="lazy" decoding="async"></picture></div>
+<div class="ahead">
+<p class="label reveal">The app</p>
+<h2 class="reveal">The whole Bible, <em>made quiet.</em></h2>
+<p class="sub reveal">No feed, no noise, no homework. Just the book, set the way a book should be.</p>
+</div>
+<div class="phone-col reveal"><figure class="device" aria-label="The NARR0W reader on iPhone, open to Matthew 7.">
+<div class="iphone" data-tilt>
+<i class="btn b-action" aria-hidden="true"></i><i class="btn b-up" aria-hidden="true"></i><i class="btn b-down" aria-hidden="true"></i><i class="btn b-power" aria-hidden="true"></i>
+<div class="bezel">
+<div class="screen">
+<div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="icons"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .7 10.2 10.2 0 0 0 .8 3.6L2 4.8a8.5 8.5 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 4.1 6.8 6.8 0 0 0 3.2 6l1.2 1.2c1-.9 2.2-1.4 3.6-1.4Zm0 3.4c.5 0 .9.2 1.2.5L8 11 6.8 9.7c.3-.3.7-.5 1.2-.5Z"/></svg><svg viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2.2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".45"/></svg></span></div>
+<div class="runhead" aria-hidden="true"><span class="back"><svg viewBox="0 0 10 16"><path d="M8 1 2 8l6 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div class="page" lang="en">
+<p class="book">MATTHEW</p>
+<p class="chap">7</p>
+<p class="v"><sup>12</sup>&ldquo;So then, in everything treat others the same way you want them to treat you, for this is [the essence of] the Law and the [writings of the] Prophets.</p>
+<p class="spk">Jesus</p>
+<p class="v"><sup>13</sup>&ldquo;Enter through the narrow gate. For wide is the gate and broad and easy to travel is the path that leads the way to destruction and eternal loss, and there are many who enter through it. <sup>14</sup><mark>But small is the gate and narrow and difficult to travel is the path that leads the way to [everlasting] life, and there are few who find it.</mark></p>
+<p class="v"><sup>15</sup>&ldquo;Beware of the false prophets, who come to you dressed as sheep [appearing gentle and innocent], but inwardly are ravenous wolves.</p>
+</div>
+<div class="topfade" aria-hidden="true"></div><div class="botfade" aria-hidden="true"></div>
+<span class="home-ind" aria-hidden="true"></span>
+<span class="glare" aria-hidden="true"></span>
+</div>
+</div>
+</div>
+<span class="floor" aria-hidden="true"></span>
+<figcaption>Matthew 7, Amplified Bible (AMP). Copyright &copy; 2015 by The Lockman Foundation. Used by permission. All rights reserved. <a href="https://www.lockman.org">www.Lockman.org</a></figcaption>
+</figure></div>
+<ol class="feats"><li class="reveal"><span class="n">01</span><h3><em>1,000+</em> rich verse breakdowns.</h3><p>Open any verse and see what is behind it.</p></li><li class="reveal"><span class="n">02</span><h3><em>A reader</em> with nothing in the way.</h3><p>Clean type. Nothing between you and the page.</p></li><li class="reveal"><span class="n">03</span><h3><em>The Bible</em> that reads for you.</h3><p>Listen when you cannot look.</p></li></ol>
 </div>
 </section>
 
-<section class="sec circle" id="circle">
+<section class="circle" id="circle" aria-label="Circle of Five">
 <div class="wrap circle-grid">
-<div class="reveal"><h2>Circle of Five.</h2><p class="sub">A private group of up to five people.</p></div>
-<svg class="rings reveal" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false" fill="none" stroke="#d9be86" stroke-width="1.5"><circle cx="0" cy="-86" r="19"/><circle cx="81.8" cy="-26.6" r="19"/><circle cx="50.5" cy="69.6" r="19"/><circle cx="-50.5" cy="69.6" r="19"/><circle cx="-81.8" cy="-26.6" r="19"/></svg>
+<div class="ccopy reveal">
+<p class="label">Circle of Five</p>
+<h2>Go online with <em>five people</em> you trust.</h2>
+<p class="sub">Circle of Five is a private group. Five people at most. Small enough to be honest.</p>
+</div>
+<div class="card-col reveal"><div class="sheet" role="img" aria-label="A Circle of Five in the NARR0W app: four members and an open seat.">
+<span class="grab" aria-hidden="true"></span>
+<p class="ex">Ex libris</p>
+<p class="yb">Your Bible.</p>
+<div class="sh-h"><span>Those I study with</span><em>4 of 5</em></div>
+<ul class="ms"><li class="m"><span class="av c1" aria-hidden="true">H</span><span class="nm"><b>Hannah</b><small>@hannah</small></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></li><li class="m"><span class="av c2" aria-hidden="true">E</span><span class="nm"><b>Eli</b><small>@eli.reads</small></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></li><li class="m"><span class="av c3" aria-hidden="true">M</span><span class="nm"><b>Marcus</b><small>@marcus</small></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></li><li class="m"><span class="av c4" aria-hidden="true">R</span><span class="nm"><b>Ruth</b><small>@ruth</small></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></li><li class="m inv"><span class="av plus" aria-hidden="true"></span><span class="nm"><b><em>Invite someone</em></b></span></li></ul>
+</div></div>
 </div>
 </section>
 
-<section class="sec founder-t" id="founder">
-<div class="wrap reveal">
-<blockquote class="quote">I invested three years in Bible college, and I have finally narrowed down the purest formula for a Bible app.</blockquote>
-<p class="who"><strong>Isaiah Howard</strong> Founder</p>
-<a class="more-link" href="/founder/">Read more</a>
+<section class="founder-t" id="founder" aria-label="From the founder">
+<div class="wrap ft-grid">
+<p class="label reveal">From the founder</p>
+<blockquote class="quote reveal">I invested three years in Bible college, and I have finally narrowed down the purest formula for a Bible app.</blockquote>
+<div class="ft-side reveal">
+<p class="excerpt">God chooses one man for one purpose. I don&rsquo;t want to build great things. I feel I have to do a great work.</p>
+<p class="sign"><span class="mono" aria-hidden="true">IH</span><span><strong>Isaiah Howard</strong><small>Founder</small></span></p>
+<a class="more-link" href="/founder/">Read the full letter <span aria-hidden="true">&rarr;</span></a>
+</div>
 </div>
 </section>
 
-<section class="sec final" id="get">
+<section class="question" aria-label="One question">
 <div class="wrap reveal">
+<blockquote>What is the <em>smallest version</em> of my dream I can do right where I am, using what I have?</blockquote>
+</div>
+</section>
 
-<a class="store" href="https://apps.apple.com/app/id6761238293"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+<section class="final" id="get" aria-label="Get the app">
+<div class="fbg" aria-hidden="true"><picture><source type="image/avif" srcset="/assets/img/road-560.avif 560w, /assets/img/road-1000.avif 1000w" sizes="100vw"><source type="image/webp" srcset="/assets/img/road-560.webp 560w, /assets/img/road-1000.webp 1000w" sizes="100vw"><img src="/assets/img/road-1000.webp" width="1000" height="1778" alt="" loading="lazy" decoding="async" style="object-position:50% 14%"></picture></div>
+<div class="wrap reveal">
+<p class="find">Find</p>
+<p class="wm-f"><img src="/assets/img/wordmark.svg" width="7480" height="1895" alt="NARR0W" loading="lazy"><i aria-hidden="true"></i></p>
+<a class="badge" href="https://apps.apple.com/app/id6761238293" aria-label="Download NARR0W on the App Store"><img src="/assets/img/app-store-white.svg" width="120" height="40" alt=""></a>
 </div>
 </section>
 </main>
-<footer class="site">
+<footer class="site5">
 <div class="wrap">
-<p class="more-h">More from NARR0W</p>
-<nav class="more" aria-label="More from NARR0W"><a href="/shop/">Shop</a><a href="/founder/">Founder</a><a href="/write/">Write to us</a></nav>
+<div class="frow">
+<a class="brand" href="/" aria-label="NARR0W home"><img src="/assets/img/wordmark-sm.svg" width="7480" height="1895" alt="NARR0W"></a>
+<nav class="more" aria-label="More from NARR0W"><a href="/founder/">Founder</a><a href="/shop/">Shop</a><a href="/write/">Write to us</a></nav>
+</div>
+<div class="frow fine">
+<p>&copy; 2026 NARR0W<span class="sep">&middot;</span><em>Because narrow is the gate. Matthew 7:14</em></p>
 <nav class="legal" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav>
-<p class="fine">&copy; 2026 NARR0W<br>Because narrow is the gate. Matthew 7:14</p>
+</div>
 </div>
 </footer>
 <script>
-(function(){var n=document.querySelectorAll(".reveal");if(!("IntersectionObserver" in window)){n.forEach(function(e){e.classList.add("in")});return}
-var o=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});n.forEach(function(e){o.observe(e)})})();
+(function(){
+var d=document,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var n=d.querySelectorAll(".reveal");
+if(!("IntersectionObserver" in window)||reduce){n.forEach(function(e){e.classList.add("in")})}
+else{var o=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.06});n.forEach(function(e){o.observe(e)})}
+if(reduce)return;
+var art=d.querySelector("[data-parallax]"),tick=false;
+function par(){tick=false;var y=window.scrollY;if(art&&y<window.innerHeight*1.2)art.style.transform="translate3d(0,"+(y*.18).toFixed(1)+"px,0) scale(1.04)"}
+window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par();
+var ph=d.querySelector("[data-tilt]");
+if(ph&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+var col=ph.closest(".app");
+col.addEventListener("pointermove",function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;
+x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y));
+ph.style.setProperty("--rx",(-y*5).toFixed(2)+"deg");ph.style.setProperty("--ry",(x*7).toFixed(2)+"deg");ph.style.setProperty("--gx",(50+x*30).toFixed(1)+"%")});
+col.addEventListener("pointerleave",function(){ph.style.setProperty("--rx","0deg");ph.style.setProperty("--ry","0deg");ph.style.setProperty("--gx","50%")});
+}
+})();
 </script>
 </body>
 </html>

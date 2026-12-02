@@ -242,3 +242,10 @@ html.seen .intro{display:none}
   .fade,.js .reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
   .cue::after{animation:none;top:0;height:100%;opacity:.5}
 }
+
+/* v5: the official App Store badge (shared with the inner pages) */
+.badge{display:inline-block;border-radius:12px;line-height:0;transition:transform .35s var(--ease),box-shadow .35s var(--ease),filter .35s;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
+.badge img{width:12rem;height:auto}
+.badge:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(0,0,0,.8),0 0 0 6px rgba(217,190,134,.12)}
+.badge:active{transform:scale(.97);filter:brightness(.92);transition-duration:.08s}
+@media (prefers-reduced-motion:reduce){.badge{transition:none}}
