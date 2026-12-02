@@ -3,7 +3,7 @@
 .badge.gated img{display:block;height:auto;filter:blur(2.4px) brightness(.5) saturate(.7)}
 .badge.gated .veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(180deg,rgba(15,12,9,.4),rgba(15,12,9,.62));box-shadow:inset 0 0 0 1px rgba(217,190,134,.3);overflow:hidden}
 .badge.gated .veil em{position:relative;z-index:1;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:1.12rem;line-height:1;letter-spacing:.01em;color:#efe4cf;white-space:nowrap}
-.badge.gated .veil::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(100deg,transparent,rgba(239,228,207,.2),transparent);transform:translateX(-120%);animation:veilsheen 6s ease-in-out 1.8s infinite}
+.badge.gated .veil::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(100deg,transparent,rgba(239,228,207,.2),transparent);transform:translateX(-120%);animation:veilsheen 6s ease-in-out 1.8s 3}
 @keyframes veilsheen{0%{transform:translateX(-120%)}22%,100%{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){.badge.gated .veil::after{animation:none;display:none}}
 .cta .release,.hero-cta .release{margin-top:1rem;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.05rem;color:rgba(239,228,207,.66)}
@@ -40,6 +40,6 @@
 /* home final line */
 .final .find{font-style:italic;font-size:clamp(1.8rem,6.2vw,3rem);line-height:1.12;max-width:18ch;margin:0 0 clamp(1.6rem,4vw,2.4rem);color:#efe4cf}
 .final .find em{color:#d9be86}
-.eyebrow{display:flex;align-items:center;gap:.8em;margin:0 0 1.4rem;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#b8995f}
-.eyebrow::before{content:"";flex:none;width:.62em;height:1.25em;border:1.5px solid #b8995f;border-radius:50%;background:linear-gradient(90deg,transparent calc(50% - .5px),#d9be86 calc(50% - .5px),#d9be86 calc(50% + .5px),transparent calc(50% + .5px))}
 @media (min-width:900px){.founder .copy{max-width:38rem}.founder .copy p{font-size:1.85rem}.founder .open .lead{font-size:2.1rem}}
+.founder .proof{max-width:31rem;margin:1.6rem 0 0;padding-top:1.2rem;border-top:1px solid rgba(217,190,134,.2);font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.95rem;line-height:1.55;color:rgba(239,228,207,.62)}
+.founder .go{margin-top:1.2rem}

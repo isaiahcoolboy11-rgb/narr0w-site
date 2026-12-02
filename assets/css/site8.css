@@ -1,0 +1,51 @@
+/* NARR0W v8, shared by every page except the legal ones: the Drop, the hidden verse, small links. */
+.go{display:inline-flex;align-items:center;gap:.5em;margin-top:1.5rem;padding:.55rem 0;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#d9be86;border-bottom:1px solid rgba(217,190,134,.3);transition:border-color .3s,color .3s}
+.go:hover{color:#f2d79a;border-color:#d9be86}
+.navdrop{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(239,228,207,.62);padding:.9rem 0;transition:color .3s}
+.navdrop:hover,.navdrop[aria-current]{color:#d9be86}
+.bar{display:flex;align-items:center;justify-content:space-between}
+
+/* ---- The Drop ---- */
+.drop-page .page-h h1{font-style:italic;font-size:clamp(3rem,13vw,7rem);line-height:.98;max-width:12ch}
+.drop-page .page-h h1 em{color:#d9be86}
+.drop-page .lead{margin-top:1.4rem;font-size:clamp(1.3rem,4.6vw,1.7rem);line-height:1.4;color:rgba(239,228,207,.7);max-width:26ch}
+.drop-page .stamp{margin-top:1.6rem;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,228,207,.42)}
+.drop-page .stamp .found{color:#b8995f}
+.logwrap{padding:clamp(3rem,8vw,5rem) 0 clamp(4rem,10vw,7rem)}
+.log{list-style:none;margin:0;padding:0;max-width:44rem;border-top:1px solid rgba(217,190,134,.16)}
+.drop{display:grid;grid-template-columns:1fr;gap:.6rem;padding:2rem 0 2.2rem;border-bottom:1px solid rgba(217,190,134,.16)}
+.drop .when{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#b8995f;margin:0}
+.drop .card h2{font-weight:400;font-size:clamp(1.9rem,6.4vw,2.6rem);line-height:1.08;letter-spacing:-.005em}
+.drop .card p{margin-top:.7rem;font-size:clamp(1.25rem,4.4vw,1.5rem);line-height:1.42;color:rgba(239,228,207,.7);max-width:30ch}
+.drop .tag{display:inline-block;margin-bottom:.8rem;padding:.2em .8em;border:1px solid rgba(217,190,134,.35);border-radius:999px;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#d9be86}
+.drop .tag.now{background:#d9be86;border-color:#d9be86;color:#15110a}
+.drop.now .card h2{font-size:clamp(2.2rem,8vw,3.4rem);font-style:italic}
+.drop.next .card h2{font-style:italic;color:rgba(239,228,207,.5);font-size:clamp(1.6rem,5.4vw,2.2rem)}
+.drop.next{border-bottom-style:dashed}
+.drop.next .when{color:rgba(239,228,207,.42)}
+.drop.limited .card{padding:1.2rem 1.3rem 1.4rem;border:1px solid rgba(217,190,134,.4);border-radius:12px;background:linear-gradient(180deg,rgba(217,190,134,.06),rgba(217,190,134,0))}
+.drop .left{display:block;margin-top:.8rem;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#d9be86}
+@media (min-width:900px){.drop{grid-template-columns:11rem 1fr;gap:2rem}.drop .when{padding-top:.5rem}.log{margin-left:0}}
+
+/* ---- the hidden verse (tap the 0 in NARR0W three times) ---- */
+.secret{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:#0a0806;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.secret.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.secret .frame{position:absolute;inset:max(1rem,env(safe-area-inset-top)) 1rem max(1rem,env(safe-area-inset-bottom));border:1px solid rgba(217,190,134,.22);pointer-events:none}
+.secret .slit{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,#f1dfae 30%,#f1dfae 70%,transparent);opacity:0;transform:scaleY(.1)}
+.secret.on .slit{animation:slitopen 1.6s cubic-bezier(.3,.7,.1,1) .1s forwards}
+@keyframes slitopen{0%{opacity:0;transform:scaleY(.1)}35%{opacity:.9;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
+.secret .inner{position:relative;max-width:34rem;text-align:center;transform:translate3d(0,18px,0) scale(.97);transition:transform 1.4s cubic-bezier(.2,.7,.1,1) .5s}
+.secret.on .inner{transform:none}
+.secret .mark{display:block;width:.8rem;height:1.6rem;margin:0 auto 1.8rem;border:1.5px solid #b8995f;border-radius:50%;background:linear-gradient(90deg,transparent calc(50% - .5px),#d9be86 calc(50% - .5px),#d9be86 calc(50% + .5px),transparent calc(50% + .5px))}
+.secret blockquote{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.9rem,7.4vw,3rem);line-height:1.18;color:#efe4cf}
+.secret blockquote span{opacity:0;transition:opacity .9s ease;transition-delay:calc(.9s + var(--i)*.12s)}
+.secret.on blockquote span{opacity:1}
+.secret cite{display:block;margin-top:1.6rem;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-style:normal;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#b8995f}
+.secret .found-it{margin-top:2rem;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.2rem;color:rgba(239,228,207,.6)}
+.secret .acts{margin-top:1.6rem;display:flex;gap:1.6rem;justify-content:center;align-items:center}
+.secret .acts a,.secret .acts button{all:unset;cursor:pointer;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#d9be86;padding:.5rem 0;border-bottom:1px solid rgba(217,190,134,.3)}
+.secret .acts a:focus-visible,.secret .acts button:focus-visible{outline:2px solid #d9be86;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.secret,.secret .inner,.secret blockquote span{transition:none!important}.secret.on .slit{animation:none}.secret blockquote span{opacity:1}.secret .inner{transform:none}}
+
+.eyebrow{display:flex;align-items:center;gap:.8em;margin:0 0 1.4rem;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#b8995f}
+.eyebrow::before{content:"";flex:none;width:.62em;height:1.25em;border:1.5px solid #b8995f;border-radius:50%;background:linear-gradient(90deg,transparent calc(50% - .5px),#d9be86 calc(50% - .5px),#d9be86 calc(50% + .5px),transparent calc(50% + .5px))}

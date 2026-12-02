@@ -8,3 +8,8 @@ Static site. Publish directory `.` (see render.yaml). Pages: `/`, `/shop/`, `/fo
 - Community: set YOUTUBE_URL / INSTAGRAM_URL in build.py. Links stay hidden until a real URL is set.
 - Shop waitlist has no backend. Set `data-mailto` on the `#wl` form or wire an endpoint (see the TODO comment in `shop/index.html`).
 - Deploy with `../narr0w-site-v2-build/deploy.sh` only after approval.
+
+## v8: The Drop, hidden verse, scroll walk
+- **Add a drop:** edit `drop/drops.json` (newest first in `drops`), set `updatedLabel`, then run `python3 ../narr0w-site-v2-build/build.py`. Fields: `status` (`now`, `soon`, `live`, `limited`), `date` (any text), `title`, `body`, optional `link` + `linkText`, optional `left` (for `limited`, for example "12 left"). `next` is the dateless teaser at the top. Nothing renders for `limited` until an item uses it.
+- **Hidden verse:** tap the 0 in any NARR0W wordmark three times. Found state is `localStorage["narr0w.found"]`; /drop shows a quiet mark once found.
+- **Hero walk:** `assets/img/plate-*.{avif,webp}` is the road with the figure painted out, `assets/img/walker.webp` is the figure. `assets/js/v8.js` moves the figure up the road and shrinks it on scroll (transform + opacity only). Without JS, with reduced motion, or without container-query/sticky support, the still painting shows.
