@@ -390,3 +390,19 @@ footer.site .legal nav a{font-size:.68rem}
 
 @media (max-width:899px){.cue i{height:1.8rem}.cue{bottom:.7rem}}
 body.home .bar .nav a,body.founder .bar .nav a{color:rgba(239,228,207,.88)}
+
+/* COMMUNITY */
+.community{padding:clamp(5rem,11vw,10rem) 0;border-top:1px solid var(--hair)}
+.comm-grid{display:grid;gap:2.2rem}
+.community h2{font-weight:400;font-size:clamp(2.8rem,12vw,4rem);line-height:1;margin:1.2rem 0 0;letter-spacing:-.012em}
+.community h2 em{font-style:italic;color:var(--gold-hi)}
+.socs{display:flex;flex-wrap:wrap;gap:1.2rem 2.2rem;align-items:center}
+.soc{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--cream);font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:.5rem 0;border-bottom:1px solid transparent;transition:color .25s ease,border-color .25s ease}
+.soc svg{width:1.15rem;height:1.15rem;flex:none;color:var(--gold-hi)}
+.soc:hover{color:var(--gold-hi);border-bottom-color:var(--hair)}
+@media (min-width:900px){
+  .comm-grid{grid-template-columns:repeat(12,1fr);column-gap:2rem;align-items:end}
+  .community .l{grid-column:1/8}
+  .community .r{grid-column:8/13;padding-bottom:.35rem}
+  .community h2{font-size:clamp(4.2rem,6.4vw,7rem)}
+}
