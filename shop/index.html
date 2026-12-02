@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shop · NARR0W</title>
-<meta name="description" content="NARR0W, off the screen. Coming soon.">
+<title>Goods · NARR0W</title>
+<meta name="description" content="NARR0W goods, off the screen. Coming soon.">
 <meta name="theme-color" content="#0f0c09">
 <link rel="canonical" href="https://narr0wapp.com/shop/">
 <meta property="og:site_name" content="NARR0W">
-<meta property="og:title" content="Shop · NARR0W">
-<meta property="og:description" content="NARR0W, off the screen. Coming soon.">
+<meta property="og:title" content="Goods · NARR0W">
+<meta property="og:description" content="NARR0W goods, off the screen. Coming soon.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://narr0wapp.com/shop/">
 <meta property="og:image" content="https://narr0wapp.com/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Shop · NARR0W">
-<meta name="twitter:description" content="NARR0W, off the screen. Coming soon.">
+<meta name="twitter:title" content="Goods · NARR0W">
+<meta name="twitter:description" content="NARR0W goods, off the screen. Coming soon.">
 <meta name="twitter:image" content="https://narr0wapp.com/assets/img/og.jpg">
 <meta name="apple-itunes-app" content="app-id=6761238293">
 <link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,9 +35,9 @@
 <section class="wait-page" id="wait">
 <div class="wrap">
 <h1 class="fade d1">NARR0W, <em>off the screen.</em></h1>
-<p class="line fade d2">Coming soon. Leave your email and we will tell you when the Shop opens.</p>
-<!-- TODO(Isaiah): the waitlist has no backend yet. Set data-mailto to the address that should receive signups (a mailto: opens the visitor's mail app), or replace this with a real form endpoint. Until then the form only shows a message and stores nothing. -->
-<form class="wl fade d3" id="wl" data-mailto="" novalidate>
+<p class="line fade d2">Coming soon. Leave your email and we will tell you when the Goods open.</p>
+<!-- The waitlist has no backend. Like /write/, it opens the visitor's mail app with a message to WRITE_TO; nothing is stored on the site. -->
+<form class="wl fade d3" id="wl" data-mailto="support@narr0wapp.com" novalidate>
 <label class="sr" for="wl-email">Email address</label>
 <input id="wl-email" type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required>
 <button type="submit">Join the waitlist</button>
@@ -49,7 +49,7 @@
 <footer class="site">
 <div class="wrap">
 <p class="more-h">More from NARR0W</p>
-<nav class="more" aria-label="More from NARR0W"><a href="/shop/">Shop</a><a href="/founder/">Founder</a><a href="/write/">Write to us</a></nav>
+<nav class="more" aria-label="More from NARR0W"><a href="/shop/">Goods</a><a href="/founder/">Founder</a><a href="/write/">Write to us</a></nav>
 <nav class="legal" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav>
 <p class="fine">&copy; 2026 NARR0W<br>Because narrow is the gate. Matthew 7:14</p>
 </div>
@@ -63,7 +63,7 @@ var o=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersec
 f.addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("wl-email").value.trim();
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent="Please enter a valid email address.";return}
 var to=f.getAttribute("data-mailto");
-if(to){window.location.href="mailto:"+to+"?subject="+encodeURIComponent("NARR0W Shop waitlist")+"&body="+encodeURIComponent("Please add me to the NARR0W Shop waitlist: "+v);m.textContent="Your mail app should open. Send the message to join."}
+if(to){window.location.href="mailto:"+to+"?subject="+encodeURIComponent("NARR0W Goods waitlist")+"&body="+encodeURIComponent("Please add me to the NARR0W Goods waitlist: "+v);m.textContent="Your mail app should open. Send the message to join."}
 else{m.textContent="The waitlist opens soon. Please check back."}});})();
 </script>
 </body>
