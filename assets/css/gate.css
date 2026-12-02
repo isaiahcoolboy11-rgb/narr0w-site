@@ -1,0 +1,13 @@
+/* The App Store badge, gated until the full release: still a real link, wearing a veil. Home and founder only. */
+.badge.gated{position:relative;display:inline-block;overflow:hidden;isolation:isolate;border-radius:12px;line-height:0;-webkit-mask-image:-webkit-radial-gradient(#fff,#000)}
+.badge.gated img{display:block;height:auto;filter:blur(2.4px) brightness(.5) saturate(.7)}
+.badge.gated .veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(180deg,rgba(15,12,9,.4),rgba(15,12,9,.62));box-shadow:inset 0 0 0 1px rgba(217,190,134,.3);overflow:hidden}
+.badge.gated .veil em{position:relative;z-index:1;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:1.12rem;line-height:1;letter-spacing:.01em;color:#efe4cf;white-space:nowrap}
+.badge.gated .veil::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(100deg,transparent,rgba(239,228,207,.2),transparent);transform:translateX(-120%);animation:veilsheen 6s ease-in-out 1.8s infinite}
+@keyframes veilsheen{0%{transform:translateX(-120%)}22%,100%{transform:translateX(260%)}}
+@media (prefers-reduced-motion:reduce){.badge.gated .veil::after{animation:none;display:none}}
+.cta .release,.hero-cta .release{margin-top:1rem;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.05rem;color:rgba(239,228,207,.66)}
+/* founder letter: a note, with the narrow-way line down its edge */
+.eyebrow{display:flex;align-items:center;gap:.8em;margin:0 0 1.4rem;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#b8995f}
+.eyebrow::before{content:"";flex:none;width:.62em;height:1.25em;border:1.5px solid #b8995f;border-radius:50%;background:linear-gradient(90deg,transparent calc(50% - .5px),#d9be86 calc(50% - .5px),#d9be86 calc(50% + .5px),transparent calc(50% + .5px))}
+.founder .letter .wrap.prose{width:auto;max-width:42rem;margin-inline:var(--gutter,1.75rem);padding:0 0 0 clamp(1.1rem,4vw,2.4rem);border-left:1px solid rgba(217,190,134,.2)}
