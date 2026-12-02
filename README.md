@@ -13,3 +13,10 @@ Static site. Publish directory `.` (see render.yaml). Pages: `/`, `/shop/`, `/fo
 - **Add a drop:** edit `drop/drops.json` (newest first in `drops`), set `updatedLabel`, then run `python3 ../narr0w-site-v2-build/build.py`. Fields: `status` (`now`, `soon`, `live`, `limited`), `date` (any text), `title`, `body`, optional `link` + `linkText`, optional `left` (for `limited`, for example "12 left"). `next` is the dateless teaser at the top. Nothing renders for `limited` until an item uses it.
 - **Hidden verse:** tap the 0 in any NARR0W wordmark three times. Found state is `localStorage["narr0w.found"]`; /drop shows a quiet mark once found.
 - **Hero walk:** `assets/img/plate-*.{avif,webp}` is the road with the figure painted out, `assets/img/walker.webp` is the figure. `assets/js/v8.js` moves the figure up the road and shrinks it on scroll (transform + opacity only). Without JS, with reduced motion, or without container-query/sticky support, the still painting shows.
+
+## v9 (local preview, not deployed)
+- Generator: `/workspace/narr0w-site-next-gen/build.py` + `home_v9.py` (run `python3 ../narr0w-site-next-gen/build.py` from this folder). Home now loads `assets/css/v9.css` and `assets/js/v9.js`; v8 files stay for rollback.
+- Read along plays a real clip: `assets/audio/matthew-7-14.{m4a,mp3}` (Jesus voice, NARR0W Translation, 6.2s, cut from `narr0w-translation/narration/nt/matthew/raw/07_002.mp3`). Word timings are inline in `data-t` (faster-whisper small.en, checked against the forced alignment).
+- Reduced motion softens effects instead of switching them off. The walk is scroll-driven at any position; feet step; the push-in only runs with a hardware GPU.
+- The Drop: `drop/drops.json` items take `"section": "app" | "coming"`; `/assets/css/drop9.css` holds the orbiting goods.
+- `review/` is screenshots and recordings only. It is in .gitignore; do not ship it.

@@ -1,5 +1,5 @@
 /* NARR0W v8, shared by every page except the legal ones: the Drop, the hidden verse, small links. */
-.go{display:inline-flex;align-items:center;gap:.5em;margin-top:1.5rem;padding:.55rem 0;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#d9be86;border-bottom:1px solid rgba(217,190,134,.3);transition:border-color .3s,color .3s}
+.go{text-decoration:none;display:inline-flex;align-items:center;gap:.5em;margin-top:1.5rem;padding:.55rem 0;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#d9be86;border-bottom:1px solid rgba(217,190,134,.3);transition:border-color .3s,color .3s}
 .go:hover{color:#f2d79a;border-color:#d9be86}
 .navdrop{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(239,228,207,.62);padding:.9rem 0;transition:color .3s}
 .navdrop:hover,.navdrop[aria-current]{color:#d9be86}

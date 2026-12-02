@@ -1,38 +1,51 @@
 {
   "updatedLabel": "Dec 2, 2026",
-  "next": "Something is being placed on the shelf.",
+  "next": "Something you can hold.",
   "drops": [
     {
+      "section": "app",
       "status": "now",
-      "date": "Dec 2, 2026",
-      "title": "NARR0W site v7 is live",
-      "body": "A new home page, a founder PSA, and one road painting. Start with why we built it.",
-      "link": "/founder/",
-      "linkText": "Read the PSA"
+      "date": "",
+      "title": "Borrow it free for 7 days",
+      "body": "Read every book and hear every chapter. Keep it if it keeps you: $19.99 once, no subscription.",
+      "link": "/#inside",
+      "linkText": "Everything in it"
     },
     {
-      "status": "soon",
-      "date": "Early December 2026",
-      "title": "The whole Bible, narrated",
-      "body": "All 1,189 chapters, read aloud, with each word lit as it's spoken. It arrives with the full release of the app.",
-      "link": "/#listen",
-      "linkText": "See how it reads"
-    },
-    {
+      "section": "app",
       "status": "live",
-      "date": "In the app",
+      "date": "",
+      "title": "Every chapter, read aloud",
+      "body": "All 1,189 chapters. Every character, their own voice. Each word lights up as it's spoken. Narrated with AI voices.",
+      "link": "/#listen",
+      "linkText": "Hear Matthew 7:14"
+    },
+    {
+      "section": "app",
+      "status": "live",
+      "date": "",
       "title": "Circle of Five",
-      "body": "Read with five people you trust. Send a verse as a gift and see when they're reading too.",
+      "body": "Up to five people you trust, in the same Book. Send one a verse with a line of your own. Free.",
       "link": "/#circle",
       "linkText": "Meet the Circle"
     },
     {
+      "section": "app",
       "status": "live",
-      "date": "Soon",
+      "date": "",
+      "title": "Stillness",
+      "body": "Hold one verse. Walk it a word at a time. Carry one question into your day.",
+      "link": "/#still",
+      "linkText": "See Stillness"
+    },
+    {
+      "section": "coming",
+      "status": "soon",
+      "date": "",
       "title": "Goods",
       "body": "Things for the shelf, off the screen.",
       "link": "/shop/",
-      "linkText": "See Goods"
+      "linkText": "Get on the list"
     }
   ]
 }
