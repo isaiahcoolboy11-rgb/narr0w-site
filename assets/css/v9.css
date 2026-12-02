@@ -395,10 +395,13 @@ html.seen .d1{animation-delay:.1s}html.seen .d3{animation-delay:.4s}html.seen .d
 .track.walking::after{content:"";display:block;height:160vh;height:160svh}
 .track.walking .hero{position:sticky;top:0}
 .track.walking .art .scene{display:block}
-.track.walking .art>picture{visibility:hidden}
+.track.walking .art>picture{visibility:hidden;transition:visibility 0s .8s}
+.track.walking .art .scene{animation:scenein .8s ease both}
+.track.walking .hero.narrowing .art .scene{animation:walkin 1.45s cubic-bezier(.5,0,.2,1),scenein .8s ease both}
+@keyframes scenein{0%{opacity:0}100%{opacity:1}}
 .scene{--sh:max(100cqh,calc(100cqw*4267/2400));--sw:calc(var(--sh)*2400/4267);position:absolute;width:var(--sw);height:var(--sh);left:calc(50% - var(--sw)/2);top:calc((100cqh - var(--sh))*.46);overflow:hidden}
 .scene>picture,.scene>picture img{display:block;width:100%;height:100%}
-.walker{position:absolute;left:29.96%;top:56.2%;width:20.71%;aspect-ratio:497/1159;transform-origin:50% 100%;contain:layout style}
+.walker{position:absolute;left:30.708%;top:45.465%;width:23.333%;aspect-ratio:560/1340;transform-origin:50% 100%;contain:layout style}
 .walker img{display:block;width:100%;height:100%}
 .walker::before{content:"";position:absolute;left:-30%;right:-30%;bottom:-3%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));z-index:-1}
 .hero.narrowing .art .scene{animation:walkin 1.45s cubic-bezier(.5,0,.2,1)}
@@ -612,16 +615,22 @@ section[id]{scroll-margin-top:1.5rem}
 }
 
 /* ---- the walk: real steps ---- */
-.scene{transform-origin:56% 47.8%;will-change:transform}
+.scene{transform-origin:62% 50%;will-change:transform}
 .walker.stepping::before{content:none}
 .walker .wk{position:absolute;inset:0}
 .walker .wk img{display:block;width:100%;height:100%}
-.wk-body{clip-path:inset(0 0 14.5% 0)}
-.wk-l{clip-path:inset(84% 50% -2% -10%);transform-origin:50% 84%}
-.wk-r{clip-path:inset(84% -10% -2% 50%);transform-origin:50% 84%}
+.wk-body{clip-path:inset(0 0 11.5% 0)}
+.wk-l{clip-path:inset(87.5% 50% -2% -10%);transform-origin:50% 88%}
+.wk-r{clip-path:inset(87.5% -10% -2% 50%);transform-origin:50% 88%}
 .wk-shadow{position:absolute;left:-30%;right:-30%;bottom:-3%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));transform-origin:50% 50%}
 .feed.live .fw-n{top:3.2rem;left:0;right:0}
 @media (max-width:899px){.feed.live .fw-n{top:2.1rem}}
 @media (max-width:899px){.feed.live .feed-words:has(.fw-k.on) .fw li{opacity:0!important}}
 .page.study{transition:transform .6s cubic-bezier(.2,.9,.25,1)}
 .is-open .page.study{transform:translate3d(0,calc(var(--w)*-.3),0)}
+
+/* hero pass 2: the trail and the followers (built by v9.js inside .scene) */
+.trail{position:absolute;inset:0;pointer-events:none}
+.art .trail img{position:absolute;left:0;top:0;width:7.5%;height:auto;aspect-ratio:180/96;object-fit:fill;transform-origin:0 0;opacity:0;will-change:opacity}
+.follower{position:absolute;left:0;top:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.art .follower img{display:block;width:100%;height:100%;object-fit:fill}

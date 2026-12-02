@@ -59,11 +59,9 @@ var walking=false;
   body.className="wk wk-body";legL.className="wk wk-l";legR.className="wk wk-r";sh.className="wk-shadow";
   legL.appendChild(img.cloneNode());legR.appendChild(img.cloneNode());body.appendChild(img);
   walker.appendChild(sh);walker.appendChild(legL);walker.appendChild(legR);walker.appendChild(body);walker.classList.add("stepping");
-  var imgs=[].slice.call(scene.querySelectorAll("img"));
-  scene.hidden=false;imgs.forEach(function(i){i.loading="eager"});
-  Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve()})).then(start);
-  /* road geometry in painting pixels (2400 x 4267); horizon at y 2040; vanishing point near x 1345 */
-  var P0=[967,3557],P1=[1050,3150],P2=[1290,2880],P3=[1345,2650],HOR=2040,FEET0=3557-HOR,STEPS=13;
+  scene.hidden=false;
+  /* road geometry in painting pixels (2400 x 4267), hero pass 2: feet start at (1017,3280), the road runs up and to the right; horizon at y 1520 */
+  var P0=[1017,3280],P1=[990,2850],P2=[1240,2650],P3=[1560,2250],HOR=1520,FEET0=3280-HOR,STEPS=13;
   var k=1,dist=1,top=0,cur=-1,tgt=0,rafId=0,last=0,fh=1;
   /* The push-in toward the horizon re-samples the whole painting every frame. With a GPU that is free; on software
      rendering (GPU acceleration off, "Microsoft Basic Render Driver", SwiftShader) it costs frames, so there the
@@ -71,8 +69,22 @@ var walking=false;
   var gpu=(function(){try{var c=d.createElement("canvas"),g=c.getContext("webgl")||c.getContext("experimental-webgl");if(!g)return false;
     var x=g.getExtension("WEBGL_debug_renderer_info"),r=String(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER));
     return !/swiftshader|llvmpipe|software|basic render/i.test(r)}catch(e){return false}})();
-  function measure(){var r=track.getBoundingClientRect();top=r.top+w.scrollY;dist=Math.max(1,track.offsetHeight-hero.offsetHeight);k=scene.offsetWidth/2400;fh=walker.offsetHeight||1}
+  function measure(){var r=track.getBoundingClientRect();top=r.top+w.scrollY;dist=Math.max(1,track.offsetHeight-hero.offsetHeight);k=scene.offsetWidth/2400;fh=walker.offsetHeight||1;place()}
   function bez(t,a,b,c,e){var u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*e}
+  /* The road below his first step (for the followers): x of the road's centre at a given y, painting pixels */
+  function roadX(y){if(y>=3280)return 1017-(y-3280)*.118;var lo=0,hi=1;for(var i=0;i<18;i++){var m=(lo+hi)/2;bez(m,P0[1],P1[1],P2[1],P3[1])>y?lo=m:hi=m}return bez(lo,P0[0],P1[0],P2[0],P3[0])}
+  /* Footprints: 26 moonlit prints on the path behind him, one per step. Positions are written once per measure; per frame only opacity moves. */
+  var NPR=26,prints=[],FOLK=[[270,663,.489,.12],[287,691,.522,.29],[250,640,.488,.46],[284,696,.479,.62],[255,657,.509,.78]],folk=[];
+  var layer=d.createElement("div");layer.className="trail";scene.insertBefore(layer,walker);
+  for(var i=0;i<NPR;i++){var im=d.createElement("img");im.src="/assets/img/footprint.webp?v=9";im.alt="";im.decoding="async";
+    var t=(i+.6)/(NPR+.4),side=i%2?1:-1;prints.push({el:im,t:t,side:side});layer.appendChild(im)}
+  /* Followers: five soft shadow people on the narrow path behind him (between him and us), revealed one by one by scroll, always smaller than him, never past him */
+  FOLK.forEach(function(f,i){var el=d.createElement("div");el.className="follower";el.style.width=(1340*f[0]/f[1]/24).toFixed(3)+"%";el.style.aspectRatio=f[0]+"/"+f[1];el.style.transformOrigin=(f[2]*100).toFixed(1)+"% 100%";
+    var im=d.createElement("img");im.src="/assets/img/follower-"+(i+1)+".webp?v=9";im.alt="";el.appendChild(im);scene.insertBefore(el,walker);folk.push({el:el,w:f[0],h:f[1],fx:f[2],at:f[3]})});
+  function place(){prints.forEach(function(q){var x=bez(q.t,P0[0],P1[0],P2[0],P3[0]),y=bez(q.t,P0[1],P1[1],P2[1],P3[1]),s=(y-HOR)/FEET0;
+    q.el.style.transform="translate3d("+((x+q.side*22*s-90*s)*k).toFixed(2)+"px,"+((y-14*s-48*s)*k).toFixed(2)+"px,0) scale("+s.toFixed(4)+")"})}
+  var imgs=[].slice.call(scene.querySelectorAll("img"));imgs.forEach(function(i){i.loading="eager"});
+  Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve()})).then(start);
   function render(p){
     var e=eio(p);
     var x=bez(e,P0[0],P1[0],P2[0],P3[0]),y=bez(e,P0[1],P1[1],P2[1],P3[1]);
@@ -87,7 +99,17 @@ var walking=false;
       legL.style.transform="translate3d(0,"+(-a*fh*.026).toFixed(2)+"px,0) scaleY("+(1-a*.1).toFixed(3)+")";
       legR.style.transform="translate3d(0,"+(-b*fh*.026).toFixed(2)+"px,0) scaleY("+(1-b*.1).toFixed(3)+")"}
     if(!reduce)scene.style.transform=gpu?"scale("+(1+.055*e).toFixed(4)+")":"translate3d(0,"+(e*fh*.05).toFixed(1)+"px,0)";
-    var fade=clamp((e-.74)/.26);walker.style.opacity=(1-.3*fade*fade).toFixed(3);
+    var fade=clamp((e-.74)/.26),wo=1-.3*fade*fade;walker.style.opacity=wo.toFixed(3);
+    /* trail: a print shows once he is a step past it, then settles to a faint glow */
+    for(var i=0;i<NPR;i++){var q=prints[i],a=clamp((e-q.t-.012)/.03);q.el.style.opacity=a?(a*(.35+.5*Math.exp(-(e-q.t)/.3))).toFixed(3):"0"}
+    /* followers: a chain down the path, each one's head just below the feet of the one ahead */
+    var fy=y,fhh=1340*s*.95;
+    for(var j=0;j<folk.length;j++){var f=folk[j],r=clamp((e-f.at)/.1);
+      if(!r){if(f.on){f.el.style.opacity="0";f.on=0}continue}
+      var sf=s*(.64-.05*j),hh=1340*sf,yy=fy+.02*fhh+hh,xx=roadX(yy)+(j%2?1:-1)*(40+18*j)*sf;
+      var fb=reduce?0:Math.abs(Math.sin(ph-1.3*(j+1)))*1.4*sf;
+      f.el.style.transform="translate3d("+((xx-f.fx*1340*f.w/f.h)*k).toFixed(2)+"px,"+((yy-1340)*k-fb).toFixed(2)+"px,0) scale("+(sf*(.9+.1*r)).toFixed(4)+")";
+      f.el.style.opacity=(r*(.86-.06*j)*wo).toFixed(3);f.on=1;fy=yy;fhh=hh}
     var h=clamp((p-.5)/.42);if(heroIn)heroIn.style.opacity=(1-h).toFixed(3)}
   function frame(t){rafId=0;var dt=last?Math.min(64,t-last):16;last=t;
     tgt=clamp((w.scrollY-top)/dist);
