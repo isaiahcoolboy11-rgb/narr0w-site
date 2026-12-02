@@ -7,7 +7,39 @@
 @keyframes veilsheen{0%{transform:translateX(-120%)}22%,100%{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){.badge.gated .veil::after{animation:none;display:none}}
 .cta .release,.hero-cta .release{margin-top:1rem;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.05rem;color:rgba(239,228,207,.66)}
-/* founder letter: a note, with the narrow-way line down its edge */
+/* founder: a PSA, one idea per screen */
+.founder .scr{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(5.5rem,13vw,8rem) 0}
+.founder .scr.open{min-height:92svh;padding-top:clamp(6rem,14vw,9rem)}
+.founder .scr .wrap{display:flex;flex-direction:column;align-items:flex-start}
+.founder .beat::before{content:"";position:absolute;left:var(--gutter,1.75rem);top:0;width:1px;height:clamp(3rem,8vw,5.5rem);background:linear-gradient(rgba(217,190,134,0),#b8995f)}
+.founder .open h1{font-style:italic;font-weight:400;font-size:clamp(3rem,13.4vw,8.6rem);line-height:.98;letter-spacing:-.015em;max-width:11ch}
+.founder .open h1 em{color:#d9be86}
+.founder .open .lead{margin-top:clamp(1.6rem,4vw,2.6rem);font-size:clamp(1.4rem,4.8vw,1.9rem);line-height:1.35;color:rgba(239,228,207,.7);max-width:24ch}
+.founder .is{font-style:italic;font-size:clamp(1.3rem,4.4vw,1.7rem);color:rgba(239,228,207,.6);margin:0 0 .5rem}
+.founder .word{font-weight:400;font-size:clamp(2.6rem,13.2vw,9.5rem);line-height:.92;letter-spacing:.03em;color:#efe4cf;margin:0 0 clamp(1.8rem,5vw,3rem)}
+.founder .word::after{content:"";display:inline-block;width:.1em;height:.1em;border-radius:50%;background:#d9be86;margin-left:.1em}
+.founder .copy{max-width:31rem}
+.founder .copy p{font-size:clamp(1.3rem,4.6vw,1.65rem);line-height:1.45;margin:0 0 1.2rem;color:rgba(239,228,207,.72)}
+.founder .copy p.em,.founder .copy .em{color:#efe4cf}
+.founder .ring5{position:relative;display:block;width:92px;height:92px;margin-top:1.8rem;border:1px solid rgba(217,190,134,.28);border-radius:50%}
+.founder .ring5 i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#15110a;border:1.5px solid #d9be86}
+.founder .ring5 i:nth-child(1){transform:rotate(0deg) translateY(-46px)}
+.founder .ring5 i:nth-child(2){transform:rotate(72deg) translateY(-46px)}
+.founder .ring5 i:nth-child(3){transform:rotate(144deg) translateY(-46px)}
+.founder .ring5 i:nth-child(4){transform:rotate(216deg) translateY(-46px)}
+.founder .ring5 i:nth-child(5){transform:rotate(288deg) translateY(-46px)}
+.founder .close .big{font-style:italic;font-weight:400;font-size:clamp(2.3rem,9.2vw,5.8rem);line-height:1.04;letter-spacing:-.012em;max-width:16ch;margin:0}
+.founder .close .big.gold{color:#d9be86;margin-bottom:clamp(2rem,5vw,3rem)}
+.founder .close .copy{margin-bottom:0}
+.founder .close .who{margin:1.8rem 0 0}
+.founder .close .cta{margin-top:2rem}
+.js .founder .reveal{opacity:0;transform:translate3d(0,26px,0) scale(.96);transform-origin:50% 100%;transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.js .founder .reveal.in{opacity:1;transform:none}
+.founder .copy.reveal{transition-delay:.12s}
+@media (prefers-reduced-motion:reduce){.js .founder .reveal{opacity:1;transform:none;transition:none}}
+/* home final line */
+.final .find{font-style:italic;font-size:clamp(1.8rem,6.2vw,3rem);line-height:1.12;max-width:18ch;margin:0 0 clamp(1.6rem,4vw,2.4rem);color:#efe4cf}
+.final .find em{color:#d9be86}
 .eyebrow{display:flex;align-items:center;gap:.8em;margin:0 0 1.4rem;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#b8995f}
 .eyebrow::before{content:"";flex:none;width:.62em;height:1.25em;border:1.5px solid #b8995f;border-radius:50%;background:linear-gradient(90deg,transparent calc(50% - .5px),#d9be86 calc(50% - .5px),#d9be86 calc(50% + .5px),transparent calc(50% + .5px))}
-.founder .letter .wrap.prose{width:auto;max-width:42rem;margin-inline:var(--gutter,1.75rem);padding:0 0 0 clamp(1.1rem,4vw,2.4rem);border-left:1px solid rgba(217,190,134,.2)}
+@media (min-width:900px){.founder .copy{max-width:38rem}.founder .copy p{font-size:1.85rem}.founder .open .lead{font-size:2.1rem}}
