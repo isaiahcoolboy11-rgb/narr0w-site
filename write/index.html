@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Write to us · NARR0W</title>
+<meta name="description" content="Write a letter to NARR0W.">
+<meta name="theme-color" content="#0f0c09">
+<link rel="canonical" href="https://narr0wapp.com/write/">
+<meta property="og:site_name" content="NARR0W">
+<meta property="og:title" content="Write to us · NARR0W">
+<meta property="og:description" content="Write a letter to NARR0W.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://narr0wapp.com/write/">
+<meta property="og:image" content="https://narr0wapp.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Write to us · NARR0W">
+<meta name="twitter:description" content="Write a letter to NARR0W.">
+<meta name="twitter:image" content="https://narr0wapp.com/assets/img/og.png">
+<meta name="apple-itunes-app" content="app-id=6761238293">
+<link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="inner write">
+<a class="skip" href="#lt">Skip to the letter</a>
+<div class="bar"><a class="logo" href="/" aria-label="NARR0W home"><img src="/assets/img/wordmark-sm.svg" width="7480" height="1895" alt="NARR0W"></a></div>
+<main>
+<section class="write-page">
+<div class="wrap">
+<h1 class="fade d1">Write to us.</h1>
+<div class="stage fade d2">
+<form class="paper" id="lt" data-to="support@narr0wapp.com" novalidate>
+<img class="ink" src="/assets/img/wordmark-ink.svg" width="7480" height="1895" alt="NARR0W">
+<img class="seal" src="/assets/img/seal.svg" width="100" height="100" alt="">
+<fieldset class="kinds">
+<legend class="sr">What is this about</legend>
+<label><input type="radio" name="kind" value="hello" checked><span>Hello</span></label>
+<label><input type="radio" name="kind" value="feedback"><span>Feedback</span></label>
+<label><input type="radio" name="kind" value="bug"><span>Bug</span></label>
+</fieldset>
+<p class="hint" id="lt-hint" hidden>Include your iPhone model and iOS version.</p>
+<p class="salut">Dear NARR0W,</p>
+<label class="sr" for="lt-msg">Your message</label>
+<textarea id="lt-msg" name="message" rows="7" placeholder="Write here." required></textarea>
+<div class="pair">
+<div><label class="sr" for="lt-name">Your name</label><input id="lt-name" name="name" type="text" placeholder="Your name" autocomplete="name"></div>
+<div><label class="sr" for="lt-email">Your email</label><input id="lt-email" name="email" type="email" placeholder="Your email, for a reply" autocomplete="email" inputmode="email"></div>
+</div>
+<div class="foot"><p class="to">To support@narr0wapp.com</p><button type="submit">Send</button></div>
+<p class="err" id="lt-err" role="alert"></p>
+</form>
+<div class="sent" id="lt-sent" hidden>
+<p class="done">Your letter is ready in your mail app.</p>
+<p class="small">Nothing is sent until you press send there. If it did not open, write to <a href="mailto:support@narr0wapp.com">support@narr0wapp.com</a>.</p>
+</div>
+</div>
+<p class="review fade d3"><a href="https://apps.apple.com/app/id6761238293?action=write-review">Loved it? Leave a review on the App Store.</a></p>
+</div>
+</section>
+</main>
+<footer class="site">
+<div class="wrap">
+<p class="more-h">More from NARR0W</p>
+<nav class="more" aria-label="More from NARR0W"><a href="/shop/">Shop</a><a href="/founder/">Founder</a><a href="/write/">Write to us</a></nav>
+<nav class="legal" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav>
+<p class="fine">&copy; 2026 NARR0W<br>Because narrow is the gate. Matthew 7:14</p>
+</div>
+</footer>
+<script>
+(function(){var n=document.querySelectorAll(".reveal");if(!("IntersectionObserver" in window)){n.forEach(function(e){e.classList.add("in")});return}
+var o=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});n.forEach(function(e){o.observe(e)})})();
+</script>
+<script>
+(function(){var f=document.getElementById("lt");if(!f)return;
+var sent=document.getElementById("lt-sent"),err=document.getElementById("lt-err"),hint=document.getElementById("lt-hint");
+function syncHint(){var k=(f.querySelector("input[name=kind]:checked")||{}).value;if(hint)hint.hidden=k!=="bug"}
+f.addEventListener("change",function(e){if(e.target.name==="kind")syncHint()});
+try{var t=(new URLSearchParams(location.search).get("type")||"").toLowerCase();
+if(t==="feedback"||t==="bug"||t==="hello"){var r=f.querySelector('input[name=kind][value="'+t+'"]');if(r)r.checked=true}}catch(e){}
+syncHint();
+f.addEventListener("submit",function(e){e.preventDefault();
+var m=f.message.value.trim(),n=f.name.value.trim(),em=f.email.value.trim();
+if(!m){err.textContent="Please write a message first.";f.message.focus();return}
+if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent="That email address does not look right.";f.email.focus();return}
+err.textContent="";
+var body=m+(n||em?"\n\n":"")+(n?n:"")+(n&&em?"\n":"")+(em?em:"");
+var subjects={hello:"Hello · NARR0W",feedback:"Feedback · NARR0W",bug:"Bug · NARR0W"};
+var kind=(f.querySelector("input[name=kind]:checked")||{}).value||"hello";
+var url="mailto:"+f.getAttribute("data-to")+"?subject="+encodeURIComponent(subjects[kind]||subjects.hello)+"&body="+encodeURIComponent(body);
+function done(){f.hidden=true;sent.hidden=false;sent.classList.add("in");window.location.href=url}
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce||!f.animate){done();return}
+f.querySelector("button").disabled=true;
+var a=f.animate([
+{transform:"perspective(900px) rotateX(0) translateY(0) scale(1)",opacity:1,offset:0},
+{transform:"perspective(900px) rotateX(38deg) translateY(0) scale(.9,.62)",opacity:1,offset:.42,easing:"cubic-bezier(.5,0,.2,1)"},
+{transform:"perspective(900px) rotateX(38deg) translateY(-70vh) scale(.82,.5)",opacity:0,offset:1}
+],{duration:620,fill:"forwards",easing:"cubic-bezier(.45,0,.25,1)"});
+a.onfinish=done;setTimeout(function(){if(!sent.classList.contains("in"))done()},900)});})();
+</script>
+</body>
+</html>
