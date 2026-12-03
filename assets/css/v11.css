@@ -708,6 +708,7 @@ section[id]{scroll-margin-top:1.5rem}
 .cbul li{position:relative;padding:.7rem 0 .7rem 1.4rem;font-size:clamp(1.15rem,2.2vw,1.35rem);line-height:1.35;color:rgba(239,228,207,.86);border-top:1px solid rgba(239,228,207,.08)}
 .cbul li:last-child{border-bottom:1px solid rgba(239,228,207,.08)}
 .cbul li::before{content:"";position:absolute;left:0;top:1.15em;width:.45em;height:.45em;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(217,190,134,.35)}
+.c-close{margin:1.6rem 0 0;max-width:28ch;font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);line-height:1.35;color:rgba(239,228,207,.82)}
 .m-circle{padding-top:clamp(3.5rem,10vh,6rem);padding-bottom:clamp(3rem,8vh,5rem)}
 .m-circle .mgrid{grid-template-columns:1fr}
 
