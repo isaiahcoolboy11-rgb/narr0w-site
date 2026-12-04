@@ -43,7 +43,7 @@
       <p class="effective">Effective date: December 1, 2026</p>
 
       <p>NARR0W ("we", "us") is an iPhone app for reading the Bible, made by Isaiah Howard. This policy explains what we collect, why, who helps us run the app, and how to delete your data.</p>
-      <p>Short version: we collect only what the app needs to work. We do not sell your data, we do not show ads, and we do not track you across other companies' apps or websites. This version of NARR0W has no AI features, so nothing you read or type is sent to an AI service.</p>
+      <p>Short version: we collect only what the app needs to work. We do not sell your data, we do not show ads, and we do not track you across other companies' apps or websites. NARR0W has no interactive AI, so nothing you read or type is sent to an AI service. The optional narration is a pre-recorded reading in AI-generated voices; your data is not sent to the company that produced them.</p>
 
       <h2>You can use NARR0W without an account</h2>
       <p>You can borrow the book, buy it, and read it without creating an account, or continue as a guest. The free borrow timer lives only on your phone, in the iOS Keychain. To check the borrow clock, the app asks our server for the current time. It sends nothing about you when it does that.</p>
@@ -96,13 +96,15 @@
       <p>Highlights, bookmarks, and personal notes stay on your phone.</p>
 
       <h2>Narration</h2>
-      <p>Narration is turned off in this version of the app, so no audio is streamed or downloaded. If we turn it on in a later version, we will update this policy first.</p>
+      <p>Narration is optional. When you tap play, the chapter audio streams from our content delivery network (Amazon CloudFront) and may be cached on your phone so it plays offline. Like loading any web file, streaming exposes your IP address and basic device and network information to the network provider; that information is used only to deliver the file and keep the service secure.</p>
+      <p>The narration is the NARR0W Translation, recorded ahead of time in AI-generated voices, so the spoken words can differ from the Amplified reading text on the page. Your personal data is not sent to the company that produced the voices.</p>
 
       <h2>Who helps us run NARR0W</h2>
       <p>We share data only with companies that run parts of the app for us, and only so they can do that job.</p>
       <ul>
         <li>Supabase: account sign-in and the database, including Circle of Five data</li>
         <li>Render: hosts our app server</li>
+        <li>Amazon CloudFront: delivers the narration audio, receiving your IP address to serve the file</li>
         <li>RevenueCat: checks and records your App Store purchases. It gets your account ID (or an anonymous ID) and your purchase history</li>
         <li>Apple: payments, Sign in with Apple, and push notification delivery</li>
         <li>Expo: push notification delivery and app updates</li>
