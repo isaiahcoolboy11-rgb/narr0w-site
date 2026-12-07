@@ -1,0 +1,92 @@
+/* /christmas/card. Sends the form to submit_card_address and shows what came back.
+   The link carries a private token: ?t=... (64 hex characters). Nothing else is stored. */
+(function(){
+  var URL="https://yqjjyzrpgegadykbhfnz.supabase.co";
+  var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxamp5enJwZ2VnYWR5a2JoZm56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMjk3MzcsImV4cCI6MjA4ODkwNTczN30.dNIWi4UVudTXLKhWwBkz95xNSQwQHETN9HLDiuYwzV4";
+  var headers={"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"};
+
+  var MSG={
+    ok:["Thank you.","Your card is on its way. We use your address only to mail it, then we delete it."],
+    already:["We have your address.","Your card is coming. Nothing more to do."],
+    full:["The cards are spoken for.","Thank you for hosting. We're grateful you're one of the rooms."],
+    invalid:["This link doesn't work.","Reply to the email you got from us and we'll sort it out."],
+    broken:["Something went wrong.","Please try again in a little while. Or email support@narr0wapp.com."]
+  };
+
+  var form=document.getElementById("card-form");
+  if(!form) return;
+  var err=document.getElementById("err");
+  var btn=document.getElementById("send");
+  var result=document.getElementById("result");
+  var head=document.getElementById("r-head");
+  var detail=document.getElementById("r-detail");
+
+  var token="";
+  try{ token=(new URLSearchParams(location.search).get("t")||"").trim(); }catch(e){}
+  var tokenOk=/^[0-9a-f]{64}$/i.test(token);
+  // Keep the token out of the address bar and browser history once we have it.
+  if(tokenOk){ try{ history.replaceState(null,"",location.pathname); }catch(e){} }
+
+  function show(key){
+    var m=MSG[key]||MSG.broken;
+    head.textContent=m[0];
+    detail.textContent=m[1];
+    result.hidden=false;
+    document.body.classList.add("is-result");
+    try{ head.focus(); }catch(e){}
+  }
+
+  if(!tokenOk){ show("invalid"); return; }
+
+  function val(id){ return (document.getElementById(id).value||"").trim(); }
+  function mark(id,bad){ document.getElementById(id).setAttribute("aria-invalid",bad?"true":"false"); }
+
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    if(btn.disabled) return;
+    err.textContent="";
+    var hp=form.elements["company"];
+    if(hp&&hp.value){ show("ok"); return; } // bots: say thanks, send nothing
+
+    var body={
+      p_token:token,
+      p_name:val("f-name"),
+      p_line1:val("f-line1"),
+      p_line2:val("f-line2")||null,
+      p_city:val("f-city"),
+      p_region:val("f-region")||null,
+      p_postal:val("f-postal")||null,
+      p_country:val("f-country")
+    };
+    var bad=false;
+    [["f-name",body.p_name],["f-line1",body.p_line1],["f-city",body.p_city],["f-country",body.p_country.length<2?"":body.p_country]].forEach(function(p){
+      var empty=!p[1]; mark(p[0],empty); if(empty&&!bad){ bad=true; document.getElementById(p[0]).focus(); }
+    });
+    if(bad){ err.textContent="Please fill in the name, street, city and country."; return; }
+
+    btn.disabled=true;
+    var label=btn.textContent; btn.textContent="Sending";
+    fetch(URL+"/rest/v1/rpc/submit_card_address",{method:"POST",headers:headers,body:JSON.stringify(body)})
+      .then(function(res){
+        // 404 / PGRST202 = the function isn't live yet. Anything not OK is a friendly error.
+        if(!res.ok) throw new Error("rpc "+res.status);
+        return res.json();
+      })
+      .then(function(data){
+        var s=data&&data.status;
+        if(s==="ok"||s==="already"||s==="full") return show(s);
+        if(s==="invalid"){
+          if(data.reason==="fields"){
+            err.textContent="Something in the address looks off. Please check it.";
+            btn.disabled=false; btn.textContent=label; return;
+          }
+          return show("invalid");
+        }
+        throw new Error("unexpected");
+      })
+      .catch(function(){
+        err.textContent="That didn't go through. Please try again in a little while, or email support@narr0wapp.com.";
+        btn.disabled=false; btn.textContent=label;
+      });
+  });
+})();

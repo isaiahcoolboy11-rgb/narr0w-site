@@ -1,0 +1,33 @@
+/* /christmas/card: the address form. Reuses the Christmas mural and the paper from v3.css. */
+.card-page main{position:relative;z-index:2}
+.card-page .card-sec{padding:.5rem 0 calc(3rem + env(safe-area-inset-bottom));min-height:calc(100svh - 5.5rem);display:flex;align-items:center}
+.card-page .stage{width:100%;max-width:30rem;margin:0}
+.card-page .paper{padding:1.8rem 1.5rem 1.5rem}
+.card-page .paper .ink{width:4.4rem;margin:0 0 1.2rem}
+.card-page .card-ask{margin:0 0 .9rem;font-style:italic;font-weight:400;font-size:clamp(1.6rem,6vw,2rem);line-height:1.2;letter-spacing:0;color:#2b2118}
+.card-page .fld{display:block;margin:.95rem 0 0;font-family:var(--sans);font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(43,33,24,.62)}
+.card-page .fld .opt{text-transform:none;letter-spacing:.02em}
+.card-page .paper input{font-size:clamp(1.2rem,4.6vw,1.45rem);line-height:1.8rem;min-height:46px}
+.card-page .row{display:grid;grid-template-columns:1fr;gap:0 1.2rem}
+.card-page .col{min-width:0}
+.card-page .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.card-page .paper-foot{display:flex;justify-content:flex-end;margin-top:1.5rem}
+.card-page .paper .note{margin:1.1rem 0 0;font-family:var(--sans);font-size:.75rem;line-height:1.55;color:rgba(43,33,24,.7)}
+.card-page .paper .note a{color:#6a5428;text-decoration:none;border-bottom:1px solid rgba(106,84,40,.35)}
+.card-page .paper .err{min-height:1.3em}
+.card-page .paper input[aria-invalid="true"]{border-bottom-color:#7a2e1a}
+
+.card-page .card-result{width:100%;max-width:26rem}
+.card-page .card-result[hidden]{display:none}
+.card-page .card-result .rh{margin:0;font-style:italic;font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.06;letter-spacing:-.012em;color:var(--cream);outline:none}
+.card-page .card-result .rd{margin:1.1rem 0 0;font-size:clamp(1.2rem,4.4vw,1.5rem);line-height:1.4;color:var(--gold)}
+.card-page .card-result .rl{margin:1.6rem 0 0;font-family:var(--sans);font-size:.85rem}
+.card-page .card-result .rl a{color:rgba(239,228,207,.78);text-decoration:none;border-bottom:1px solid rgba(217,190,134,.35)}
+.card-page .card-result .rl a:hover{color:var(--gold)}
+.card-page.is-result .stage{display:none}
+
+@media (min-width:800px){
+  .card-page .stage{max-width:34rem}
+  .card-page .paper{padding:2.4rem 2.4rem 1.8rem}
+  .card-page .row{grid-template-columns:1fr 1fr}
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your card · NARR0W</title>
+<meta name="description" content="Where should we send your NARR0W Christmas card?">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0c09">
+<link rel="canonical" href="https://narr0wapp.com/christmas/card">
+<link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/site8.css">
+<link rel="stylesheet" href="/assets/css/christmas.css?v=6">
+<link rel="stylesheet" href="/assets/css/christmas-card.css?v=1">
+<script src="/assets/js/christmas-card.js?v=1" defer></script>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="inner christmas card-page">
+<a class="skip" href="#card">Skip to the form</a>
+<div class="mural" aria-hidden="true">
+<picture>
+<source type="image/webp" media="(min-width: 800px)" srcset="/assets/img/christmas-mural-wide.webp">
+<source type="image/jpeg" media="(min-width: 800px)" srcset="/assets/img/christmas-mural-wide.jpg">
+<source type="image/webp" srcset="/assets/img/christmas-mural-portrait.webp">
+<img src="/assets/img/christmas-mural-portrait.jpg" width="720" height="1280" alt="" decoding="async">
+</picture>
+<div class="scrim"></div>
+</div>
+<div class="bar"><a class="logo" href="/christmas/" aria-label="NARR0W Christmas Eve"><img src="/assets/img/wordmark-sm.svg" width="7480" height="1895" alt="NARR0W"></a></div>
+<main id="card">
+<section class="card-sec">
+<div class="wrap">
+<div class="stage" id="stage">
+<form class="paper" id="card-form" novalidate>
+<img class="ink" src="/assets/img/wordmark-ink.svg" width="7480" height="1895" alt="NARR0W">
+<h1 class="card-ask">Where should we send your card?</h1>
+<label class="fld" for="f-name">Name on the envelope</label>
+<input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+<label class="fld" for="f-line1">Street address</label>
+<input id="f-line1" name="line1" type="text" autocomplete="address-line1" maxlength="120" required>
+<label class="fld" for="f-line2">Apartment, suite <span class="opt">(optional)</span></label>
+<input id="f-line2" name="line2" type="text" autocomplete="address-line2" maxlength="120">
+<div class="row">
+<div class="col">
+<label class="fld" for="f-city">City</label>
+<input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required>
+</div>
+<div class="col">
+<label class="fld" for="f-region">State or region</label>
+<input id="f-region" name="region" type="text" autocomplete="address-level1" maxlength="80">
+</div>
+</div>
+<div class="row">
+<div class="col">
+<label class="fld" for="f-postal">Postal code</label>
+<input id="f-postal" name="postal" type="text" autocomplete="postal-code" maxlength="20">
+</div>
+<div class="col">
+<label class="fld" for="f-country">Country</label>
+<input id="f-country" name="country" type="text" autocomplete="country-name" maxlength="60" value="United States" required>
+</div>
+</div>
+<p class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></p>
+<div class="paper-foot"><button type="submit" id="send">Send me a card</button></div>
+<p class="note">We use your address only to mail the card, then we delete it. <a href="/privacy">Privacy</a></p>
+<p class="err" id="err" role="status" aria-live="polite"></p>
+</form>
+</div>
+<div class="card-result" id="result" hidden>
+<p class="rh" id="r-head" tabindex="-1"></p>
+<p class="rd" id="r-detail"></p>
+<p class="rl"><a href="/christmas/">Back to Christmas Eve</a></p>
+</div>
+</div>
+</section>
+</main>
+<footer class="site">
+<div class="wrap">
+<a class="foot-home" href="/">NARR0W</a>
+<nav class="legal" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<p class="fine">Because narrow is the gate. Matthew 7:14</p>
+</div>
+</footer>
+</body>
+</html>
