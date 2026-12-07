@@ -28,9 +28,10 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/v3.css">
 <link rel="stylesheet" href="/assets/css/site8.css">
-<link rel="stylesheet" href="/assets/css/christmas.css">
+<link rel="stylesheet" href="/assets/css/christmas.css?v=3">
 <script src="/assets/js/site8.js" defer></script>
-<script src="/assets/js/christmas.js" defer></script>
+<script src="/assets/js/qrcodegen.min.js?v=1" defer></script>
+<script src="/assets/js/christmas.js?v=3" defer></script>
 <script>document.documentElement.classList.add("js");try{if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver" in window)document.documentElement.classList.add("sfi")}catch(e){}</script>
 </head>
 <body class="inner christmas">
@@ -49,7 +50,8 @@
 <section class="hero" id="hero">
 <div class="wrap">
 <div class="hero-copy">
-<h1 class="fade d1">Christmas Eve.<br>Luke 2.<br><em>Together.</em></h1>
+<p class="invite-lead fade d1" id="invite-lead" hidden></p>
+<h1 class="fade d1" id="headline">Christmas Eve.<br>Luke 2.<br><em>Together.</em></h1>
 <p class="sub fade d2">8 PM. Read the story out loud with your people, wherever you are.</p>
 <p class="count fade d3" id="count">0 rooms. 0 readers. 0 cities.</p>
 <p class="goal fade d3">The goal is 1,000 of us.</p>
@@ -70,8 +72,13 @@
 <div class="written" id="written" hidden></div>
 <label class="ask" id="ask" for="line">Your name.</label>
 <input id="line" name="line" type="text" autocomplete="name" maxlength="80">
+<div class="choices" id="choices" hidden></div>
 <p class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></p>
 <div class="paper-foot"><button type="submit" id="go-on">Continue</button></div>
+<label class="wall-opt" id="wall-opt" hidden>
+<input type="checkbox" id="on-the-wall" checked>
+<span class="wall-copy"><strong>Put my room on the wall.</strong> Your first name and city, with the other rooms from Christmas Eve.</span>
+</label>
 <p class="note" id="note" hidden></p>
 <p class="err" id="err" role="status" aria-live="polite"></p>
 </form>
@@ -89,7 +96,47 @@
 <div class="wrap">
 <p class="thanks" id="thanks" tabindex="-1"></p>
 <p class="detail" id="detail"></p>
+<div class="invite-prompt" id="invite-prompt" hidden>
+<button type="button" class="ghost" id="invite-friends">Invite your friends</button>
+</div>
+<form class="name-ask" id="name-ask" hidden novalidate>
+<label class="ask-dark" for="invite-name">Your name, so they know it's you.</label>
+<input id="invite-name" name="invite-name" type="text" autocomplete="given-name" maxlength="80">
+<div class="name-ask-foot"><button type="submit" id="name-go">Continue</button></div>
+<p class="err dark" id="name-err" role="status" aria-live="polite"></p>
+</form>
+<div class="invite-block" id="invite-block" hidden>
+<article class="share-card" id="share-card">
+<img class="card-ink" src="/assets/img/wordmark-ink.svg" width="7480" height="1895" alt="NARR0W">
+<p class="card-room" id="card-room" hidden></p>
+<p class="card-who" id="card-who"></p>
+<p class="card-city" id="card-city"></p>
+<p class="card-event">Christmas Eve, 8 PM, Luke 2</p>
+<div class="card-qr" id="card-qr" role="img" aria-label="QR code for your invite link"></div>
+</article>
+<p class="share-cue" id="share-cue">Send this to your people.</p>
+<div class="share-acts">
+<button type="button" class="primary" id="share-btn">Share</button>
+<button type="button" class="ghost" id="copy-btn">Copy link</button>
+</div>
+</div>
 <p class="done-count" id="count-after"></p>
+</div>
+</section>
+
+<section class="next-read" id="next-read" hidden>
+<div class="wrap">
+<h2>Vote on what we read next.</h2>
+<p class="next-copy">In January, every room reads the chapter that wins.</p>
+<ul class="tally" id="tally" hidden></ul>
+<p class="tally-wait" id="tally-wait" hidden>The count stays hidden until 50 people have voted.</p>
+</div>
+</section>
+
+<section class="first-night" id="first-night" hidden>
+<div class="wrap">
+<h2>The First Night.</h2>
+<ul class="wall-list" id="wall-list"></ul>
 </div>
 </section>
 </main>

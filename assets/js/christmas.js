@@ -2,6 +2,21 @@
   var URL="https://yqjjyzrpgegadykbhfnz.supabase.co";
   var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxamp5enJwZ2VnYWR5a2JoZm56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMjk3MzcsImV4cCI6MjA4ODkwNTczN30.dNIWi4UVudTXLKhWwBkz95xNSQwQHETN9HLDiuYwzV4";
   var headers={"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"};
+  var INVITE_BASE="https://narr0wapp.com/christmas/";
+  var NAME_MAX=32;
+  var CITY_MAX=32;
+
+  // Flip to true only after the vote/wall migration is applied.
+  var ENABLE_VOTE_WALL=false;
+
+  // Swap labels or ids here. The proposed SQL allow-list must match.
+  var NEXT_CHAPTERS=[
+    {id:"john_1", label:"John 1"},
+    {id:"psalm_23", label:"Psalm 23"},
+    {id:"luke_15", label:"Luke 15"}
+  ];
+  var VOTE_REVEAL_AT=50;
+
   var reduced=false;
   try{reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 
@@ -32,6 +47,7 @@
     var b=document.getElementById("count-after");
     if(a) a.textContent=text;
     if(b) b.textContent=text;
+    renderVoteWall(data||{});
   }
 
   function loadCount(){
@@ -54,32 +70,241 @@
   var thanks=document.getElementById("thanks");
   var detail=document.getElementById("detail");
   var back=document.getElementById("back");
+  var inviteLead=document.getElementById("invite-lead");
+  var invitePrompt=document.getElementById("invite-prompt");
+  var inviteBlock=document.getElementById("invite-block");
+  var nameAsk=document.getElementById("name-ask");
+  var inviteName=document.getElementById("invite-name");
+  var nameErr=document.getElementById("name-err");
+  var cardWho=document.getElementById("card-who");
+  var cardCity=document.getElementById("card-city");
+  var cardRoom=document.getElementById("card-room");
+  var cardQr=document.getElementById("card-qr");
+  var shareBtn=document.getElementById("share-btn");
+  var copyBtn=document.getElementById("copy-btn");
+  var inviteFriends=document.getElementById("invite-friends");
+  var choices=document.getElementById("choices");
+  var wallOpt=document.getElementById("wall-opt");
+  var onTheWall=document.getElementById("on-the-wall");
+  var nextRead=document.getElementById("next-read");
+  var tally=document.getElementById("tally");
+  var tallyWait=document.getElementById("tally-wait");
+  var firstNight=document.getElementById("first-night");
+  var wallList=document.getElementById("wall-list");
 
   var PRIVACY='We only use your email for Christmas Eve and NARR0W updates. You can ask us to delete it at <a href="mailto:support@narr0wapp.com">support@narr0wapp.com</a>.';
   var REMIND_NOTE='This is an email reminder. Nothing is sent until we write you. '+PRIVACY;
+  var VOTE_NOTE='In January, every room reads the chapter that wins.';
+  var CHAPTER_IDS=NEXT_CHAPTERS.map(function(c){return c.id});
 
   var mode="host";
   var step=0;
-  var answers={name:"",city:"",people:"",email:""};
+  var answers={name:"",city:"",email:"",chapter:""};
+  var inviteLink="";
+  var roomNumber=null;
+  var copyTimer=0;
+
+  var voteStep={key:"chapter", ask:"What we read next.", type:"choice", note:VOTE_NOTE};
   var hostSteps=[
     {key:"name", ask:"Your name.", type:"text", auto:"name", max:80},
-    {key:"city", ask:"Where you are.", type:"text", auto:"address-level2", max:80},
-    {key:"people", ask:"How many of you.", type:"number", auto:"off", max:2, inputmode:"numeric"},
-    {key:"email", ask:"Your email.", type:"email", auto:"email", max:254, inputmode:"email", note:PRIVACY}
+    {key:"city", ask:"Where you are.", type:"text", auto:"address-level2", max:80}
   ];
-  var remindSteps=[
-    {key:"email", ask:"Your email.", type:"email", auto:"email", max:254, inputmode:"email", note:REMIND_NOTE}
-  ];
+  if(ENABLE_VOTE_WALL) hostSteps.push(voteStep);
+  hostSteps.push({key:"email", ask:"Your email.", type:"email", auto:"email", max:254, inputmode:"email", note:PRIVACY, wall:ENABLE_VOTE_WALL});
+  var remindSteps=ENABLE_VOTE_WALL
+    ? [voteStep, {key:"email", ask:"Your email.", type:"email", auto:"email", max:254, inputmode:"email", note:REMIND_NOTE}]
+    : [{key:"email", ask:"Your email.", type:"email", auto:"email", max:254, inputmode:"email", note:REMIND_NOTE}];
 
   function steps(){return mode==="host"?hostSteps:remindSteps}
 
   function show(el){if(el) el.hidden=false}
   function hide(el){if(el) el.hidden=true}
 
+  function cleanText(s, max){
+    s=String(s==null?"":s);
+    s=s.replace(/[\u0000-\u001F\u007F-\u009F]/g,"");
+    s=s.replace(/[<>]/g,"");
+    s=s.replace(/\s+/g," ").trim();
+    if(max && s.length>max) s=s.slice(0,max).trim();
+    return s;
+  }
+
+  function hasWord(s){
+    try{return /[\p{L}\p{N}]/u.test(s)}catch(e){return /[A-Za-z0-9]/.test(s)}
+  }
+
+  function isSafeParam(s){
+    if(s==null) return false;
+    s=String(s);
+    if(/[<>]/.test(s)) return false;
+    if(/https?:|javascript:|data:|\/\//i.test(s)) return false;
+    return true;
+  }
+
+  function firstNameOf(s){
+    if(!isSafeParam(s)) return "";
+    s=cleanText(s, 80);
+    if(!s) return "";
+    return cleanText(s.split(/\s+/)[0], NAME_MAX);
+  }
+
+  function chapterLabel(id){
+    var i;
+    for(i=0;i<NEXT_CHAPTERS.length;i++){
+      if(NEXT_CHAPTERS[i].id===id) return NEXT_CHAPTERS[i].label;
+    }
+    return "";
+  }
+
+  function inviteUrl(name, city){
+    var from=firstNameOf(name);
+    var place=cleanText(city, CITY_MAX);
+    if(!from || !hasWord(from)) return INVITE_BASE;
+    var url=INVITE_BASE+"?from="+encodeURIComponent(from);
+    if(place && hasWord(place)) url+="&city="+encodeURIComponent(place);
+    return url;
+  }
+
+  function qrSvg(text){
+    var Qr=window.qrcodegen && qrcodegen.QrCode;
+    if(!Qr) return "";
+    var qr=Qr.encodeText(text, Qr.Ecc.MEDIUM);
+    var n=qr.size, quiet=2, parts=[], x, y;
+    for(y=0;y<n;y++){
+      for(x=0;x<n;x++){
+        if(qr.getModule(x,y)) parts.push("M"+(x+quiet)+" "+(y+quiet)+"h1v1h-1z");
+      }
+    }
+    var dim=n+quiet*2;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+dim+' '+dim+'" shape-rendering="crispEdges" focusable="false"><rect width="100%" height="100%" fill="#efe4cf"/><path fill="#2b2118" d="'+parts.join("")+'"/></svg>';
+  }
+
+  function setRoomLabel(n){
+    if(!cardRoom) return;
+    if(ENABLE_VOTE_WALL && n && n>0){
+      cardRoom.textContent="Room #"+n;
+      cardRoom.hidden=false;
+    } else {
+      cardRoom.textContent="";
+      cardRoom.hidden=true;
+    }
+  }
+
+  function showShareCard(name, city){
+    var from=firstNameOf(name);
+    var place=cleanText(city, CITY_MAX);
+    if(!from || !hasWord(from)) return;
+    inviteLink=inviteUrl(from, place);
+    cardWho.textContent=from;
+    cardCity.textContent=place && hasWord(place)?place:"";
+    setRoomLabel(roomNumber);
+    cardQr.innerHTML=qrSvg(inviteLink);
+    hide(invitePrompt);
+    hide(nameAsk);
+    show(inviteBlock);
+    if(done) done.classList.add("has-card");
+  }
+
+  function applyInviteFromQuery(){
+    var params;
+    try{params=new URLSearchParams(window.location.search)}catch(e){return}
+    var from=firstNameOf(params.get("from"));
+    if(!from || !hasWord(from)) return;
+    inviteLead.textContent="";
+    inviteLead.appendChild(document.createTextNode(from+" invited you"));
+    inviteLead.appendChild(document.createElement("br"));
+    inviteLead.appendChild(document.createTextNode("to read "));
+    var em=document.createElement("em");
+    em.textContent="Luke 2";
+    inviteLead.appendChild(em);
+    inviteLead.appendChild(document.createElement("br"));
+    var keep=document.createElement("span");
+    keep.className="keep";
+    keep.textContent="on Christmas\u00A0Eve.";
+    inviteLead.appendChild(keep);
+    inviteLead.hidden=false;
+    document.body.classList.add("is-invited");
+  }
+  applyInviteFromQuery();
+
+  function renderChoices(){
+    if(!choices) return;
+    choices.innerHTML="";
+    NEXT_CHAPTERS.forEach(function(ch){
+      var btn=document.createElement("button");
+      btn.type="button";
+      btn.textContent=ch.label;
+      btn.setAttribute("aria-pressed", answers.chapter===ch.id ? "true" : "false");
+      btn.addEventListener("click", function(){
+        answers.chapter=ch.id;
+        renderChoices();
+        err.textContent="";
+      });
+      choices.appendChild(btn);
+    });
+  }
+
+  function renderVoteWall(data){
+    if(!ENABLE_VOTE_WALL){
+      hide(nextRead); hide(firstNight); hide(tally); hide(tallyWait);
+      return;
+    }
+
+    show(nextRead);
+    var votes=data.votes||{};
+    var total=Number(votes.total)||0;
+    var revealed=votes.revealed===true && total>=VOTE_REVEAL_AT;
+    var counts=votes.counts||{};
+    if(revealed){
+      tally.innerHTML="";
+      NEXT_CHAPTERS.forEach(function(ch){
+        var n=Number(counts[ch.id])||0;
+        var li=document.createElement("li");
+        var name=document.createElement("span");
+        name.textContent=ch.label;
+        var bar=document.createElement("span");
+        bar.className="bar";
+        var fill=document.createElement("span");
+        fill.style.width=(total?Math.round(n/total*100):0)+"%";
+        bar.appendChild(fill);
+        var num=document.createElement("span");
+        num.textContent=String(n);
+        li.appendChild(name);
+        li.appendChild(bar);
+        li.appendChild(num);
+        tally.appendChild(li);
+      });
+      show(tally);
+      hide(tallyWait);
+    } else {
+      hide(tally);
+      tally.innerHTML="";
+      show(tallyWait);
+    }
+
+    var wall=Array.isArray(data.wall)?data.wall:[];
+    wallList.innerHTML="";
+    var shown=0;
+    wall.forEach(function(row){
+      var first=firstNameOf(row && (row.first_name||row.name));
+      var city=cleanText(row && row.city, CITY_MAX);
+      if(!first || !hasWord(first)) return;
+      var li=document.createElement("li");
+      var line=first+"\u2019s room";
+      if(city && hasWord(city)) line+=", "+city;
+      li.textContent=line;
+      wallList.appendChild(li);
+      shown++;
+    });
+    if(shown) show(firstNight); else hide(firstNight);
+  }
+
   function openLetter(nextMode){
     mode=nextMode;
     step=0;
-    answers={name:"",city:"",people:"",email:""};
+    answers={name:"",city:"",email:"",chapter:""};
+    roomNumber=null;
+    if(onTheWall) onTheWall.checked=true;
     document.body.classList.add("is-writing");
     document.body.classList.remove("is-done");
     hide(hero); show(letter); hide(done);
@@ -87,13 +312,24 @@
     show(form);
     written.innerHTML="";
     written.hidden=true;
+    hide(inviteBlock); hide(invitePrompt); hide(nameAsk);
+    if(done) done.classList.remove("has-card");
     renderStep();
     if(back) back.focus();
-    setTimeout(function(){input.focus()}, 80);
+    setTimeout(function(){
+      var s=steps()[step];
+      if(s && s.type!=="choice") input.focus();
+    }, 80);
   }
 
   function closeLetter(){
-    if(step>0){step--; renderStep(); input.focus(); return}
+    if(step>0){
+      step--;
+      renderStep();
+      var s=steps()[step];
+      if(s && s.type!=="choice") input.focus();
+      return;
+    }
     document.body.classList.remove("is-writing","is-done");
     show(hero); hide(letter); hide(done);
     var start=mode==="remind"?document.getElementById("start-remind"):document.getElementById("start-host");
@@ -105,7 +341,7 @@
     var lines=[];
     if(answers.name) lines.push(answers.name);
     if(answers.city) lines.push(answers.city);
-    if(answers.people) lines.push(answers.people+" of you.");
+    if(answers.chapter) lines.push(chapterLabel(answers.chapter));
     if(!lines.length){written.hidden=true; return}
     lines.forEach(function(t){var p=document.createElement("p"); p.textContent=t; written.appendChild(p)});
     written.hidden=false;
@@ -115,28 +351,39 @@
     var s=steps()[step];
     err.textContent="";
     ask.textContent=s.ask;
-    input.type=s.type==="number"?"text":s.type;
-    input.autocomplete=s.auto||"off";
-    input.inputMode=s.inputmode||(s.type==="email"?"email":"text");
-    input.maxLength=s.max||80;
-    input.value=answers[s.key]||"";
-    input.setAttribute("aria-label", s.ask);
+    var choosing=s.type==="choice";
+    form.classList.toggle("is-choosing", choosing);
+    if(choosing){
+      hide(input);
+      show(choices);
+      renderChoices();
+    } else {
+      show(input);
+      hide(choices);
+      input.type=s.type==="number"?"text":s.type;
+      input.autocomplete=s.auto||"off";
+      input.inputMode=s.inputmode||(s.type==="email"?"email":"text");
+      input.maxLength=s.max||80;
+      input.value=answers[s.key]||"";
+      input.setAttribute("aria-label", s.ask);
+    }
     if(s.note){note.innerHTML=s.note; note.hidden=false} else {note.innerHTML=""; note.hidden=true}
+    if(s.wall && ENABLE_VOTE_WALL) show(wallOpt); else hide(wallOpt);
     goOn.textContent = step===steps().length-1 ? "Send" : "Continue";
     renderWritten();
   }
 
   function validStep(){
     var s=steps()[step];
+    if(s.key==="chapter"){
+      if(CHAPTER_IDS.indexOf(answers.chapter)===-1) return "Please pick a chapter.";
+      return "";
+    }
     var v=(input.value||"").trim();
     if(s.key==="name"){
       if(!v) return "Please enter your name.";
     } else if(s.key==="city"){
       if(!v) return "Please enter your city.";
-    } else if(s.key==="people"){
-      var n=parseInt(v,10);
-      if(!n||n<1||n>30) return "How many of you? Enter a number from 1 to 30.";
-      v=String(n);
     } else if(s.key==="email"){
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return "Please enter a valid email address.";
     }
@@ -155,15 +402,20 @@
         p_kind:"host",
         p_name:answers.name,
         p_city:answers.city,
-        p_expected_people:parseInt(answers.people,10),
+        p_expected_people:1,
         p_email:answers.email,
         p_consent_updates:true
       };
     } else {
       payload={p_kind:"waitlist", p_email:answers.email, p_consent_updates:true};
     }
+    if(ENABLE_VOTE_WALL){
+      payload.p_next_chapter=answers.chapter;
+      payload.p_on_the_wall=mode==="host" ? !!(onTheWall&&onTheWall.checked) : false;
+    }
     goOn.disabled=true;
-    return rpc("join_christmas_eve",payload).then(function(){
+    return rpc("join_christmas_eve",payload).then(function(data){
+      roomNumber=data&&data.room_n?Number(data.room_n):null;
       return loadCount();
     }).then(function(){
       playFinish();
@@ -185,15 +437,58 @@
     document.body.classList.add("is-done");
     hide(letter); hide(hero); show(done);
     goOn.disabled=false;
+    hide(inviteBlock); hide(invitePrompt); hide(nameAsk);
+    if(done) done.classList.remove("has-card");
     if(mode==="host"){
       thanks.textContent="We've got your circle down.";
-      detail.textContent=answers.city+". "+answers.people+" of you.";
+      detail.textContent="";
+      hide(detail);
+      showShareCard(answers.name, answers.city);
     } else {
-      thanks.textContent="We'll remind you before Christmas Eve.";
+      thanks.textContent="We'll remind you before Christmas\u00A0Eve.";
       detail.textContent="An email reminder, when it's time.";
+      show(detail);
+      show(invitePrompt);
     }
-    if(silent){thanks.textContent="You're in."; detail.textContent=""}
+    if(silent){thanks.textContent="You're in."; detail.textContent=""; hide(detail); hide(invitePrompt); hide(inviteBlock); hide(nameAsk)}
     thanks.focus();
+  }
+
+  function copyLink(){
+    if(!inviteLink) return Promise.resolve();
+    var ok=function(){
+      copyBtn.textContent="Copied";
+      clearTimeout(copyTimer);
+      copyTimer=setTimeout(function(){copyBtn.textContent="Copy link"}, 1800);
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(inviteLink).then(ok).catch(function(){fallbackCopy(); ok()});
+    }
+    fallbackCopy();
+    ok();
+    return Promise.resolve();
+  }
+
+  function fallbackCopy(){
+    var ta=document.createElement("textarea");
+    ta.value=inviteLink;
+    ta.setAttribute("readonly","");
+    ta.style.position="fixed";
+    ta.style.left="-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try{document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  function shareInvite(){
+    var from=cardWho.textContent||"A friend";
+    var text=from+" invited you to read Luke 2 on Christmas Eve.";
+    if(navigator.share){
+      navigator.share({title:"Christmas Eve · NARR0W", text:text, url:inviteLink}).catch(function(){});
+      return;
+    }
+    copyLink();
   }
 
   document.getElementById("start-host").addEventListener("click", function(){openLetter("host")});
@@ -204,7 +499,31 @@
     e.preventDefault();
     var msg=validStep();
     if(msg){err.textContent=msg; return}
-    if(step<steps().length-1){step++; renderStep(); input.focus(); return}
+    if(step<steps().length-1){
+      step++;
+      renderStep();
+      var s=steps()[step];
+      if(s && s.type!=="choice") input.focus();
+      return;
+    }
     submitAll();
   });
+
+  inviteFriends.addEventListener("click", function(){
+    hide(invitePrompt);
+    show(nameAsk);
+    setTimeout(function(){inviteName.focus()}, 40);
+  });
+
+  nameAsk.addEventListener("submit", function(e){
+    e.preventDefault();
+    var v=firstNameOf(inviteName.value);
+    nameErr.textContent="";
+    if(!v || !hasWord(v)){nameErr.textContent="Please enter your name."; return}
+    answers.name=v;
+    showShareCard(v, answers.city||"");
+  });
+
+  shareBtn.addEventListener("click", shareInvite);
+  copyBtn.addEventListener("click", function(){copyLink()});
 })();

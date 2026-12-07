@@ -95,10 +95,13 @@ body.christmas .bar{position:relative;z-index:3}
   100%{opacity:1;transform:scale(1)}
 }
 
-.christmas .done{min-height:calc(100svh - 5.5rem);display:flex;align-items:flex-end;padding:0 0 calc(3rem + env(safe-area-inset-bottom))}
+.christmas .done{min-height:calc(100svh - 5.5rem);display:flex;align-items:flex-end;padding:1rem 0 calc(2rem + env(safe-area-inset-bottom))}
+.christmas .done .wrap{width:100%}
 .christmas .done .thanks{margin:0;font-style:italic;font-size:clamp(2.2rem,9vw,4.6rem);line-height:1.04;letter-spacing:-.012em;max-width:14ch;color:var(--cream)}
+.christmas .done.has-card .thanks{font-size:clamp(1.7rem,7.2vw,3rem);max-width:16ch}
 .christmas .done .detail{margin:1.1rem 0 0;font-size:clamp(1.3rem,4.6vw,1.8rem);line-height:1.35;color:var(--gold);max-width:20ch}
-.christmas .done .done-count{margin:1.8rem 0 0;font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;color:rgba(239,228,207,.55)}
+.christmas .done.has-card .detail{margin:.55rem 0 0;font-size:clamp(1.05rem,3.8vw,1.35rem)}
+.christmas .done .done-count{margin:1.4rem 0 0;font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;color:rgba(239,228,207,.55)}
 
 .christmas footer.site{position:relative;z-index:2;padding-top:1.2rem}
 
@@ -121,4 +124,121 @@ body.christmas .bar{position:relative;z-index:3}
   .christmas .scene.is-folding .envelope{opacity:1;transform:translate(-50%,-50%) scale(1)}
   .christmas .scene.is-sealed .env-flap{transform:rotateX(0);transition:none}
   .christmas .scene.is-sealed .env-seal{opacity:1;transform:scale(1)}
+}
+
+/* Invite landing */
+.christmas .hero .invite-lead{margin:0;font-style:italic;font-weight:400;font-size:clamp(2.15rem,9.2vw,4.6rem);line-height:1.06;letter-spacing:-.015em;max-width:18ch;color:var(--cream)}
+.christmas .hero .invite-lead em{color:var(--gold);font-style:italic}
+.christmas .hero .invite-lead .keep{white-space:nowrap}
+.christmas .hero .invite-lead[hidden]{display:none}
+.christmas.is-invited .hero h1{display:none}
+.christmas.is-invited .hero-copy{max-width:38rem}
+
+/* After the letter: invite card */
+.christmas .invite-prompt{margin:1.5rem 0 0}
+.christmas .invite-prompt[hidden],
+.christmas .name-ask[hidden],
+.christmas .invite-block[hidden]{display:none}
+.christmas .invite-prompt .ghost{font-family:var(--sans);font-size:.85rem;font-weight:500;letter-spacing:.04em;color:rgba(239,228,207,.78);background:transparent;border:1px solid rgba(217,190,134,.35);border-radius:14px;padding:.95rem 1.2rem;min-height:56px;cursor:pointer}
+.christmas .invite-prompt .ghost:hover{color:var(--gold);border-color:var(--gold)}
+
+.christmas .name-ask{margin:1.4rem 0 0;max-width:22rem}
+.christmas .name-ask .ask-dark{display:block;font-style:italic;font-size:clamp(1.35rem,5.4vw,1.7rem);line-height:1.25;color:var(--cream)}
+.christmas .name-ask input{width:100%;margin-top:.15rem;font-family:var(--serif);font-size:clamp(1.25rem,4.8vw,1.55rem);line-height:2.1rem;min-height:52px;color:var(--cream);background:transparent;border:0;border-bottom:1px solid rgba(217,190,134,.45);border-radius:0;padding:0;-webkit-appearance:none;appearance:none}
+.christmas .name-ask input:focus,
+.christmas .name-ask input:focus-visible{outline:none;border-bottom-color:var(--gold);box-shadow:0 1px 0 var(--gold)}
+.christmas .name-ask-foot{display:flex;justify-content:flex-start;margin-top:1.2rem}
+.christmas .name-ask button{font-family:var(--sans);font-size:.95rem;font-weight:600;color:#15110a;background:var(--gold);border:0;border-radius:14px;padding:1rem 1.45rem;min-height:56px;cursor:pointer}
+.christmas .name-ask .err{margin:.6rem 0 0;min-height:1.2em;font-family:var(--sans);font-size:.8rem;color:#e2b3a4}
+
+.christmas .invite-block{margin:1.35rem 0 0;max-width:22rem}
+.christmas .share-card{position:relative;color:#2b2118;border-radius:3px;padding:1.25rem 1.2rem 1.15rem;text-align:center;
+  background:
+    radial-gradient(130% 80% at 15% 0%,rgba(255,250,236,.7),rgba(255,250,236,0) 60%),
+    repeating-linear-gradient(0deg,rgba(90,60,20,.022) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(90,60,20,.018) 0 1px,transparent 1px 4px),
+    #efe4cf;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.5),0 28px 60px -24px rgba(0,0,0,.85)}
+.christmas .share-card .card-ink{width:4.2rem;height:auto;margin:0 auto .95rem;opacity:.82}
+.christmas .share-card .card-who{margin:0;font-style:italic;font-size:clamp(1.55rem,6vw,1.95rem);line-height:1.15;color:#2b2118}
+.christmas .share-card .card-city{margin:.15rem 0 0;font-style:italic;font-size:clamp(1.05rem,3.8vw,1.2rem);line-height:1.3;color:rgba(43,33,24,.7)}
+.christmas .share-card .card-city:empty{display:none}
+.christmas .share-card .card-event{margin:.85rem 0 0;font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#6a5428}
+.christmas .share-card .card-qr{width:7.4rem;height:7.4rem;margin:1rem auto 0}
+.christmas .share-card .card-qr svg{width:100%;height:100%;display:block}
+
+.christmas .share-cue{margin:1rem 0 0;font-style:italic;font-size:clamp(1.15rem,4.2vw,1.4rem);line-height:1.3;color:var(--gold)}
+.christmas .share-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem .8rem;margin-top:1.1rem}
+.christmas .share-acts .primary{font-family:var(--sans);font-size:.95rem;font-weight:600;color:#15110a;background:var(--gold);border:0;border-radius:14px;padding:1rem 1.45rem;min-height:56px;min-width:8.5rem;cursor:pointer;transition:background .25s ease,transform .15s var(--ease)}
+.christmas .share-acts .primary:hover{background:#e4cb97}
+.christmas .share-acts .primary:active{transform:scale(.98)}
+.christmas .share-acts .ghost{font-family:var(--sans);font-size:.85rem;font-weight:500;letter-spacing:.04em;color:rgba(239,228,207,.78);background:transparent;border:1px solid rgba(217,190,134,.35);border-radius:14px;padding:.95rem 1.2rem;min-height:56px;cursor:pointer;transition:border-color .2s,color .2s,transform .15s var(--ease)}
+.christmas .share-acts .ghost:hover{color:var(--gold);border-color:var(--gold)}
+.christmas .share-acts .ghost:active{transform:scale(.98)}
+.christmas .share-acts button:focus-visible,
+.christmas .invite-prompt button:focus-visible,
+.christmas .name-ask button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+@media (min-width:800px){
+  .christmas.is-invited .hero .invite-lead{font-size:clamp(2.8rem,4.2vw,4.2rem);max-width:none}
+  .christmas .invite-block{max-width:23rem}
+  .christmas .share-card{padding:1.55rem 1.5rem 1.35rem}
+  .christmas .share-card .card-ink{width:4.8rem}
+  .christmas .share-card .card-qr{width:8.4rem;height:8.4rem}
+}
+@media (max-height:700px){
+  .christmas .done.has-card .thanks{font-size:clamp(1.45rem,6.2vw,2.1rem)}
+  .christmas .share-card{padding:1.05rem 1.05rem 1rem}
+  .christmas .share-card .card-ink{width:3.6rem;margin-bottom:.7rem}
+  .christmas .share-card .card-qr{width:6.3rem;height:6.3rem;margin-top:.7rem}
+  .christmas .share-card .card-event{margin-top:.65rem}
+  .christmas .share-cue{margin-top:.8rem}
+  .christmas .share-acts{margin-top:.85rem}
+  .christmas .done .done-count{margin-top:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .christmas .share-acts .primary,
+  .christmas .share-acts .ghost{transition:none}
+}
+
+/* Letter: chapter choices and wall opt-in */
+.christmas .choices{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;margin:.7rem 0 0}
+.christmas .choices[hidden]{display:none}
+.christmas .choices button{font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,5vw,1.65rem);line-height:1.2;color:rgba(43,33,24,.5);background:none;border:0;border-radius:0;padding:.45rem 0;min-height:44px;cursor:pointer;box-shadow:inset 0 -1px 0 transparent;transition:color .2s,box-shadow .2s}
+.christmas .choices button[aria-pressed="true"]{color:#2b2118;box-shadow:inset 0 -1px 0 rgba(43,33,24,.7)}
+.christmas .choices button:hover{color:#2b2118}
+.christmas .choices button:focus-visible{outline:2px solid #826837;outline-offset:3px}
+.christmas .paper.is-choosing #line{display:none}
+.christmas .wall-opt{display:flex;align-items:flex-start;gap:.7rem;margin:1.2rem 0 0;font-family:var(--sans);font-size:.75rem;line-height:1.45;color:rgba(43,33,24,.72);cursor:pointer;text-align:left}
+.christmas .wall-opt[hidden]{display:none}
+.christmas .wall-opt input{flex:none;width:1.15rem;height:1.15rem;margin:.15rem 0 0;accent-color:#6a5428}
+.christmas .wall-opt strong{display:block;font-weight:600;color:#2b2118;font-size:.8rem}
+.christmas .share-card .card-room{margin:0 0 .85rem;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#6a5428}
+.christmas .share-card .card-room[hidden]{display:none}
+
+/* Landing sections: January vote, The First Night. Hidden unless the flag is on. */
+.christmas .next-read,
+.christmas .first-night{position:relative;z-index:2;padding:3.2rem 0 1.2rem}
+.christmas .next-read[hidden],
+.christmas .first-night[hidden],
+.christmas.is-writing .next-read,
+.christmas.is-writing .first-night,
+.christmas.is-done .next-read,
+.christmas.is-done .first-night{display:none}
+.christmas .next-read h2,
+.christmas .first-night h2{margin:0;font-style:italic;font-weight:400;font-size:clamp(2rem,8vw,3.4rem);line-height:1.08;letter-spacing:-.012em;max-width:14ch;color:var(--cream)}
+.christmas .next-copy{margin:.8rem 0 0;font-size:clamp(1.15rem,4vw,1.4rem);line-height:1.35;color:rgba(239,228,207,.72);max-width:22ch}
+.christmas .tally{list-style:none;margin:1.6rem 0 0;padding:0;max-width:22rem}
+.christmas .tally[hidden]{display:none}
+.christmas .tally li{display:grid;grid-template-columns:7.5rem 1fr auto;align-items:center;gap:.7rem;margin:0 0 .55rem;font-family:var(--sans);font-size:.78rem;letter-spacing:.04em;color:var(--gold)}
+.christmas .tally .bar{height:.35rem;background:rgba(217,190,134,.15);border-radius:99px;overflow:hidden}
+.christmas .tally .bar > span{display:block;height:100%;width:0;background:var(--gold);border-radius:99px}
+.christmas .tally-wait{margin:1.2rem 0 0;font-family:var(--sans);font-size:.78rem;letter-spacing:.06em;color:rgba(239,228,207,.48);max-width:32ch}
+.christmas .tally-wait[hidden]{display:none}
+.christmas .wall-list{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.35rem 2rem}
+.christmas .wall-list li{margin:0;font-style:italic;font-size:clamp(1.15rem,4vw,1.4rem);line-height:1.4;color:var(--cream)}
+@media (min-width:800px){
+  .christmas .wall-list{grid-template-columns:repeat(2,minmax(0,22rem))}
+  .christmas .next-read,
+  .christmas .first-night{padding-top:4rem}
 }
