@@ -67,6 +67,7 @@
   var ask=document.getElementById("ask");
   var written=document.getElementById("written");
   var note=document.getElementById("note");
+  var ageNote=document.getElementById("age-note");
   var err=document.getElementById("err");
   var goOn=document.getElementById("go-on");
   var thanks=document.getElementById("thanks");
@@ -515,6 +516,14 @@
       input.setAttribute("aria-label", s.ask);
     }
     if(s.note){note.innerHTML=s.note; note.hidden=false} else {note.innerHTML=""; note.hidden=true}
+    if(ageNote){
+      if(s.key==="email" && mode==="host"){
+        ageNote.textContent="You must be 13 or older to host.";
+        show(ageNote);
+      } else {
+        hide(ageNote);
+      }
+    }
     if(s.wall && ENABLE_VOTE_WALL) show(wallOpt); else hide(wallOpt);
     goOn.textContent = step===steps().length-1 ? "Send" : "Continue";
     renderWritten();

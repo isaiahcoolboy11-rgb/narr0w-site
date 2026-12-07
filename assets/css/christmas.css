@@ -58,6 +58,8 @@ body.christmas .bar{position:relative;z-index:3}
 .christmas .paper .note{margin:1.1rem 0 0;font-family:var(--sans);font-size:.75rem;line-height:1.55;color:rgba(43,33,24,.62);letter-spacing:0;text-transform:none;font-weight:400}
 .christmas .paper .note a{color:#6a5428;text-decoration:none;border-bottom:1px solid rgba(106,84,40,.35)}
 .christmas .paper .note[hidden]{display:none}
+.christmas .paper .age-note{margin:1.15rem 0 0}
+.christmas .paper:has(.age-note:not([hidden])) .paper-foot{margin-top:.85rem}
 
 /* Envelope fold */
 .christmas .envelope{position:absolute;left:50%;top:50%;width:min(16.5rem,86%);aspect-ratio:1.5/1;transform:translate(-50%,-50%) scale(.86);opacity:0;pointer-events:none;z-index:2}

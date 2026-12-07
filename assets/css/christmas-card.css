@@ -7,11 +7,13 @@
 .card-page .card-ask{margin:0 0 .9rem;font-style:italic;font-weight:400;font-size:clamp(1.6rem,6vw,2rem);line-height:1.2;letter-spacing:0;color:#2b2118}
 .card-page .fld{display:block;margin:.95rem 0 0;font-family:var(--sans);font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(43,33,24,.62)}
 .card-page .fld .opt{text-transform:none;letter-spacing:.02em}
+.card-page .fld-long{text-transform:none;letter-spacing:.01em;font-size:.8rem}
 .card-page .paper input{font-size:clamp(1.2rem,4.6vw,1.45rem);line-height:1.8rem;min-height:46px}
 .card-page .row{display:grid;grid-template-columns:1fr;gap:0 1.2rem}
 .card-page .col{min-width:0}
 .card-page .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.card-page .paper-foot{display:flex;justify-content:flex-end;margin-top:1.5rem}
+.card-page .paper .age-note{margin:1.3rem 0 0}
+.card-page .paper-foot{display:flex;justify-content:flex-end;margin-top:.85rem}
 .card-page .paper .note{margin:1.1rem 0 0;font-family:var(--sans);font-size:.75rem;line-height:1.55;color:rgba(43,33,24,.7)}
 .card-page .paper .note a{color:#6a5428;text-decoration:none;border-bottom:1px solid rgba(106,84,40,.35)}
 .card-page .paper .err{min-height:1.3em}

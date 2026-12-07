@@ -16,9 +16,9 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/v3.css">
 <link rel="stylesheet" href="/assets/css/site8.css">
-<link rel="stylesheet" href="/assets/css/christmas.css?v=6">
-<link rel="stylesheet" href="/assets/css/christmas-card.css?v=1">
-<script src="/assets/js/christmas-card.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/css/christmas.css?v=7">
+<link rel="stylesheet" href="/assets/css/christmas-card.css?v=2">
+<script src="/assets/js/christmas-card.js?v=2" defer></script>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="inner christmas card-page">
@@ -66,7 +66,10 @@
 <input id="f-country" name="country" type="text" autocomplete="country-name" maxlength="60" value="United States" required>
 </div>
 </div>
+<label class="fld fld-long" for="f-verse">A verse that means a lot to you <span class="opt">(optional)</span></label>
+<input id="f-verse" name="favorite_verse" type="text" maxlength="60" placeholder="e.g. Psalm 23:1" autocomplete="off" spellcheck="false">
 <p class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></p>
+<p class="note age-note">If you're under 18, check with a parent first.</p>
 <div class="paper-foot"><button type="submit" id="send">Send me a card</button></div>
 <p class="note">We use your address only to mail the card, then we delete it. <a href="/privacy">Privacy</a></p>
 <p class="err" id="err" role="status" aria-live="polite"></p>

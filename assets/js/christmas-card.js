@@ -56,7 +56,8 @@
       p_city:val("f-city"),
       p_region:val("f-region")||null,
       p_postal:val("f-postal")||null,
-      p_country:val("f-country")
+      p_country:val("f-country"),
+      p_favorite_verse:(val("f-verse").replace(/[<>]/g,"").slice(0,60)||null)
     };
     var bad=false;
     [["f-name",body.p_name],["f-line1",body.p_line1],["f-city",body.p_city],["f-country",body.p_country.length<2?"":body.p_country]].forEach(function(p){
