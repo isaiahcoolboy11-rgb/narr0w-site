@@ -87,10 +87,22 @@
   var wallOpt=document.getElementById("wall-opt");
   var onTheWall=document.getElementById("on-the-wall");
   var nextRead=document.getElementById("next-read");
+  var nextHeading=document.getElementById("next-heading");
+  var nextCopy=document.getElementById("next-copy");
+  var picks=document.getElementById("picks");
   var tally=document.getElementById("tally");
   var tallyWait=document.getElementById("tally-wait");
   var firstNight=document.getElementById("first-night");
   var wallList=document.getElementById("wall-list");
+  var whenEl=document.getElementById("when");
+  var untilEl=document.getElementById("until");
+  var reader=document.getElementById("reader");
+  var readerSheet=reader && reader.querySelector(".reader-sheet");
+  var readerClose=document.getElementById("reader-close");
+  var readerRef=document.getElementById("reader-ref");
+  var readerTitle=document.getElementById("reader-title");
+  var readerBody=document.getElementById("reader-body");
+  var lastPick=null;
 
   var PRIVACY='We only use your email for Christmas Eve and NARR0W updates. You can ask us to delete it at <a href="mailto:support@narr0wapp.com">support@narr0wapp.com</a>.';
   var REMIND_NOTE='This is an email reminder. Nothing is sent until we write you. '+PRIVACY;
@@ -244,13 +256,114 @@
     });
   }
 
+  function fillWhen(){
+    var tz="";
+    try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+    if(whenEl) whenEl.textContent="8 PM your time.";
+    if(!untilEl) return;
+    var now=new Date();
+    var target=new Date(2026,11,24,20,0,0,0);
+    // target is Dec 24, 2026, 8 PM in the visitor's own zone (same source as tz above).
+    void tz;
+    var ms=target-now;
+    var text="";
+    if(ms>0){
+      var sameDay=now.getFullYear()===2026 && now.getMonth()===11 && now.getDate()===24;
+      var tomorrow=new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
+      var isTomorrow=tomorrow.getFullYear()===2026 && tomorrow.getMonth()===11 && tomorrow.getDate()===24;
+      if(sameDay) text="Tonight.";
+      else if(isTomorrow) text="Tomorrow.";
+      else {
+        var days=Math.floor(ms/86400000);
+        text=days+" "+(days===1?"day":"days")+" to go.";
+      }
+    }
+    untilEl.textContent=text;
+  }
+  fillWhen();
+  setInterval(fillWhen, 60000);
+
+  function chapterData(id){
+    var all=window.CHRISTMAS_CHAPTERS||{};
+    return all[id]||null;
+  }
+
+  function buildPicks(){
+    if(!picks || picks.childNodes.length) return;
+    NEXT_CHAPTERS.forEach(function(meta){
+      var ch=chapterData(meta.id)||{id:meta.id, ref:meta.label, title:meta.label, hook:""};
+      var btn=document.createElement("button");
+      btn.type="button";
+      btn.className="pick";
+      btn.setAttribute("data-id", ch.id);
+      var ref=document.createElement("p");
+      ref.className="ref";
+      ref.textContent=ch.ref||meta.label;
+      var title=document.createElement("p");
+      title.className="title";
+      title.textContent=ch.title||meta.label;
+      var hook=document.createElement("p");
+      hook.className="hook";
+      hook.textContent=ch.hook||"";
+      btn.appendChild(ref);
+      btn.appendChild(title);
+      if(ch.hook) btn.appendChild(hook);
+      btn.addEventListener("click", function(){ openReader(ch.id, btn); });
+      picks.appendChild(btn);
+    });
+  }
+
+  function openReader(id, from){
+    var ch=chapterData(id);
+    if(!ch || !reader || !readerBody) return;
+    lastPick=from||document.querySelector('.pick[data-id="'+id+'"]');
+    readerRef.textContent=ch.ref||"";
+    readerTitle.textContent=ch.title||"";
+    readerBody.textContent="";
+    (ch.verses||[]).forEach(function(v, i){
+      if(v.k && i===0){
+        var k=document.createElement("p");
+        k.className="reader-kicker";
+        k.textContent=v.k;
+        readerBody.appendChild(k);
+      }
+      var p=document.createElement("p");
+      p.className=v.t && v.t.indexOf("\n")>=0 ? "v poem" : "v";
+      var n=document.createElement("span");
+      n.className="n";
+      n.textContent=String(v.n);
+      p.appendChild(n);
+      p.appendChild(document.createTextNode(v.t||""));
+      readerBody.appendChild(p);
+    });
+    document.body.classList.add("is-reading");
+    reader.hidden=false;
+    if(readerSheet) readerSheet.scrollTop=0;
+    if(readerClose) readerClose.focus();
+  }
+
+  function closeReader(){
+    if(!reader || reader.hidden) return;
+    reader.hidden=true;
+    document.body.classList.remove("is-reading");
+    if(lastPick) lastPick.focus();
+  }
+
+  buildPicks();
+
   function renderVoteWall(data){
-    if(!ENABLE_VOTE_WALL){
-      hide(nextRead); hide(firstNight); hide(tally); hide(tallyWait);
+    show(nextRead);
+    buildPicks();
+    if(ENABLE_VOTE_WALL){
+      if(nextHeading) nextHeading.textContent="Vote on what we read next.";
+      if(nextCopy) nextCopy.textContent="In January, every room reads the chapter that wins. Read any of them first.";
+    } else {
+      if(nextHeading) nextHeading.textContent="Read one now.";
+      if(nextCopy) nextCopy.textContent="Three short chapters. Tap\u00A0one.";
+      hide(tally); hide(tallyWait); hide(firstNight);
       return;
     }
 
-    show(nextRead);
     var votes=data.votes||{};
     var total=Number(votes.total)||0;
     var revealed=votes.revealed===true && total>=VOTE_REVEAL_AT;
@@ -306,7 +419,8 @@
     roomNumber=null;
     if(onTheWall) onTheWall.checked=true;
     document.body.classList.add("is-writing");
-    document.body.classList.remove("is-done");
+    document.body.classList.remove("is-done","is-reading");
+    if(reader) reader.hidden=true;
     hide(hero); show(letter); hide(done);
     scene.classList.remove("is-folding","is-sealed");
     show(form);
@@ -526,4 +640,12 @@
 
   shareBtn.addEventListener("click", shareInvite);
   copyBtn.addEventListener("click", function(){copyLink()});
+
+  if(readerClose) readerClose.addEventListener("click", closeReader);
+  if(reader) reader.addEventListener("click", function(e){
+    if(e.target===reader) closeReader();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape") closeReader();
+  });
 })();

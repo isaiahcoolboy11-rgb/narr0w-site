@@ -20,10 +20,12 @@ body.christmas .bar{position:relative;z-index:3}
 .christmas .hero-copy{max-width:22.5rem}
 .christmas .hero h1{font-style:italic;font-weight:400;font-size:clamp(2.6rem,11.4vw,6.4rem);line-height:.98;letter-spacing:-.015em;max-width:12ch;margin:0}
 .christmas .hero h1 em{color:var(--gold)}
-.christmas .hero .sub{margin:1.15rem 0 0;font-size:clamp(1.2rem,4.2vw,1.55rem);line-height:1.35;color:rgba(239,228,207,.72);max-width:22ch}
-.christmas .hero .count{margin:1.5rem 0 0;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:.08em;color:var(--gold)}
-.christmas .hero .goal{margin:.45rem 0 0;font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;color:rgba(239,228,207,.48)}
-.christmas .acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.7rem 1rem;margin-top:1.8rem}
+.christmas .hero .sub{margin:1.05rem 0 0;font-size:clamp(1.2rem,4.2vw,1.55rem);line-height:1.35;color:rgba(239,228,207,.72);max-width:18ch}
+.christmas .hero .until{margin:.4rem 0 0;font-family:var(--sans);font-size:.75rem;font-weight:500;letter-spacing:.08em;color:var(--gold)}
+.christmas .hero .until:empty{display:none}
+.christmas .hero .count{margin:1.15rem 0 0;font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.08em;color:var(--gold)}
+.christmas .hero .goal{margin:.28rem 0 0;font-family:var(--sans);font-size:.68rem;letter-spacing:.06em;color:rgba(239,228,207,.4)}
+.christmas .acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.7rem 1rem;margin-top:1.45rem}
 .christmas .acts .primary{font-family:var(--sans);font-size:.95rem;font-weight:600;color:#15110a;background:var(--gold);border:0;border-radius:14px;padding:1rem 1.45rem;min-height:56px;min-width:10rem;cursor:pointer;transition:background .25s ease,transform .15s var(--ease)}
 .christmas .acts .primary:hover{background:#e4cb97}
 .christmas .acts .primary:active{transform:scale(.98)}
@@ -103,7 +105,9 @@ body.christmas .bar{position:relative;z-index:3}
 .christmas .done.has-card .detail{margin:.55rem 0 0;font-size:clamp(1.05rem,3.8vw,1.35rem)}
 .christmas .done .done-count{margin:1.4rem 0 0;font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;color:rgba(239,228,207,.55)}
 
-.christmas footer.site{position:relative;z-index:2;padding-top:1.2rem}
+.christmas footer.site{position:relative;z-index:2;padding-top:4.5rem}
+.christmas .navdrop{display:none}
+body.christmas.is-reading{overflow:hidden;touch-action:none}
 
 @media (min-width:800px){
   .christmas .mural img{object-position:46% 48%}
@@ -218,7 +222,7 @@ body.christmas .bar{position:relative;z-index:3}
 
 /* Landing sections: January vote, The First Night. Hidden unless the flag is on. */
 .christmas .next-read,
-.christmas .first-night{position:relative;z-index:2;padding:3.2rem 0 1.2rem}
+.christmas .first-night{position:relative;z-index:2;padding:2.4rem 0 1.2rem}
 .christmas .next-read[hidden],
 .christmas .first-night[hidden],
 .christmas.is-writing .next-read,
@@ -227,7 +231,7 @@ body.christmas .bar{position:relative;z-index:3}
 .christmas.is-done .first-night{display:none}
 .christmas .next-read h2,
 .christmas .first-night h2{margin:0;font-style:italic;font-weight:400;font-size:clamp(2rem,8vw,3.4rem);line-height:1.08;letter-spacing:-.012em;max-width:14ch;color:var(--cream)}
-.christmas .next-copy{margin:.8rem 0 0;font-size:clamp(1.15rem,4vw,1.4rem);line-height:1.35;color:rgba(239,228,207,.72);max-width:22ch}
+.christmas .next-copy{margin:.8rem 0 0;font-size:clamp(1.15rem,4vw,1.4rem);line-height:1.35;color:rgba(239,228,207,.72);max-width:28ch}
 .christmas .tally{list-style:none;margin:1.6rem 0 0;padding:0;max-width:22rem}
 .christmas .tally[hidden]{display:none}
 .christmas .tally li{display:grid;grid-template-columns:7.5rem 1fr auto;align-items:center;gap:.7rem;margin:0 0 .55rem;font-family:var(--sans);font-size:.78rem;letter-spacing:.04em;color:var(--gold)}
@@ -241,4 +245,58 @@ body.christmas .bar{position:relative;z-index:3}
   .christmas .wall-list{grid-template-columns:repeat(2,minmax(0,22rem))}
   .christmas .next-read,
   .christmas .first-night{padding-top:4rem}
+}
+
+/* Chapter picker */
+.christmas .picks{display:grid;gap:.75rem;margin:1.5rem 0 0;max-width:26rem}
+.christmas .pick{display:block;width:100%;text-align:left;color:#2b2118;border:0;border-radius:3px;padding:1.15rem 1.2rem 1.2rem;cursor:pointer;
+  background:
+    radial-gradient(130% 80% at 15% 0%,rgba(255,250,236,.7),rgba(255,250,236,0) 60%),
+    repeating-linear-gradient(0deg,rgba(90,60,20,.022) 0 1px,transparent 1px 3px),
+    #efe4cf;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.45),0 18px 40px -24px rgba(0,0,0,.8);
+  transition:transform .15s var(--ease)}
+.christmas .pick:hover{transform:translateY(-1px)}
+.christmas .pick:active{transform:scale(.99)}
+.christmas .pick:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.christmas .pick .ref{margin:0;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#6a5428}
+.christmas .pick .title{margin:.35rem 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,4.8vw,1.55rem);line-height:1.2;color:#2b2118}
+.christmas .pick .hook{margin:.4rem 0 0;font-family:var(--serif);font-size:.98rem;line-height:1.35;color:rgba(43,33,24,.68)}
+
+/* In-page reader */
+.christmas .reader{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,12,9,.72);padding:0;overscroll-behavior:contain}
+.christmas .reader[hidden]{display:none}
+.christmas .reader-sheet{position:relative;width:100%;max-width:38rem;max-height:92svh;overflow:auto;color:#2b2118;border-radius:14px 14px 0 0;padding:1.4rem 1.35rem calc(1.6rem + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(130% 80% at 15% 0%,rgba(255,250,236,.7),rgba(255,250,236,0) 60%),
+    #efe4cf;
+  box-shadow:0 -12px 40px -16px rgba(0,0,0,.55);
+  animation:readerIn .35s var(--ease)}
+.christmas .reader-close{position:sticky;top:0;float:right;z-index:1;margin:0 0 .4rem .8rem;padding:.55rem 0;font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6a5428;background:transparent;border:0;cursor:pointer}
+.christmas .reader-close:hover{color:#2b2118}
+.christmas .reader-ref{margin:0;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#6a5428}
+.christmas .reader-title{margin:.35rem 0 1.1rem;font-style:italic;font-weight:400;font-size:clamp(1.7rem,6.2vw,2.2rem);line-height:1.15;color:#2b2118}
+.christmas .reader-kicker{margin:0 0 .8rem;font-style:italic;font-size:1rem;color:rgba(43,33,24,.6)}
+.christmas .reader-body{clear:both}
+.christmas .reader-body .v{margin:0 0 .7rem;font-size:clamp(1.12rem,3.8vw,1.28rem);line-height:1.5;color:#2b2118}
+.christmas .reader-body .v .n{font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.04em;color:#6a5428;margin-right:.4em;vertical-align:super}
+.christmas .reader-body .v.poem{white-space:pre-line;padding-left:.2rem}
+.christmas .reader-cite{margin:1.4rem 0 0;font-family:var(--sans);font-size:.68rem;letter-spacing:.06em;color:rgba(43,33,24,.55)}
+@keyframes readerIn{
+  from{transform:translateY(18px);opacity:0}
+  to{transform:none;opacity:1}
+}
+@media (min-width:800px){
+  .christmas .picks{grid-template-columns:repeat(3,1fr);gap:1rem;max-width:64rem}
+  .christmas .pick{padding:1.35rem 1.3rem 1.4rem}
+  .christmas .reader{align-items:center;padding:2rem var(--gutter)}
+  .christmas .reader-sheet{border-radius:3px;max-height:86vh;padding:2.2rem 2.2rem 1.8rem;animation-name:readerInDesk;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 28px 60px -24px rgba(0,0,0,.85)}
+  @keyframes readerInDesk{
+    from{transform:translateY(10px) scale(.98);opacity:0}
+    to{transform:none;opacity:1}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .christmas .pick{transition:none}
+  .christmas .reader-sheet{animation:none}
 }
