@@ -1,0 +1,69 @@
+/* Christmas Eve host signup / waitlist. Tokens follow v3.css. */
+body.christmas{background:var(--bg)}
+.christmas .scr{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(5.5rem,13vw,8rem) 0}
+.christmas .scr.open{min-height:92svh;padding-top:clamp(6rem,14vw,9rem);padding-bottom:clamp(4rem,10vw,6rem)}
+.christmas .scr .wrap{display:flex;flex-direction:column;align-items:flex-start}
+.christmas .open h1{font-style:italic;font-weight:400;font-size:clamp(3rem,13.4vw,8.6rem);line-height:.98;letter-spacing:-.015em;max-width:11ch}
+.christmas .open .lead{margin-top:clamp(1.6rem,4vw,2.6rem);font-size:clamp(1.4rem,4.8vw,1.9rem);line-height:1.35;color:rgba(239,228,207,.7);max-width:22ch}
+.christmas .open .lead em{font-style:italic;color:var(--gold)}
+.christmas .cue{bottom:calc(1.25rem + env(safe-area-inset-bottom))}
+
+.christmas .count .eyebrow{margin-bottom:2.2rem}
+.christmas .stats{display:flex;flex-wrap:wrap;gap:clamp(1.8rem,6vw,4rem) clamp(2.4rem,8vw,5rem);margin:0}
+.christmas .stat{margin:0;min-width:6ch}
+.christmas .stat b{display:block;font-weight:400;font-size:clamp(4rem,18vw,8.4rem);line-height:.88;letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums;color:var(--cream)}
+.christmas .stat span{display:block;margin-top:.7rem;font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#b8995f}
+.christmas .cities{margin:2.6rem 0 0;max-width:36rem;font-size:clamp(1.25rem,4.4vw,1.55rem);line-height:1.45;color:rgba(239,228,207,.66)}
+.christmas .cities:empty{display:none}
+.christmas .cities b{font-weight:400;color:var(--cream)}
+
+.christmas .room h2{font-style:italic;font-weight:400;font-size:clamp(2.4rem,10vw,5.4rem);line-height:1.04;letter-spacing:-.012em;max-width:16ch;margin:0}
+.christmas .room .copy{margin-top:clamp(1.6rem,4vw,2.4rem);max-width:31rem}
+.christmas .room .copy p{font-size:clamp(1.3rem,4.6vw,1.65rem);line-height:1.45;margin:0 0 1.2rem;color:rgba(239,228,207,.72)}
+.christmas .room .copy p:last-child{margin-bottom:0}
+.christmas .room .copy .ask{color:var(--cream)}
+.christmas .go-form{margin-top:1.6rem}
+
+.christmas .join{padding-bottom:clamp(5rem,12vw,8rem)}
+.christmas .join h2{font-style:italic;font-weight:400;font-size:clamp(2.4rem,10vw,5.4rem);line-height:1.04;letter-spacing:-.012em;max-width:14ch;margin:0 0 clamp(1.8rem,5vw,2.6rem)}
+.christmas .eve{width:100%;max-width:30rem}
+.christmas .choice{border:0;margin:0;padding:0;display:flex;gap:.4rem;flex-wrap:wrap}
+.christmas .choice label{flex:1 1 8rem;cursor:pointer}
+.christmas .choice input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.christmas .choice span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:.85rem 1rem;border:1px solid rgba(217,190,134,.3);border-radius:14px;font-family:var(--sans);font-size:.82rem;font-weight:500;letter-spacing:.04em;color:rgba(239,228,207,.7);background:rgba(239,228,207,.04);transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .15s var(--ease)}
+.christmas .choice label:active span{transform:scale(.98)}
+.christmas .choice input:checked + span{color:#15110a;background:var(--gold);border-color:var(--gold)}
+.christmas .choice input:focus-visible + span{outline:2px solid var(--gold);outline-offset:3px}
+
+.christmas .eve .fields{display:flex;flex-direction:column;gap:.8rem;margin-top:1.4rem}
+.christmas .eve label.lbl{display:flex;flex-direction:column;gap:.45rem;margin:0;font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#b8995f}
+.christmas .eve input[type="text"],
+.christmas .eve input[type="email"],
+.christmas .eve input[type="number"]{font:inherit;font-family:var(--sans);font-size:1rem;letter-spacing:0;text-transform:none;font-weight:400;color:var(--cream);background:rgba(239,228,207,.05);border:1px solid rgba(217,190,134,.3);border-radius:14px;padding:1.05rem 1.2rem;min-height:56px;width:100%;-webkit-appearance:none;appearance:none}
+.christmas .eve input::placeholder{color:rgba(239,228,207,.45);letter-spacing:0;text-transform:none}
+.christmas .eve input:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-color:var(--gold)}
+.christmas .host-only[hidden]{display:none}
+.christmas .eve button[type="submit"]{font-family:var(--sans);font-size:.95rem;font-weight:600;color:#fff8ea;background:var(--btn);border:1px solid rgba(217,190,134,.5);border-radius:14px;padding:1rem 1.6rem;min-height:56px;cursor:pointer;margin-top:.4rem;transition:background .25s ease,transform .15s var(--ease)}
+.christmas .eve button[type="submit"]:hover{background:#94783f}
+.christmas .eve button[type="submit"]:active{transform:scale(.98)}
+.christmas .eve button[type="submit"]:disabled{opacity:.6;cursor:wait;transform:none}
+.christmas .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.christmas .note{margin:1.2rem 0 0;font-family:var(--sans);font-size:.78rem;line-height:1.55;color:rgba(239,228,207,.5);max-width:34em}
+.christmas .note a{color:rgba(217,190,134,.85);text-decoration:none;border-bottom:1px solid rgba(217,190,134,.35)}
+.christmas .note a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.christmas .wl-msg{font-family:var(--sans);font-size:.9rem;line-height:1.5;color:var(--gold);min-height:1.4em;margin:1rem 0 0}
+.christmas .thanks{margin:0;font-style:italic;font-size:clamp(1.7rem,6.4vw,2.4rem);line-height:1.2;max-width:18ch;color:var(--gold)}
+.christmas .thanks-sub{margin:1rem 0 0;font-size:clamp(1.15rem,4vw,1.35rem);line-height:1.4;color:rgba(239,228,207,.66);max-width:28ch}
+
+@media (min-width:900px){
+  .christmas .open .lead{font-size:2.1rem;max-width:24ch}
+  .christmas .room .copy{max-width:38rem}
+  .christmas .room .copy p{font-size:1.85rem}
+  .christmas .eve{max-width:32rem}
+  .christmas .cities{font-size:1.7rem;max-width:44rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .christmas .cue::after{animation:none;opacity:.5}
+  .christmas .choice span,
+  .christmas .eve button[type="submit"]{transition:none}
+}

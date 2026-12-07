@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Eve · NARR0W</title>
+<meta name="description" content="I need your help. One night, one chapter, 1,000 of us. Luke 2, Christmas Eve, 8 PM, in small rooms everywhere.">
+<meta name="theme-color" content="#0f0c09">
+<link rel="canonical" href="https://narr0wapp.com/christmas/">
+<meta property="og:site_name" content="NARR0W">
+<meta property="og:title" content="Christmas Eve · NARR0W">
+<meta property="og:description" content="I need your help. One night, one chapter, 1,000 of us. Luke 2, Christmas Eve, 8 PM, in small rooms everywhere.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://narr0wapp.com/christmas/">
+<meta property="og:image" content="https://narr0wapp.com/assets/img/og.jpg?v=10">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Christmas Eve · NARR0W">
+<meta name="twitter:description" content="I need your help. One night, one chapter, 1,000 of us. Luke 2, Christmas Eve, 8 PM, in small rooms everywhere.">
+<meta name="twitter:image" content="https://narr0wapp.com/assets/img/og.jpg?v=10">
+<link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/site8.css">
+<link rel="stylesheet" href="/assets/css/christmas.css">
+<script src="/assets/js/site8.js" defer></script>
+<script>document.documentElement.classList.add("js");try{if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver" in window)document.documentElement.classList.add("sfi")}catch(e){}</script>
+</head>
+<body class="inner christmas">
+<a class="skip" href="#join">Skip to the signup</a>
+<div class="bar"><a class="logo" href="/" aria-label="NARR0W home"><img src="/assets/img/wordmark-sm.svg" width="7480" height="1895" alt="NARR0W"></a><a class="navdrop" href="/drop/">The Drop</a></div>
+<main>
+<section class="scr open" id="line">
+<div class="wrap">
+<p class="eyebrow fade d1">Christmas Eve</p>
+<h1 class="fade d1">I need your help.</h1>
+<p class="lead fade d3">One night, one chapter, <em>1,000 of us.</em> Luke 2, Christmas Eve, 8 PM, in small rooms everywhere.</p>
+</div>
+<div class="cue" aria-hidden="true"></div>
+</section>
+
+<section class="scr count" id="count" aria-live="polite">
+<div class="wrap">
+<p class="eyebrow reveal">The count, so far</p>
+<div class="stats reveal">
+<p class="stat"><b id="n-rooms">0</b><span id="l-rooms">rooms</span></p>
+<p class="stat"><b id="n-readers">0</b><span id="l-readers">readers</span></p>
+</div>
+<p class="cities reveal" id="cities">Cities will appear here as rooms open.</p>
+</div>
+</section>
+
+<section class="scr room" id="room">
+<div class="wrap">
+<h2 class="reveal">A room can be almost anywhere.</h2>
+<div class="copy reveal">
+<p>A bedroom, a car, a dorm, the kitchen table. Two people or ten. You read Luke 2 out loud together, and that is the whole thing.</p>
+<p class="ask">Host one Circle Night: open a room, invite your people, and read Luke 2 with us at 8 PM on Christmas Eve.</p>
+</div>
+<a class="go go-form reveal" href="#join">Host a room, or get a heads-up <span aria-hidden="true">&rarr;</span></a>
+</div>
+</section>
+
+<section class="scr join" id="join">
+<div class="wrap">
+<h2 class="reveal">Join us.</h2>
+<form class="eve reveal" id="eve" novalidate>
+<fieldset class="choice">
+<legend class="sr">How you would like to join</legend>
+<label><input type="radio" name="kind" value="host" checked><span>Host a room</span></label>
+<label><input type="radio" name="kind" value="waitlist"><span>Just tell me when it opens</span></label>
+</fieldset>
+<div class="fields">
+<p class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></p>
+<div class="host-only" id="host-fields">
+<label class="lbl" for="eve-name">Name<input id="eve-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name"></label>
+<label class="lbl" for="eve-city">City<input id="eve-city" name="city" type="text" autocomplete="address-level2" maxlength="80" placeholder="City, state"></label>
+<label class="lbl" for="eve-people">How many people, including you<input id="eve-people" name="people" type="number" inputmode="numeric" min="1" max="30" step="1" placeholder="2 to 10, or more"></label>
+</div>
+<label class="lbl" for="eve-email">Email<input id="eve-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@email.com" required></label>
+<button type="submit" id="eve-submit">I&rsquo;m in</button>
+</div>
+<p class="note">We only use your email for Christmas Eve and NARR0W updates. You can ask us to delete it at <a href="mailto:support@narr0wapp.com">support@narr0wapp.com</a>.</p>
+<p class="wl-msg" id="eve-msg" role="status" aria-live="polite"></p>
+</form>
+<div class="sent" id="eve-sent" hidden>
+<p class="thanks" id="eve-thanks"></p>
+<p class="thanks-sub" id="eve-thanks-sub"></p>
+</div>
+</div>
+</section>
+</main>
+<footer class="site">
+<div class="wrap">
+<p class="more-h">More from NARR0W</p>
+<nav class="more" aria-label="More from NARR0W"><a href="/drop/">The Drop</a><a href="/shop/">Goods</a><a href="/founder/">Founder</a><a href="/write/">Write to us</a></nav>
+<nav class="legal" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav>
+<p class="fine">&copy; 2026 NARR0W<br>Because narrow is the gate. Matthew 7:14</p>
+</div>
+</footer>
+<script>
+(function(){var n=document.querySelectorAll(".reveal");if(!("IntersectionObserver" in window)){n.forEach(function(e){e.classList.add("in")});return}
+var o=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});n.forEach(function(e){o.observe(e)})})();
+</script>
+<script>
+(function(){
+  var URL="https://yqjjyzrpgegadykbhfnz.supabase.co";
+  var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxamp5enJwZ2VnYWR5a2JoZm56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMjk3MzcsImV4cCI6MjA4ODkwNTczN30.dNIWi4UVudTXLKhWwBkz95xNSQwQHETN9HLDiuYwzV4";
+  var headers={"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"};
+
+  function rpc(name, body){
+    return fetch(URL+"/rest/v1/rpc/"+name,{method:"POST",headers:headers,body:JSON.stringify(body||{})}).then(function(res){
+      return res.json().then(function(data){
+        if(!res.ok){
+          var msg=(data&&(data.message||data.error_description||data.error))||"Something went wrong. Please try again.";
+          throw new Error(msg);
+        }
+        return data;
+      });
+    });
+  }
+
+  function formatNum(n){
+    n=Number(n)||0;
+    try{return n.toLocaleString("en-US")}catch(e){return String(n)}
+  }
+  function plural(n, one, many){return n===1?one:many}
+
+  function renderCount(data){
+    data=data||{};
+    var rooms=Number(data.rooms)||0;
+    var readers=Number(data.readers)||0;
+    var cities=Array.isArray(data.cities)?data.cities.filter(Boolean):[];
+    document.getElementById("n-rooms").textContent=formatNum(rooms);
+    document.getElementById("l-rooms").textContent=plural(rooms,"room","rooms");
+    document.getElementById("n-readers").textContent=formatNum(readers);
+    document.getElementById("l-readers").textContent=plural(readers,"reader","readers");
+    var el=document.getElementById("cities");
+    el.textContent="";
+    if(!cities.length){
+      el.textContent="Cities will appear here as rooms open.";
+      return;
+    }
+    el.appendChild(document.createTextNode(cities.length===1?"A room in ":"Rooms in "));
+    cities.forEach(function(city,i){
+      if(i>0) el.appendChild(document.createTextNode(i===cities.length-1?" and ":", "));
+      var b=document.createElement("b");
+      b.textContent=city;
+      el.appendChild(b);
+    });
+    el.appendChild(document.createTextNode("."));
+  }
+
+  function loadCount(){
+    return rpc("christmas_eve_count",{}).then(renderCount).catch(function(){
+      /* Keep the honest zeros already on the page if the count cannot load. */
+    });
+  }
+
+  loadCount();
+  setInterval(loadCount, 60000);
+
+  var form=document.getElementById("eve");
+  var sent=document.getElementById("eve-sent");
+  var msg=document.getElementById("eve-msg");
+  var submit=document.getElementById("eve-submit");
+  var hostFields=document.getElementById("host-fields");
+
+  function kind(){
+    var checked=form.querySelector('input[name="kind"]:checked');
+    return checked?checked.value:"host";
+  }
+  function toggleKind(){
+    var host=kind()==="host";
+    hostFields.hidden=!host;
+    document.getElementById("eve-name").required=host;
+    document.getElementById("eve-city").required=host;
+    document.getElementById("eve-people").required=host;
+    submit.textContent=host?"I'm in":"Tell me when it opens";
+  }
+  form.querySelectorAll('input[name="kind"]').forEach(function(r){r.addEventListener("change",toggleKind)});
+  toggleKind();
+
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    msg.textContent="";
+    if((form.elements.company&&form.elements.company.value)||false){
+      form.hidden=true;sent.hidden=false;
+      document.getElementById("eve-thanks").textContent="You're in.";
+      return;
+    }
+    var k=kind();
+    var email=(document.getElementById("eve-email").value||"").trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="Please enter a valid email address.";return}
+    var payload={p_kind:k,p_email:email,p_consent_updates:true};
+    if(k==="host"){
+      var name=(document.getElementById("eve-name").value||"").trim();
+      var city=(document.getElementById("eve-city").value||"").trim();
+      var people=parseInt(document.getElementById("eve-people").value,10);
+      if(!name){msg.textContent="Please enter your name.";return}
+      if(!city){msg.textContent="Please enter your city.";return}
+      if(!people||people<1||people>30){msg.textContent="How many people? Enter a number from 1 to 30.";return}
+      payload.p_name=name;payload.p_city=city;payload.p_expected_people=people;
+    }
+    submit.disabled=true;
+    rpc("join_christmas_eve",payload).then(function(){
+      form.hidden=true;sent.hidden=false;
+      if(k==="host"){
+        var city=(document.getElementById("eve-city").value||"").trim();
+        document.getElementById("eve-thanks").textContent="You're hosting a room in "+city+".";
+        document.getElementById("eve-thanks-sub").textContent="Luke 2, Christmas Eve, 8 PM. Thank you.";
+      }else{
+        document.getElementById("eve-thanks").textContent="We'll tell you when it opens.";
+        document.getElementById("eve-thanks-sub").textContent="Thank you for waiting with us.";
+      }
+      return loadCount();
+    }).catch(function(err){
+      msg.textContent=err&&err.message?err.message:"Something went wrong. Please try again.";
+    }).then(function(){submit.disabled=false});
+  });
+})();
+</script>
+</body>
+</html>
