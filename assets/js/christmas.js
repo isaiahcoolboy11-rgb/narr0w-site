@@ -7,7 +7,7 @@
   var CITY_MAX=32;
 
   // Flip to true only after the vote/wall migration is applied.
-  var ENABLE_VOTE_WALL=false;
+  var ENABLE_VOTE_WALL=true;
 
   // Swap labels or ids here. The proposed SQL allow-list must match.
   var NEXT_CHAPTERS=[

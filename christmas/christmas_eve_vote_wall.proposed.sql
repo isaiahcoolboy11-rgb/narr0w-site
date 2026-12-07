@@ -1,6 +1,7 @@
--- PROPOSAL ONLY. NOT APPLIED.
+-- Applied as migration christmas_eve_vote_wall (20261207181520).
 -- Christmas Eve: January chapter vote + The First Night wall.
--- Additive. Do not run until Isaiah says so.
+-- One fix vs the reviewed draft: setval is skipped when the table is empty,
+-- because setval(..., 0) is invalid. Behavior is unchanged: first host is Room #1.
 --
 -- Rules kept from christmas_hosts:
 --   RLS stays on. No public/anon/authenticated table grants.
@@ -48,10 +49,15 @@ update public.christmas_hosts h
   from numbered
  where h.id = numbered.id;
 
+-- If the table is empty, leave the new sequence at its default (next value 1).
+-- setval(..., 0) is invalid, which is why the first apply failed after the test rows were deleted.
 select setval(
   'public.christmas_hosts_room_n_seq',
-  coalesce((select max(room_n) from public.christmas_hosts), 0)
-);
+  max_n,
+  true
+)
+from (select max(room_n) as max_n from public.christmas_hosts) s
+where max_n is not null and max_n >= 1;
 
 -- Signature changes, so drop the old function first, then recreate and re-grant.
 drop function if exists public.join_christmas_eve(text, text, text, text, text, text, integer, boolean);
