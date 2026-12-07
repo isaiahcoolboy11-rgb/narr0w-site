@@ -28,11 +28,11 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/v3.css">
 <link rel="stylesheet" href="/assets/css/site8.css">
-<link rel="stylesheet" href="/assets/css/christmas.css?v=5">
+<link rel="stylesheet" href="/assets/css/christmas.css?v=6">
 <script src="/assets/js/site8.js" defer></script>
 <script src="/assets/js/qrcodegen.min.js?v=1" defer></script>
 <script src="/assets/js/christmas-chapters.js?v=1" defer></script>
-<script src="/assets/js/christmas.js?v=5" defer></script>
+<script src="/assets/js/christmas.js?v=6" defer></script>
 <script>document.documentElement.classList.add("js");try{if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver" in window)document.documentElement.classList.add("sfi")}catch(e){}</script>
 </head>
 <body class="inner christmas">
@@ -54,13 +54,11 @@
 <p class="invite-lead fade d1" id="invite-lead" hidden></p>
 <h1 class="fade d1" id="headline">Christmas Eve.<br>Luke 2.<br><em>Together.</em></h1>
 <p class="sub fade d2" id="when">8 PM your time.</p>
-<p class="until fade d2" id="until"></p>
 <div class="acts fade d3" id="acts">
 <button type="button" class="primary" id="start-host">Host a room</button>
-<button type="button" class="ghost" id="start-remind">Remind me</button>
+<button type="button" class="remind-link" id="start-remind">Or just remind me</button>
 </div>
-<p class="count fade d4" id="count">0 rooms. 0 readers. 0 cities.</p>
-<p class="goal fade d4">The goal is 1,000 of us.</p>
+<p class="count fade d4" id="count">The goal is 1,000 rooms.</p>
 </div>
 </div>
 </section>
@@ -79,7 +77,7 @@
 <div class="paper-foot"><button type="submit" id="go-on">Continue</button></div>
 <label class="wall-opt" id="wall-opt" hidden>
 <input type="checkbox" id="on-the-wall" checked>
-<span class="wall-copy"><strong>Put my room on the wall.</strong> Your first name and city, with the other rooms from Christmas Eve.</span>
+<span class="wall-copy">Put my name on the wall.</span>
 </label>
 <p class="note" id="note" hidden></p>
 <p class="err" id="err" role="status" aria-live="polite"></p>
@@ -102,7 +100,7 @@
 <button type="button" class="ghost" id="invite-friends">Invite your friends</button>
 </div>
 <form class="name-ask" id="name-ask" hidden novalidate>
-<label class="ask-dark" for="invite-name">Your name, so they know it's you.</label>
+<label class="ask-dark" for="invite-name">Your first name.</label>
 <input id="invite-name" name="invite-name" type="text" autocomplete="given-name" maxlength="80">
 <div class="name-ask-foot"><button type="submit" id="name-go">Continue</button></div>
 <p class="err dark" id="name-err" role="status" aria-live="polite"></p>
@@ -116,23 +114,28 @@
 <p class="card-event">Christmas Eve, 8 PM, Luke 2</p>
 <div class="card-qr" id="card-qr" role="img" aria-label="QR code for your invite link"></div>
 </article>
-<p class="share-cue" id="share-cue">Send this to your people.</p>
+<p class="share-cue" id="share-cue">Who's coming?</p>
 <div class="share-acts">
 <button type="button" class="primary" id="share-btn">Share</button>
 <button type="button" class="ghost" id="copy-btn">Copy link</button>
 </div>
 </div>
-<p class="done-count" id="count-after"></p>
+<div class="confirm-vote" id="confirm-vote" hidden>
+<h2 id="confirm-vote-heading">One more thing: what should we read in January?</h2>
+<div class="picks" id="confirm-picks"></div>
+<p class="vote-err" id="vote-err" role="status" aria-live="polite"></p>
+</div>
+<p class="done-count" id="count-after" hidden></p>
 </div>
 </section>
 
 <section class="next-read" id="next-read">
 <div class="wrap">
-<h2 id="next-heading">Read one now.</h2>
-<p class="next-copy" id="next-copy">Three short chapters. Tap&nbsp;one.</p>
+<h2 id="next-heading">What should we read in January?</h2>
+<p class="next-copy" id="next-copy">In January, every room reads the chapter that wins.</p>
+<p class="next-sub" id="next-sub">Tap one to read it. Then pick.</p>
 <div class="picks" id="picks"></div>
 <ul class="tally" id="tally" hidden></ul>
-<p class="tally-wait" id="tally-wait" hidden>The count stays hidden until 50 people have voted.</p>
 </div>
 </section>
 
@@ -145,10 +148,9 @@
 </main>
 <footer class="site">
 <div class="wrap">
-<p class="more-h">More from NARR0W</p>
-<nav class="more" aria-label="More from NARR0W"><a href="/drop/">The Drop</a><a href="/shop/">Goods</a><a href="/founder/">Founder</a><a href="/write/">Write to us</a></nav>
-<nav class="legal" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav>
-<p class="fine">&copy; 2026 NARR0W<br>Because narrow is the gate. Matthew 7:14</p>
+<a class="foot-home" href="/">NARR0W</a>
+<nav class="legal" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<p class="fine">Because narrow is the gate. Matthew 7:14</p>
 </div>
 </footer>
 <div class="reader" id="reader" hidden>
@@ -158,6 +160,9 @@
 <h3 class="reader-title" id="reader-title"></h3>
 <div class="reader-body" id="reader-body"></div>
 <p class="reader-cite">Berean Standard Bible.</p>
+<div class="reader-vote" id="reader-vote" hidden>
+<button type="button" class="primary" id="reader-pick">This one</button>
+</div>
 </div>
 </div>
 </body>
