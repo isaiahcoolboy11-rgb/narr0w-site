@@ -1,5 +1,5 @@
 /* /christmas/card. Sends the form to submit_card_address and shows what came back.
-   The link carries a private token: ?t=... (64 hex characters). Nothing else is stored. */
+   The link carries a private token: ?t=... (64 hex) or a short code from /c/... Nothing else is stored. */
 (function(){
   var URL="https://yqjjyzrpgegadykbhfnz.supabase.co";
   var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxamp5enJwZ2VnYWR5a2JoZm56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMjk3MzcsImV4cCI6MjA4ODkwNTczN30.dNIWi4UVudTXLKhWwBkz95xNSQwQHETN9HLDiuYwzV4";
@@ -21,19 +21,30 @@
   var head=document.getElementById("r-head");
   var detail=document.getElementById("r-detail");
 
+  // Two link shapes: the long one, /christmas/card/?t=<64 hex>, and the short one,
+  // narr0wapp.com/c/<10 letters and numbers>, which arrives here as #c=<code> (see 404.html).
+  var LONG=/^[0-9a-f]{64}$/i, SHORT=/^[A-Za-z0-9]{10}$/;
+  function okToken(t){ return LONG.test(t)||SHORT.test(t); }
   var token="";
   try{ token=(new URLSearchParams(location.search).get("t")||"").trim(); }catch(e){}
-  var tokenOk=/^[0-9a-f]{64}$/i.test(token);
+  if(!token){
+    try{ token=(new URLSearchParams((location.hash||"").replace(/^#/,"")).get("c")||"").trim(); }catch(e){}
+  }
+  if(!token){
+    var m=/^\/c\/([A-Za-z0-9]{10})\/?$/.exec(location.pathname||"");
+    if(m) token=m[1];
+  }
+  var tokenOk=okToken(token);
   // Keep the token out of the address bar and browser history once we have it. It stays in this
   // tab's session storage so a reload or a back-and-forward doesn't break the link.
   var SKEY="narr0w.card.t";
   if(tokenOk){
     try{ sessionStorage.setItem(SKEY, token); }catch(e){}
-    try{ history.replaceState(null,"",location.pathname); }catch(e){}
+    try{ history.replaceState(null,"","/christmas/card/"); }catch(e){}
   } else {
     try{
       var saved=(sessionStorage.getItem(SKEY)||"").trim();
-      if(/^[0-9a-f]{64}$/i.test(saved)){ token=saved; tokenOk=true; }
+      if(okToken(saved)){ token=saved; tokenOk=true; }
     }catch(e){}
   }
 

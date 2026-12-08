@@ -22,8 +22,22 @@
   var PICK_KEY="narr0w.christmas.pick";
   // Text drawn on the invite card image. Change the time line here when the plan is final.
   var CARD_TIME_LINE="December 23 to 25. Read any time.";
-  var CARD_BG="/assets/img/invite-card-bg.jpg";
+  var CARD_BG="/assets/img/card-bg.jpg?v=1";
   var CARD_FILE="narr0w-christmas-invite.png";
+  var STORY_BG="/assets/img/story-bg.jpg?v=1";
+  var STORY_FILE="narr0w-3-days-of-christmas.png";
+  // Where the QR and the room line sit on the painted backgrounds (matches the art build script).
+  var FOOT={
+    card:{qrX:318, qrY:1172, qrBox:108, textX:452, hostY:1266},
+    story:{qrX:318, qrY:1540, qrBox:108, textX:452, hostY:1634}
+  };
+
+  // Rooms (join a friend, the circle, short links) switch on by themselves once the
+  // christmas_room RPC exists. Before that, the page works exactly as it did.
+  var ROOM_CAP=5;
+  var ME_KEY="narr0w.christmas.me";
+  var CODE_RE=/^[A-Za-z0-9]{10}$/;
+  var pageStart=Date.now();
 
   var reduced=false;
   try{reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
@@ -38,6 +52,31 @@
         return data;
       });
     });
+  }
+
+  var roomsLive=false;
+  var roomsProbe=fetch(URL+"/rest/v1/rpc/christmas_room",{method:"POST",headers:headers,body:JSON.stringify({p_code:"0000000000"})})
+    .then(function(res){ roomsLive=res.ok; return roomsLive; })
+    .catch(function(){ roomsLive=false; return false; });
+
+  function loadRoom(code){
+    if(!CODE_RE.test(code||"")) return Promise.resolve(null);
+    return rpc("christmas_room",{p_code:code}).then(function(r){ return r && r.ok ? r : null; }).catch(function(){ return null; });
+  }
+
+  // ---- This browser's own signup ------------------------------------------------------
+  function readMe(){
+    try{
+      var v=JSON.parse(window.localStorage.getItem(ME_KEY)||"null");
+      if(!v || (v.role!=="host" && v.role!=="guest")) return null;
+      return v;
+    }catch(e){ return null; }
+  }
+  function saveMe(v){
+    try{ window.localStorage.setItem(ME_KEY, JSON.stringify(v)); }catch(e){}
+  }
+  function forgetMe(){
+    try{ window.localStorage.removeItem(ME_KEY); window.localStorage.removeItem(PICK_KEY); }catch(e){}
   }
 
   function formatCount(data){
@@ -119,6 +158,16 @@
   var confirmVote=document.getElementById("confirm-vote");
   var confirmPicks=document.getElementById("confirm-picks");
   var voteErr=document.getElementById("vote-err");
+  var startHost=document.getElementById("start-host");
+  var startJoin=document.getElementById("start-join");
+  var startRemind=document.getElementById("start-remind");
+  var roomNote=document.getElementById("room-note");
+  var circle=document.getElementById("circle");
+  var circleRoom=document.getElementById("circle-room");
+  var circleSeats=document.getElementById("circle-seats");
+  var circleCount=document.getElementById("circle-count");
+  var notYou=document.getElementById("not-you");
+  var storyBtn=document.getElementById("story-btn");
   var lastPick=null;
   var readerChapter="";
   var lockedPick="";
@@ -132,6 +181,13 @@
   var answers={name:"",city:"",email:"",chapter:""};
   var inviteLink="";
   var roomNumber=null;
+  var roomCode="";      // this person's room code (rooms live only)
+  var roomHost="";      // first name of the room's host
+  var roomFull=false;
+  var arrivalCode="";   // ?r= from an invite link
+  var arrivalRoom=null; // that room, once loaded
+  var joinStatus="";
+  var remembered=false;
   var copyTimer=0;
   var saveTimer=0;
 
@@ -140,11 +196,16 @@
     {key:"city", ask:"Where you are.", type:"text", auto:"address-level2", max:80},
     {key:"email", ask:"Your email.", type:"email", auto:"email", max:254, inputmode:"email", note:PRIVACY, wall:ENABLE_VOTE_WALL}
   ];
+  var joinSteps=[
+    {key:"name", ask:"Your first name.", type:"text", auto:"given-name", max:32},
+    {key:"city", ask:"Your city. Optional.", type:"text", auto:"address-level2", max:80, optional:true},
+    {key:"email", ask:"Your email.", type:"email", auto:"email", max:254, inputmode:"email", note:PRIVACY}
+  ];
   var remindSteps=[
     {key:"email", ask:"Your email.", type:"email", auto:"email", max:254, inputmode:"email", note:PRIVACY}
   ];
 
-  function steps(){return mode==="host"?hostSteps:remindSteps}
+  function steps(){return mode==="host"?hostSteps:(mode==="join"?joinSteps:remindSteps)}
 
   function show(el){if(el) el.hidden=false}
   function hide(el){if(el) el.hidden=true}
@@ -188,8 +249,9 @@
   function inviteUrl(name, city){
     var from=firstNameOf(name);
     var place=cleanText(city, CITY_MAX);
-    if(!from || !hasWord(from)) return INVITE_BASE;
+    if(!from || !hasWord(from)) return roomsLive && CODE_RE.test(roomCode) ? INVITE_BASE+"?r="+roomCode : INVITE_BASE;
     var url=INVITE_BASE+"?from="+encodeURIComponent(from);
+    if(roomsLive && CODE_RE.test(roomCode)) return url+"&r="+roomCode;
     if(place && hasWord(place)) url+="&city="+encodeURIComponent(place);
     return url;
   }
@@ -267,7 +329,7 @@
     var n=qr.size, quiet=2, dim=n+quiet*2, m=size/dim, i, j;
     ctx.fillStyle="#efe4cf";
     ctx.fillRect(x, y, size, size);
-    ctx.fillStyle="#2b2118";
+    ctx.fillStyle="#1a140d";
     for(j=0;j<n;j++){
       for(i=0;i<n;i++){
         if(qr.getModule(i,j)) ctx.fillRect(Math.round(x+(i+quiet)*m), Math.round(y+(j+quiet)*m), Math.ceil(m), Math.ceil(m));
@@ -275,58 +337,48 @@
     }
   }
 
-  function drawCard(from, place, link, room){
-    return Promise.all([loadImg(CARD_BG), fontsReady()]).then(function(r){
-      var W=1080, H=1350, c=document.createElement("canvas");
+  // Small tracked caps, left aligned (Safari has no ctx.letterSpacing everywhere).
+  function trackLeft(ctx, text, x, y, sp){
+    var i, w;
+    ctx.textAlign="left";
+    for(i=0;i<text.length;i++){ ctx.fillText(text[i], x, y); w=ctx.measureText(text[i]).width; x+=w+sp; }
+  }
+  function trackWidth(ctx, text, sp){
+    var i, t=0;
+    for(i=0;i<text.length;i++) t+=ctx.measureText(text[i]).width;
+    return t+sp*Math.max(0, text.length-1);
+  }
+
+  // The room line under the link: "ISAIAH'S ROOM · NO. 4", or "INVITED BY MAYA" with no room.
+  function detailLine(from){
+    var host=roomHost||from;
+    if(roomNumber>0 && host) return (host+"\u2019s room \u00B7 No. "+roomNumber).toUpperCase();
+    if(from) return ("Invited by "+from).toUpperCase();
+    return "";
+  }
+
+  // The title, star, painting, NARR0W and the short address are painted into the background.
+  // Only the QR and the room line are drawn here.
+  function drawPainted(bg, W, H, f, link, detail){
+    return Promise.all([loadImg(bg), fontsReady()]).then(function(r){
+      var c=document.createElement("canvas");
       c.width=W; c.height=H;
       var ctx=c.getContext("2d");
-      var serif='"Cormorant Garamond",Georgia,"Times New Roman",serif';
       var sans='Inter,"Helvetica Neue",Helvetica,Arial,sans-serif';
-      var CREAM="#efe4cf", GOLD="#d9be86";
       ctx.drawImage(r[0], 0, 0, W, H);
-      ctx.textAlign="center";
-      ctx.textBaseline="alphabetic";
-
-      if(room){
+      drawQr(ctx, link, f.qrX+7, f.qrY+7, f.qrBox-14);
+      if(detail){
+        var n=15, sp;
+        do{ ctx.font="500 "+n+"px "+sans; sp=n*0.28; if(trackWidth(ctx, detail, sp)<=W-f.textX-60) break; n--; }while(n>10);
         ctx.fillStyle="rgba(217,190,134,.9)";
-        ctx.font="500 22px "+sans;
-        trackText(ctx, "ROOM #"+room, W/2, 212, 5);
+        ctx.textBaseline="alphabetic";
+        trackLeft(ctx, detail, f.textX, f.hostY-3, sp);
       }
-
-      var tpl="italic 400 {n}px "+serif;
-      var l1=from+" invited you";
-      var size=Math.min(fitSize(ctx, l1, 900, 84, 40, tpl), fitSize(ctx, "to the 3 Days of Christmas.", 900, 84, 40, tpl));
-      var gap=Math.round(size*1.06);
-      var y=852;
-      ctx.fillStyle=CREAM;
-      ctx.fillText(l1, W/2, y);
-      // "to the 3 Days of Christmas." with the event name in gold
-      ctx.font=tpl.replace("{n}", size);
-      var a="to the ", b="3 Days of Christmas.";
-      var wa=ctx.measureText(a).width, wb=ctx.measureText(b).width;
-      var x0=W/2-(wa+wb)/2;
-      ctx.textAlign="left";
-      y+=gap;
-      ctx.fillStyle=CREAM; ctx.fillText(a, x0, y);
-      ctx.fillStyle=GOLD; ctx.fillText(b, x0+wa, y);
-      ctx.textAlign="center";
-
-      y+=54;
-      if(place){
-        ctx.fillStyle="rgba(239,228,207,.62)";
-        ctx.font="500 21px "+sans;
-        trackText(ctx, place.toUpperCase(), W/2, y, 5);
-        y+=50;
-      }
-      ctx.fillStyle="rgba(217,190,134,.95)";
-      ctx.font="italic 400 36px "+serif;
-      ctx.fillText(CARD_TIME_LINE, W/2, y);
-
-      var q=164, qy=Math.max(y+34, 1090);
-      drawQr(ctx, link, (W-q)/2, qy, q);
       return c;
     });
   }
+  function drawCard(link, detail){ return drawPainted(CARD_BG, 1080, 1350, FOOT.card, link, detail); }
+  function drawStory(link, detail){ return drawPainted(STORY_BG, 1080, 1920, FOOT.story, link, detail); }
 
   function canvasBlob(c){
     return new Promise(function(res){
@@ -335,21 +387,29 @@
     });
   }
 
-  function prepareCardImage(from, place){
+  var storyBlob=null, storyFile=null, storyUrl="", storyPromise=null;
+
+  function toFile(blob, name){
+    try{ return new File([blob], name, {type:"image/png"}); }catch(e){ return null; }
+  }
+
+  function prepareCardImage(from){
     var job=++cardJob;
-    cardBlob=null; cardFile=null;
+    var detail=detailLine(from);
+    cardBlob=null; cardFile=null; storyBlob=null; storyFile=null;
     if(cardUrl){ try{URL_.revokeObjectURL(cardUrl)}catch(e){} cardUrl=""; }
+    if(storyUrl){ try{URL_.revokeObjectURL(storyUrl)}catch(e){} storyUrl=""; }
     hide(sharePreview);
     hide(shareCardEl);
-    cardPromise=drawCard(from, place, inviteLink, ENABLE_VOTE_WALL && roomNumber>0 ? roomNumber : 0).then(canvasBlob).then(function(blob){
+    cardPromise=drawCard(inviteLink, detail).then(canvasBlob).then(function(blob){
       if(job!==cardJob) return;
       if(!blob) throw new Error("blob");
       cardBlob=blob;
-      try{ cardFile=new File([blob], CARD_FILE, {type:"image/png"}); }catch(e){ cardFile=null; }
+      cardFile=toFile(blob, CARD_FILE);
       cardUrl=URL_.createObjectURL(blob);
       if(sharePreview){
         sharePreview.src=cardUrl;
-        sharePreview.alt=from+" invited you to the 3 Days of Christmas, December 23 to 25.";
+        sharePreview.alt="3 Days of Christmas, December 23 to 25. A star over the manger. "+(detail?detail.toLowerCase()+".":"");
         show(sharePreview);
       }
       hide(shareCardEl);
@@ -358,6 +418,12 @@
       if(job!==cardJob) return;
       show(shareCardEl);
     });
+    storyPromise=drawStory(inviteLink, detail).then(canvasBlob).then(function(blob){
+      if(job!==cardJob || !blob) return;
+      storyBlob=blob;
+      storyFile=toFile(blob, STORY_FILE);
+      storyUrl=URL_.createObjectURL(blob);
+    }).catch(function(){});
     return cardPromise;
   }
 
@@ -366,11 +432,16 @@
     var place=cleanText(city, CITY_MAX);
     if(!from || !hasWord(from)) return;
     inviteLink=inviteUrl(from, place);
-    cardWho.textContent=from;
+    cardWho.textContent=roomHost||from;
     cardCity.textContent=place && hasWord(place)?place:"";
     setRoomLabel(roomNumber);
     cardQr.innerHTML=qrSvg(inviteLink);
-    prepareCardImage(from, place);
+    prepareCardImage(from);
+    var full=roomFull;
+    if(shareBtn) shareBtn.hidden=full;
+    if(copyBtn) copyBtn.hidden=full;
+    var cue=document.getElementById("share-cue");
+    if(cue) cue.textContent=full ? "Your room is full." : "Who\u2019s coming?";
     hide(invitePrompt);
     hide(nameAsk);
     show(inviteBlock);
@@ -393,6 +464,48 @@
     document.body.classList.add("is-invited");
   }
   applyInviteFromQuery();
+
+  function arrivalParams(){
+    try{
+      var r=new URLSearchParams(window.location.search).get("r")||"";
+      return CODE_RE.test(r) ? r : "";
+    }catch(e){ return ""; }
+  }
+  arrivalCode=arrivalParams();
+
+  // Hero for someone who came from a friend's room link.
+  function renderJoinHero(room){
+    arrivalRoom=room;
+    var host=firstNameOf(room.host)||"your friend";
+    var count=Number(room.count)||1, cap=Number(room.capacity)||ROOM_CAP;
+    if(!inviteLead.textContent || inviteLead.hidden){
+      inviteLead.textContent="";
+      inviteLead.appendChild(document.createTextNode(host+" invited you"));
+      inviteLead.appendChild(document.createElement("br"));
+      inviteLead.appendChild(document.createTextNode("to the "));
+      var em=document.createElement("em");
+      em.textContent="3 Days of Christmas.";
+      inviteLead.appendChild(em);
+      inviteLead.hidden=false;
+      document.body.classList.add("is-invited");
+    }
+    hide(startRemind);
+    if(count>=cap){
+      hide(startJoin);
+      startHost.className="primary";
+      startHost.textContent="Host your own room";
+      if(roomNote){
+        roomNote.textContent=host+"\u2019s room is full. Five is the most one room holds. You can start your own.";
+        show(roomNote);
+      }
+    } else {
+      startJoin.textContent="Join "+host+"\u2019s room";
+      show(startJoin);
+      startHost.className="remind-link";
+      startHost.textContent="Host your own room";
+      if(roomNote){ roomNote.textContent=""; hide(roomNote); }
+    }
+  }
 
   function canVote(){
     return ENABLE_VOTE_WALL && !!(answers.email) && document.body.classList.contains("is-done");
@@ -486,7 +599,10 @@
     answers.chapter=id;
     if(voteErr) voteErr.textContent="";
     applyVoteLock();
-    rpc("join_christmas_eve", joinPayload()).then(function(data){
+    var call=mode==="join" && roomCode
+      ? rpc("join_christmas_room",{p_code:roomCode, p_first_name:firstNameOf(answers.name), p_email:answers.email, p_next_chapter:id})
+      : rpc("join_christmas_eve", joinPayload());
+    call.then(function(data){
       lockPick(validChapter(data&&data.next_chapter) ? data.next_chapter : id);
       return loadCount();
     }).catch(function(e){
@@ -661,7 +777,7 @@
     mode=nextMode;
     step=0;
     answers={name:"",city:"",email:"",chapter:lockedPick||""};
-    roomNumber=null;
+    roomNumber=null; roomCode=""; roomHost=""; roomFull=false; joinStatus="";
     if(onTheWall) onTheWall.checked=true;
     document.body.classList.add("is-writing");
     document.body.classList.remove("is-done","is-reading");
@@ -671,7 +787,7 @@
     show(form);
     written.innerHTML="";
     written.hidden=true;
-    hide(inviteBlock); hide(invitePrompt); hide(nameAsk); hide(confirmVote);
+    hide(inviteBlock); hide(invitePrompt); hide(nameAsk); hide(confirmVote); hide(circle);
     if(done) done.classList.remove("has-card");
     if(voteErr) voteErr.textContent="";
     renderStep();
@@ -692,7 +808,7 @@
     }
     document.body.classList.remove("is-writing","is-done");
     show(hero); hide(letter); hide(done);
-    var start=mode==="remind"?document.getElementById("start-remind"):document.getElementById("start-host");
+    var start=mode==="remind"?startRemind:(mode==="join"?startJoin:startHost);
     if(start) start.focus();
   }
 
@@ -728,8 +844,8 @@
     }
     if(s.note){note.innerHTML=s.note; note.hidden=false} else {note.innerHTML=""; note.hidden=true}
     if(ageNote){
-      if(s.key==="email" && mode==="host"){
-        ageNote.textContent="You must be 13 or older to host.";
+      if(s.key==="email" && (mode==="host" || mode==="join")){
+        ageNote.textContent=mode==="join" ? "You must be 13 or older to join." : "You must be 13 or older to host.";
         show(ageNote);
       } else {
         hide(ageNote);
@@ -748,14 +864,36 @@
     }
     var v=(input.value||"").trim();
     if(s.key==="name"){
-      if(!v) return "Please enter your name.";
+      if(!v || !hasWord(v)) return mode==="join" ? "Please enter your first name." : "Please enter your name.";
+      if(/[@<>]|https?:|www\./i.test(v)) return "Please enter just your name.";
     } else if(s.key==="city"){
-      if(!v) return "Please enter your city.";
+      if(!v && !s.optional) return "Please enter your city.";
+      if(v && /[@<>]|https?:|www\./i.test(v)) return "Please enter just your city.";
     } else if(s.key==="email"){
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return "Please enter a valid email address.";
     }
     answers[s.key]=v;
     return "";
+  }
+
+  function spamFields(){
+    // Only sent once the rooms migration is live; the current RPC doesn't take them.
+    if(!roomsLive) return {};
+    var hp=form.elements.company ? form.elements.company.value : "";
+    return {p_hp:hp||null, p_elapsed_ms:Math.min(2147483647, Date.now()-pageStart)};
+  }
+
+  function useRoom(room){
+    if(!room) return;
+    roomNumber=Number(room.room_n)||roomNumber;
+    if(CODE_RE.test(room.code||"")) roomCode=room.code;
+    roomHost=firstNameOf(room.host)||roomHost;
+    roomFull=(Number(room.count)||0)>=(Number(room.capacity)||ROOM_CAP);
+  }
+
+  function rememberMe(role){
+    saveMe({v:1, role:role, name:answers.name, city:answers.city||"", email:answers.email,
+      room_n:roomNumber||null, code:roomCode||"", host:roomHost||""});
   }
 
   function submitAll(){
@@ -764,12 +902,48 @@
       return Promise.resolve();
     }
     goOn.disabled=true;
-    return rpc("join_christmas_eve",joinPayload()).then(function(data){
+    if(mode==="join") return submitJoin();
+    var payload=joinPayload(), extra=spamFields(), k;
+    for(k in extra) payload[k]=extra[k];
+    return rpc("join_christmas_eve",payload).then(function(data){
       roomNumber=data&&data.room_n?Number(data.room_n):null;
+      if(mode==="host"){
+        roomHost=firstNameOf(answers.name);
+        if(roomsLive && CODE_RE.test(data&&data.code||"")) roomCode=data.code;
+        rememberMe("host");
+      }
       if(validChapter(data&&data.next_chapter)) lockPick(data.next_chapter);
       return loadCount();
     }).then(function(){
       playFinish();
+    }).catch(function(e){
+      goOn.disabled=false;
+      err.textContent=e&&e.message?e.message:"Something went wrong. Please try again.";
+    });
+  }
+
+  function submitJoin(){
+    var payload={p_code:arrivalCode, p_first_name:firstNameOf(answers.name), p_email:answers.email,
+      p_city:answers.city||null, p_next_chapter:lockedPick||null};
+    var extra=spamFields(), k;
+    for(k in extra) payload[k]=extra[k];
+    return rpc("join_christmas_room", payload).then(function(data){
+      var status=data&&data.status;
+      if(status==="full"){
+        goOn.disabled=false;
+        renderJoinHero(data.room||{host:arrivalRoom&&arrivalRoom.host, count:ROOM_CAP, capacity:ROOM_CAP});
+        document.body.classList.remove("is-writing");
+        show(hero); hide(letter); hide(done);
+        if(startHost) startHost.focus();
+        return;
+      }
+      if(status==="not_found") throw new Error("That room link isn\u2019t working. You can host your own room.");
+      if(!data || !data.room){ finish(true); return; }
+      joinStatus=status;
+      useRoom(data.room);
+      if(status==="host") mode="host";
+      rememberMe(status==="host" ? "host" : "guest");
+      return loadCount().then(playFinish);
     }).catch(function(e){
       goOn.disabled=false;
       err.textContent=e&&e.message?e.message:"Something went wrong. Please try again.";
@@ -783,30 +957,92 @@
     setTimeout(function(){finish(false)}, 1600);
   }
 
+  var SEAT_ANGLES=[-90, -18, 54, 126, 198];
+
+  function renderCircle(room){
+    if(!circle || !room) return;
+    var members=Array.isArray(room.members)?room.members:[];
+    var cap=Number(room.capacity)||ROOM_CAP;
+    var count=Math.min(cap, Number(room.count)||members.length||1);
+    var host=firstNameOf(room.host)||firstNameOf(members[0])||"";
+    circleRoom.textContent=(room.room_n?"Room No. "+room.room_n+" \u00B7 ":"")+(host?host+"\u2019s room":"");
+    circleSeats.innerHTML="";
+    var i, li, disc, nm, a, name;
+    for(i=0;i<cap;i++){
+      name=firstNameOf(members[i]);
+      li=document.createElement("li");
+      li.className="seat"+(name?" is-filled":"")+(i===0?" is-host":"");
+      a=SEAT_ANGLES[i]*Math.PI/180;
+      li.style.left=(50+40*Math.cos(a))+"%";
+      li.style.top=(50+40*Math.sin(a))+"%";
+      disc=document.createElement("span");
+      disc.className="disc";
+      disc.setAttribute("aria-hidden","true");
+      disc.textContent=name ? name.charAt(0).toUpperCase() : "+";
+      nm=document.createElement("span");
+      nm.className="nm";
+      nm.textContent=name || "Open seat";
+      li.appendChild(disc);
+      li.appendChild(nm);
+      circleSeats.appendChild(li);
+    }
+    circleCount.textContent="";
+    var big=document.createElement("span");
+    big.className="n";
+    big.textContent=count+" of "+cap;
+    var sm=document.createElement("span");
+    sm.className="l";
+    sm.textContent=count>=cap ? "Room is full" : "In the room";
+    circleCount.appendChild(big);
+    circleCount.appendChild(sm);
+    show(circle);
+  }
+
+  function refreshCircle(){
+    if(!roomsLive || !roomCode) return Promise.resolve();
+    return loadRoom(roomCode).then(function(room){
+      if(!room) return;
+      var wasFull=roomFull;
+      useRoom(room);
+      renderCircle(room);
+      if(wasFull!==roomFull) showShareCard(firstNameOf(answers.name)||roomHost, answers.city);
+    });
+  }
+
   function finish(silent){
     document.body.classList.remove("is-writing");
     document.body.classList.add("is-done");
     hide(letter); hide(hero); show(done);
     goOn.disabled=false;
-    hide(inviteBlock); hide(invitePrompt); hide(nameAsk); hide(confirmVote);
+    hide(inviteBlock); hide(invitePrompt); hide(nameAsk); hide(confirmVote); hide(circle);
     if(done) done.classList.remove("has-card");
+    if(notYou) notYou.hidden=!remembered;
     if(mode==="host"){
-      thanks.textContent="We've got your circle down.";
+      if(remembered) thanks.textContent=roomNumber>0 ? "You\u2019re hosting Room\u00A0No.\u00A0"+roomNumber+"." : "You\u2019re hosting a room.";
+      else thanks.textContent=joinStatus==="host" ? "This is your room." : "We've got your circle down.";
       detail.textContent="";
       hide(detail);
       showShareCard(answers.name, answers.city);
+      refreshCircle();
+    } else if(mode==="join"){
+      var host=roomHost||"your friend";
+      thanks.textContent=(remembered||joinStatus==="already"||joinStatus==="elsewhere") ? "You\u2019re in "+host+"\u2019s room." : "You\u2019re in. Welcome to "+host+"\u2019s room.";
+      detail.textContent="";
+      hide(detail);
+      showShareCard(answers.name, answers.city);
+      refreshCircle();
     } else {
       thanks.textContent="We'll write you before December\u00A023.";
       detail.textContent="";
       hide(detail);
       show(invitePrompt);
     }
-    if(ENABLE_VOTE_WALL && !silent){
+    if(ENABLE_VOTE_WALL && !silent && !(remembered && lockedPick)){
       fillPickCard(confirmPicks, true);
       show(confirmVote);
     }
-    if(silent){thanks.textContent="You're in."; detail.textContent=""; hide(detail); hide(invitePrompt); hide(inviteBlock); hide(nameAsk); hide(confirmVote)}
-    thanks.focus();
+    if(silent){thanks.textContent="You're in."; detail.textContent=""; hide(detail); hide(invitePrompt); hide(inviteBlock); hide(nameAsk); hide(confirmVote); hide(circle)}
+    if(!remembered) thanks.focus();
   }
 
   function copyLink(){
@@ -836,50 +1072,103 @@
     document.body.removeChild(ta);
   }
 
+  // One bubble in iMessage: the link alone. Its preview is the painted card.
   function shareInvite(){
-    var from=cardWho.textContent||"A friend";
-    var text=from+" invited you to the 3 Days of Christmas, December 23 to 25.";
-    var title="3 Days of Christmas \u00B7 NARR0W";
+    if(!inviteLink) return;
     if(!navigator.share){ copyLink(); return; }
-    var go=function(){
-      var file=cardFile;
-      var data;
-      if(file && navigator.canShare && navigator.canShare({files:[file]})){
-        // The link rides in the text so every app that takes an image and a message keeps it.
-        data={files:[file], title:title, text:text+" "+inviteLink};
-      } else {
-        data={title:title, text:text, url:inviteLink};
-      }
-      navigator.share(data).catch(function(e){
+    navigator.share({url:inviteLink}).catch(function(e){
+      if(e && e.name==="AbortError") return;
+      copyLink();
+    });
+  }
+
+  var IOS=/iP(hone|ad|od)/.test(navigator.userAgent||"") || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  var MOBILE=IOS || /Android/i.test(navigator.userAgent||"");
+
+  function flash(btn, label, doneLabel){
+    btn.textContent=doneLabel;
+    clearTimeout(btn._t);
+    btn._t=setTimeout(function(){btn.textContent=label}, 1800);
+  }
+
+  function downloadUrl(url, name){
+    var a=document.createElement("a");
+    a.href=url; a.download=name; a.rel="noopener";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+
+  // Share just the PNG (on iPhone the sheet offers Save Image), or open the PNG by itself.
+  // Never the page. On a computer, download it.
+  function shareImage(getFile, getUrl, promise, name, btn, label){
+    var file=getFile();
+    var canFiles=false;
+    try{ canFiles=!!(file && MOBILE && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
+    if(canFiles){
+      navigator.share({files:[file]}).catch(function(e){
         if(e && e.name==="AbortError") return;
-        copyLink();
+        var u=getUrl(); if(u) window.open(u, "_blank");
       });
-    };
-    if(!cardFile && cardPromise) cardPromise.then(go, go); else go();
+      return;
+    }
+    if(file){
+      if(MOBILE){ window.open(getUrl(), "_blank"); }
+      else { downloadUrl(getUrl(), name); flash(btn, label, "Saved"); }
+      return;
+    }
+    // Not drawn yet: open the tab now (so the popup isn't blocked), fill it when ready.
+    var w=MOBILE ? window.open("", "_blank") : null;
+    (promise||Promise.resolve()).then(function(){
+      var u=getUrl();
+      if(!u){ if(w) w.close(); return; }
+      if(w) w.location.href=u;
+      else { downloadUrl(u, name); flash(btn, label, "Saved"); }
+    });
   }
 
   function saveImage(){
-    var done=function(){
-      saveBtn.textContent="Saved";
-      clearTimeout(saveTimer);
-      saveTimer=setTimeout(function(){saveBtn.textContent="Save image"}, 1800);
-    };
-    var go=function(){
-      var a=document.createElement("a");
-      if(cardBlob && cardUrl){
-        a.href=cardUrl;
-      } else {
-        a.href="/assets/img/christmas-og.png";
-      }
-      a.download=CARD_FILE;
-      a.rel="noopener";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      done();
-    };
-    if(!cardBlob && cardPromise) cardPromise.then(go, go); else go();
+    shareImage(function(){return cardFile}, function(){return cardUrl}, cardPromise, CARD_FILE, saveBtn, "Save image");
   }
+  function shareStory(){
+    shareImage(function(){return storyFile}, function(){return storyUrl}, storyPromise, STORY_FILE, storyBtn, "Share to stories");
+  }
+
+  // Someone who already hosted or joined in this browser sees their room, not the sign-up.
+  function showMine(me){
+    remembered=true;
+    mode=me.role==="guest" ? "join" : "host";
+    answers={name:me.name||"", city:me.city||"", email:me.email||"", chapter:lockedPick||""};
+    roomNumber=Number(me.room_n)||null;
+    roomCode=CODE_RE.test(me.code||"") ? me.code : "";
+    roomHost=firstNameOf(me.host)||(mode==="host" ? firstNameOf(me.name) : "");
+    finish(false);
+  }
+
+  var me=readMe();
+  if(me) showMine(me);
+  roomsProbe.then(function(live){
+    if(!live) return;
+    if(me){
+      // Hosts who signed up before rooms existed: a repeat signup returns their room code.
+      if(me.role==="host" && !roomCode && me.email && me.name && me.city){
+        rpc("join_christmas_eve",{p_kind:"host", p_name:me.name, p_city:me.city, p_email:me.email, p_expected_people:1, p_consent_updates:true}).then(function(d){
+          if(d && CODE_RE.test(d.code||"")){ roomCode=d.code; me.code=d.code; saveMe(me); showShareCard(me.name, me.city); refreshCircle(); }
+        }).catch(function(){});
+      } else {
+        showShareCard(answers.name, answers.city);
+        refreshCircle();
+      }
+      return;
+    }
+    if(arrivalCode){
+      loadRoom(arrivalCode).then(function(room){ if(room && !readMe()) renderJoinHero(room); });
+    }
+  });
+  if(notYou) notYou.addEventListener("click", function(){
+    forgetMe();
+    window.location.href="/christmas/";
+  });
+  if(startJoin) startJoin.addEventListener("click", function(){openLetter("join")});
+  if(storyBtn) storyBtn.addEventListener("click", shareStory);
 
   document.getElementById("start-host").addEventListener("click", function(){openLetter("host")});
   document.getElementById("start-remind").addEventListener("click", function(){openLetter("remind")});

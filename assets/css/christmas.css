@@ -371,3 +371,34 @@ body.christmas.is-reading{overflow:hidden;touch-action:none}
 .christmas .days .c{font-style:italic;font-size:clamp(1.3rem,4.8vw,1.55rem);line-height:1.2;color:var(--cream)}
 .christmas .days .n{font-size:1rem;line-height:1.35;color:rgba(239,228,207,.62)}
 @media (min-width:800px){.christmas .days-sec{padding-top:4rem}}
+
+/* v10: join a friend's room, the circle, remembered signups */
+.christmas .room-note{margin:1.1rem 0 0;font-size:clamp(1.15rem,4.4vw,1.45rem);line-height:1.4;color:rgba(239,228,207,.78);max-width:24ch}
+.christmas .room-note[hidden]{display:none}
+.christmas .acts .primary[hidden]{display:none}
+.christmas .circle{margin:1.6rem 0 .4rem}
+.christmas .circle[hidden]{display:none}
+.christmas .circle-room{margin:0 0 .4rem;font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(217,190,134,.85);text-align:center}
+.christmas .ring{position:relative;width:min(84vw,330px);aspect-ratio:1;margin:0 auto}
+.christmas .ring::before{content:"";position:absolute;inset:10%;border-radius:50%;border:1px solid rgba(217,190,134,.38);box-shadow:0 0 60px -10px rgba(217,190,134,.18) inset}
+.christmas .ring::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(217,190,134,.12),rgba(217,190,134,0))}
+.christmas .seats{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.christmas .seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.35rem;width:5.5rem}
+.christmas .seat .disc{display:flex;align-items:center;justify-content:center;width:3.5rem;height:3.5rem;border-radius:50%;font-family:var(--serif);font-size:1.6rem;line-height:1;color:rgba(217,190,134,.5);border:1px dashed rgba(217,190,134,.35);background:rgba(15,12,9,.85)}
+.christmas .seat.is-filled .disc{color:#2a1f12;border:0;background:radial-gradient(circle at 38% 32%,#fbf1da,#e7cf9c 58%,#c9a464);box-shadow:0 0 0 1px rgba(255,240,205,.35),0 0 26px rgba(233,205,146,.45)}
+.christmas .seat .nm{font-family:var(--serif);font-style:italic;font-size:1rem;line-height:1.1;color:var(--cream);white-space:nowrap;max-width:5.5rem;overflow:hidden;text-overflow:ellipsis}
+.christmas .seat:not(.is-filled) .nm{font-family:var(--sans);font-style:normal;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,228,207,.32)}
+.christmas .ring-count{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.christmas .ring-count .n{font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--cream)}
+.christmas .ring-count .l{margin-top:.45rem;font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(217,190,134,.75)}
+.christmas .circle-plan{list-style:none;margin:1.2rem auto 0;padding:0;display:flex;justify-content:center;gap:1.6rem;max-width:22rem}
+.christmas .circle-plan li{display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.christmas .circle-plan .d{font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(217,190,134,.8)}
+.christmas .circle-plan .c{font-family:var(--serif);font-size:1.15rem;color:var(--cream)}
+.christmas .not-you{display:block;margin:1.2rem 0 0;padding:.3rem 0;background:none;border:0;font-family:var(--sans);font-size:.75rem;letter-spacing:.02em;color:rgba(239,228,207,.42);cursor:pointer}
+.christmas .not-you:hover{color:var(--gold)}
+.christmas .not-you[hidden]{display:none}
+.christmas .share-acts button[hidden]{display:none}
+.christmas .circle{position:relative;padding:1.2rem 0 1.4rem}
+.christmas .circle::before{content:"";position:absolute;left:-1.5rem;right:-1.5rem;top:0;bottom:0;z-index:-1;background:radial-gradient(60% 55% at 50% 50%,rgba(12,9,6,.82),rgba(12,9,6,.55) 60%,rgba(12,9,6,0) 100%)}
+.christmas .circle-room{margin-bottom:2rem}

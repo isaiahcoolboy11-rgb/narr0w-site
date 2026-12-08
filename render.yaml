@@ -9,6 +9,10 @@ services:
       - type: rewrite
         source: /n/*
         destination: /n/index.html
+      # Short card links. If this rewrite isn't applied, 404.html sends /c/CODE to /christmas/card/#c=CODE.
+      - type: rewrite
+        source: /c/*
+        destination: /christmas/card/index.html
     domains:
       - narr0wapp.com
       - www.narr0wapp.com

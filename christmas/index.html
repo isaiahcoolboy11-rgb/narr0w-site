@@ -31,11 +31,11 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/v3.css">
 <link rel="stylesheet" href="/assets/css/site8.css">
-<link rel="stylesheet" href="/assets/css/christmas.css?v=9">
+<link rel="stylesheet" href="/assets/css/christmas.css?v=10">
 <script src="/assets/js/site8.js" defer></script>
 <script src="/assets/js/qrcodegen.min.js?v=1" defer></script>
 <script src="/assets/js/christmas-chapters.js?v=1" defer></script>
-<script src="/assets/js/christmas.js?v=9" defer></script>
+<script src="/assets/js/christmas.js?v=10" defer></script>
 <script>document.documentElement.classList.add("js");try{if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver" in window)document.documentElement.classList.add("sfi")}catch(e){}</script>
 </head>
 <body class="inner christmas">
@@ -57,7 +57,9 @@
 <p class="invite-lead fade d1" id="invite-lead" hidden></p>
 <h1 class="fade d1" id="headline">3 Days of<br>Christmas.<br><em>Together.</em></h1>
 <p class="sub fade d2" id="when">December 23 to 25. Read any time.</p>
+<p class="room-note" id="room-note" role="status" hidden></p>
 <div class="acts fade d3" id="acts">
+<button type="button" class="primary" id="start-join" hidden>Join the room</button>
 <button type="button" class="primary" id="start-host">Host a room</button>
 <button type="button" class="remind-link" id="start-remind">Or just remind me</button>
 </div>
@@ -112,6 +114,18 @@
 <div class="wrap">
 <p class="thanks" id="thanks" tabindex="-1"></p>
 <p class="detail" id="detail"></p>
+<div class="circle" id="circle" hidden>
+<p class="circle-room" id="circle-room"></p>
+<div class="ring">
+<ol class="seats" id="circle-seats" aria-label="Who is in the room"></ol>
+<p class="ring-count" id="circle-count"></p>
+</div>
+<ol class="circle-plan" aria-label="The plan">
+<li><span class="d">Dec 23</span><span class="c">Luke 1</span></li>
+<li><span class="d">Dec 24</span><span class="c">Matthew 1</span></li>
+<li><span class="d">Dec 25</span><span class="c">Luke 2</span></li>
+</ol>
+</div>
 <div class="invite-prompt" id="invite-prompt" hidden>
 <button type="button" class="ghost" id="invite-friends">Invite your friends</button>
 </div>
@@ -136,6 +150,7 @@
 <button type="button" class="primary" id="share-btn">Send invite</button>
 <button type="button" class="ghost" id="copy-btn">Copy link</button>
 <button type="button" class="ghost" id="save-btn">Save image</button>
+<button type="button" class="ghost" id="story-btn">Share to stories</button>
 </div>
 </div>
 <div class="confirm-vote" id="confirm-vote" hidden>
@@ -144,6 +159,7 @@
 <p class="vote-err" id="vote-err" role="status" aria-live="polite"></p>
 </div>
 <p class="done-count" id="count-after" hidden></p>
+<button type="button" class="not-you" id="not-you" hidden>Not you? Start over</button>
 </div>
 </section>
 
