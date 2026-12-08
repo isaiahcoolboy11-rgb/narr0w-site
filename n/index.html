@@ -4,7 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Circle Night</title>
+  <!-- Smart App Banner, off until the public App Store listing shows NARR0W 1.0.5 (App Store switch). Uncomment to restore.
   <meta name="apple-itunes-app" content="app-id=6761238293" />
+  -->
+  <script src="/assets/js/appstore-switch.js" defer></script>
   <style>
     body { margin: 0; background: #0d0b08; color: #f5edd6; font-family: Georgia, serif; }
     main { max-width: 420px; margin: 0 auto; padding: 28px 20px 48px; }
@@ -21,7 +24,7 @@
     <h1 id="name">Luke 2</h1>
     <p class="quiet" id="when"></p>
     <p class="quiet" id="with"></p>
-    <button id="open" type="button">Open in NARR0W</button>
+    <button id="open" type="button" data-fallback="/christmas" data-appstore-fallback="https://apps.apple.com/app/id6761238293">Open in NARR0W</button>
     <p class="quiet" id="code" style="text-align:center"></p>
     <p class="brand">NARR0W</p>
   </main>
@@ -51,7 +54,7 @@
       location.href = 'bible2://night/' + code;
       setTimeout(() => {
         if (!document.hidden && Date.now() - started > 1400) {
-          location.href = 'https://apps.apple.com/app/id6761238293';
+          location.href = document.getElementById('open').getAttribute('data-fallback') || '/christmas';
         }
       }, 1500);
     });
