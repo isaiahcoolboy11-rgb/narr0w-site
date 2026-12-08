@@ -1,6 +1,6 @@
 /* /christmas/card: the address form. Reuses the Christmas mural and the paper from v3.css. */
 .card-page main{position:relative;z-index:2}
-.card-page .card-sec{padding:.5rem 0 calc(3rem + env(safe-area-inset-bottom));min-height:calc(100svh - 5.5rem);display:flex;align-items:center}
+.card-page .card-sec{padding:.5rem 0 calc(3rem + env(safe-area-inset-bottom));display:flex;align-items:flex-start}
 .card-page .stage{width:100%;max-width:30rem;margin:0}
 .card-page .paper{padding:1.8rem 1.5rem 1.5rem}
 .card-page .paper .ink{width:4.4rem;margin:0 0 1.2rem}
@@ -33,3 +33,8 @@
   .card-page .paper{padding:2.4rem 2.4rem 1.8rem}
   .card-page .row{grid-template-columns:1fr 1fr}
 }
+
+.card-page .card-result .r-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.5rem;border-radius:14px;background:var(--gold);color:#15110a;font-weight:600;border:0;text-decoration:none}
+.card-page .card-result .rl[hidden]{display:none}
+.card-page .paper .fld{min-height:0}
+.card-page .paper input{font-size:max(16px,1.2rem)}

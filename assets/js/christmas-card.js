@@ -9,7 +9,9 @@
     ok:["Got it.","Your card is on its way soon. We use your address only to mail it, then we delete it."],
     already:["We have your address.","Your card is coming. Nothing more to do."],
     full:["The cards are spoken for.","Thank you for hosting. We're grateful you're one of the rooms."],
-    invalid:["This link doesn't work.","Reply to the email you got from us and we'll sort it out."],
+    // Shown straight away when the link can't be matched to a room, before anyone types an address.
+    invalid:["This card link is out of date.","Open the newest email from NARR0W and tap the link in it. Or open your room and we'll email you a fresh one."],
+    missing:["This link is missing a piece.","Open the link from your email again, or open your room and we'll email you a fresh one."],
     broken:["Something went wrong.","Please try again in a little while. Or email support@narr0wapp.com."]
   };
 
@@ -20,30 +22,41 @@
   var result=document.getElementById("result");
   var head=document.getElementById("r-head");
   var detail=document.getElementById("r-detail");
+  var again=document.getElementById("r-again");
 
   // Two link shapes: the long one, /christmas/card/?t=<64 hex>, and the short one,
   // narr0wapp.com/c/<10 letters and numbers>, which arrives here as #c=<code> (see 404.html).
+  // The code stays in the address (after the #, so it never goes to a server or a referrer). Taking it out
+  // broke "Open in Safari", sharing the page and a tab that reloads from its address.
   var LONG=/^[0-9a-f]{64}$/i, SHORT=/^[A-Za-z0-9]{10}$/;
+  function clean(t){
+    t=String(t||"").trim();
+    var m=/^[0-9a-f]{64}/i.exec(t); if(m) return m[0];
+    m=/^[A-Za-z0-9]{10}(?![A-Za-z0-9])/.exec(t); if(m) return m[0];
+    return t;
+  }
   function okToken(t){ return LONG.test(t)||SHORT.test(t); }
   var token="";
-  try{ token=(new URLSearchParams(location.search).get("t")||"").trim(); }catch(e){}
+  try{ token=clean(new URLSearchParams(location.search).get("t")); }catch(e){}
   if(!token){
-    try{ token=(new URLSearchParams((location.hash||"").replace(/^#/,"")).get("c")||"").trim(); }catch(e){}
+    try{ var hp0=new URLSearchParams((location.hash||"").replace(/^#/,"")); token=clean(hp0.get("c")||hp0.get("t")); }catch(e){}
   }
   if(!token){
     var m=/^\/c\/([A-Za-z0-9]{10})\/?$/.exec(location.pathname||"");
     if(m) token=m[1];
   }
   var tokenOk=okToken(token);
-  // Keep the token out of the address bar and browser history once we have it. It stays in this
-  // tab's session storage so a reload or a back-and-forward doesn't break the link.
   var SKEY="narr0w.card.t";
   if(tokenOk){
     try{ sessionStorage.setItem(SKEY, token); }catch(e){}
-    try{ history.replaceState(null,"","/christmas/card/"); }catch(e){}
+    // Long links keep the secret out of the query string; the hash form is never sent anywhere.
+    try{
+      var want=SHORT.test(token) ? "#c="+token : "#t="+token;
+      history.replaceState(null,"","/christmas/card/"+want);
+    }catch(e){}
   } else {
     try{
-      var saved=(sessionStorage.getItem(SKEY)||"").trim();
+      var saved=clean(sessionStorage.getItem(SKEY)||"");
       if(okToken(saved)){ token=saved; tokenOk=true; }
     }catch(e){}
   }
@@ -52,12 +65,30 @@
     var m=MSG[key]||MSG.broken;
     head.textContent=m[0];
     detail.textContent=m[1];
+    if(again) again.hidden=!(key==="invalid"||key==="missing");
     result.hidden=false;
     document.body.classList.add("is-result");
-    try{ head.focus(); }catch(e){}
+    try{ head.focus({preventScroll:true}); }catch(e){}
   }
 
-  if(!tokenOk){ show("invalid"); return; }
+  function call(body){
+    return fetch(URL+"/rest/v1/rpc/submit_card_address",{method:"POST",headers:headers,body:JSON.stringify(body)})
+      .then(function(res){
+        // 404 / PGRST202 = the function isn't live yet. Anything not OK is a friendly error.
+        if(!res.ok) throw new Error("rpc "+res.status);
+        return res.json();
+      });
+  }
+
+  if(!tokenOk){ show(token ? "invalid" : "missing"); return; }
+
+  // Check the link before anyone types an address. Empty fields are never saved: the server answers
+  // "fields" when the link is good, "token" when no room matches, "already" when an address is on file.
+  call({p_token:token,p_name:"",p_line1:"",p_city:"",p_country:""}).then(function(d){
+    var s=d&&d.status;
+    if(s==="invalid"&&d.reason==="token") return show("invalid");
+    if(s==="already"||s==="full") return show(s);
+  }).catch(function(){ /* offline or slow: leave the form up; the send will say if it fails */ });
 
   function val(id){ return (document.getElementById(id).value||"").trim(); }
   function mark(id,bad){ document.getElementById(id).setAttribute("aria-invalid",bad?"true":"false"); }
@@ -88,12 +119,7 @@
 
     btn.disabled=true;
     var label=btn.textContent; btn.textContent="Sending";
-    fetch(URL+"/rest/v1/rpc/submit_card_address",{method:"POST",headers:headers,body:JSON.stringify(body)})
-      .then(function(res){
-        // 404 / PGRST202 = the function isn't live yet. Anything not OK is a friendly error.
-        if(!res.ok) throw new Error("rpc "+res.status);
-        return res.json();
-      })
+    call(body)
       .then(function(data){
         var s=data&&data.status;
         if(s==="ok"||s==="already"||s==="full") return show(s);

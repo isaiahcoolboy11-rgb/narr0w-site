@@ -402,3 +402,86 @@ body.christmas.is-reading{overflow:hidden;touch-action:none}
 .christmas .circle{position:relative;padding:1.2rem 0 1.4rem}
 .christmas .circle::before{content:"";position:absolute;left:-1.5rem;right:-1.5rem;top:0;bottom:0;z-index:-1;background:radial-gradient(60% 55% at 50% 50%,rgba(12,9,6,.82),rgba(12,9,6,.55) 60%,rgba(12,9,6,0) 100%)}
 .christmas .circle-room{margin-bottom:2rem}
+
+/* v11: iPhone-first. Forms, circle, invite sheet, card at the top */
+.christmas .letter-sec{align-items:flex-start;min-height:0;padding-top:.25rem}
+.christmas .letter-sec .stage{min-height:0}
+.christmas .step-no{margin:0 0 .5rem;font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(43,33,24,.5)}
+.christmas .paper #line{font-size:max(16px,1.4rem);min-height:52px}
+.christmas .paper-foot{margin-top:1.1rem}
+.christmas .paper-foot button{width:100%;min-height:56px;font-size:.9rem;border-radius:12px}
+.christmas .paper .err{min-height:1.4em;margin:.8rem 0 0;font-family:var(--sans);font-size:.85rem;line-height:1.45;color:#7a2e1a}
+.christmas .paper .err .suggest{display:inline;padding:0 .1rem;min-height:0;min-width:0;background:none;color:#2b2118;font:inherit;font-weight:600;letter-spacing:0;text-transform:none;border:0;border-bottom:1px solid #2b2118;border-radius:0;cursor:pointer}
+.christmas .name-ask input{font-size:max(16px,1.3rem)}
+.christmas .ask-dark{font-size:clamp(1.35rem,5.4vw,1.7rem)}
+
+.christmas .done.has-card{align-items:flex-start;min-height:0;padding-top:.4rem}
+.christmas .done.has-card .thanks{font-size:clamp(1.9rem,8vw,2.6rem);max-width:none;line-height:1.08}
+.christmas .circle{margin:.9rem 0 0;padding:0}
+.christmas .circle::before{display:none}
+.christmas .circle-room{margin:0 0 1.3rem;text-align:center}
+.christmas .ring{width:min(76vw,290px)}
+.christmas .seat{width:5rem}
+.christmas .seat .disc{width:3.4rem;height:3.4rem;padding:0;font-size:1.5rem}
+.christmas .seat .disc[role],
+.christmas button.disc{-webkit-appearance:none;appearance:none;cursor:pointer;font-family:var(--serif);color:rgba(217,190,134,.8);border:1px dashed rgba(217,190,134,.55);background:rgba(15,12,9,.7);transition:transform .15s var(--ease),border-color .2s,color .2s}
+.christmas button.disc::before{content:"";position:absolute;inset:-6px}
+.christmas .seat{touch-action:manipulation}
+.christmas .seat.is-open .disc{position:relative}
+.christmas button.disc:active{transform:scale(.94)}
+.christmas button.disc:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.christmas .seat:not(.is-filled) .nm{color:rgba(217,190,134,.5)}
+.christmas .circle-plan{margin:1.25rem auto 0;gap:1.2rem}
+.christmas .circle-plan .d{font-size:.56rem}
+.christmas .circle-plan .c{font-size:1rem;color:rgba(239,228,207,.85)}
+
+.christmas .invite-block{max-width:23rem;margin-top:1.3rem}
+.christmas .invite-acts{display:flex;flex-direction:column;gap:.65rem}
+.christmas .invite-acts .primary{width:100%;font-family:var(--sans);font-size:1rem;font-weight:600;color:#15110a;background:var(--gold);border:0;border-radius:14px;min-height:56px;cursor:pointer;transition:background .25s ease,transform .15s var(--ease)}
+.christmas .invite-acts .primary:active{transform:scale(.98)}
+.christmas .invite-acts .ghost{width:100%;font-family:var(--sans);font-size:.95rem;font-weight:500;color:rgba(239,228,207,.88);background:transparent;border:1px solid rgba(217,190,134,.4);border-radius:14px;min-height:52px;cursor:pointer;transition:transform .15s var(--ease),border-color .2s}
+.christmas .invite-acts .ghost:active{transform:scale(.98)}
+.christmas .invite-acts button:focus-visible,.christmas .card-share:focus-visible,.christmas .card-hint:focus-visible,.christmas .quiet:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.christmas .invite-acts button[hidden]{display:none}
+.christmas .card-hint{display:block;margin:.9rem auto 0;padding:.6rem 1rem;min-height:44px;background:none;border:0;font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(217,190,134,.7);cursor:pointer}
+.christmas .card-hint[hidden]{display:none}
+.christmas .card-frame{position:relative;margin-top:1.1rem}
+.christmas .card-share{position:absolute;top:10px;right:10px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid rgba(217,190,134,.45);background:rgba(15,12,9,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--cream);cursor:pointer;transition:transform .15s var(--ease),color .2s}
+.christmas .card-share:active{transform:scale(.92)}
+.christmas .card-share.is-done{color:var(--gold)}
+.christmas .card-mail{margin-top:1rem;text-align:center}
+.christmas .card-mail[hidden]{display:none}
+.christmas .quiet{min-height:44px;padding:.5rem 1rem;background:none;border:0;font-family:var(--sans);font-size:.78rem;letter-spacing:.02em;color:rgba(239,228,207,.55);border-bottom:1px solid rgba(217,190,134,.25);border-radius:0;cursor:pointer}
+.christmas .quiet:disabled{opacity:.5;cursor:default}
+.christmas .card-mail-note{min-height:1.2em;margin:.5rem 0 0;font-family:var(--sans);font-size:.78rem;line-height:1.45;color:rgba(239,228,207,.7)}
+.christmas .not-you{min-height:44px}
+
+/* Invite sheet */
+.sheet{position:fixed;inset:0;z-index:60}
+.sheet[hidden]{display:none}
+.sheet-back{position:absolute;inset:0;background:rgba(6,4,2,.62);opacity:0;transition:opacity .22s ease}
+.sheet.is-open .sheet-back{opacity:1}
+.sheet-panel{position:absolute;left:0;right:0;bottom:0;max-height:92svh;overflow-y:auto;overscroll-behavior:contain;padding:.7rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom));background:#17120c;border-top:1px solid rgba(217,190,134,.35);border-radius:22px 22px 0 0;color:var(--cream);transform:translateY(100%);transition:transform .22s cubic-bezier(.2,.8,.2,1);outline:none;max-width:30rem;margin:0 auto}
+.sheet.is-open .sheet-panel{transform:none}
+.sheet-grip{display:block;width:40px;height:4px;margin:0 auto .9rem;border-radius:2px;background:rgba(239,228,207,.25)}
+.sheet h2{margin:0;font-weight:400;font-style:italic;font-size:1.7rem;line-height:1.15;color:var(--cream)}
+.sheet-sub{margin:.3rem 0 .9rem;font-family:var(--sans);font-size:.85rem;color:rgba(239,228,207,.6)}
+.prompts{display:flex;flex-direction:column;gap:.5rem}
+.prompt{display:block;width:100%;text-align:left;min-height:48px;padding:.75rem .95rem;font-family:var(--serif);font-size:1.12rem;line-height:1.3;color:var(--cream);background:rgba(239,228,207,.05);border:1px solid rgba(217,190,134,.22);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.prompt.is-on{background:rgba(217,190,134,.14);border-color:var(--gold)}
+.prompt.own{font-family:var(--sans);font-size:.88rem;color:rgba(217,190,134,.9)}
+.prompt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#own-msg{display:block;width:100%;margin:.6rem 0 0;padding:.75rem .9rem;font:inherit;font-family:var(--serif);font-size:max(16px,1.15rem);line-height:1.35;color:var(--cream);background:rgba(239,228,207,.06);border:1px solid var(--gold);border-radius:14px;resize:none}
+#own-msg[hidden]{display:none}
+.msg-preview{margin:.8rem .2rem 0;font-family:var(--sans);font-size:.78rem;line-height:1.5;color:rgba(239,228,207,.5)}
+.msg-preview[hidden]{display:none}
+.sheet .primary{display:block;width:100%;margin-top:1rem;min-height:56px;font-family:var(--sans);font-size:1rem;font-weight:600;color:#15110a;background:var(--gold);border:0;border-radius:14px;cursor:pointer}
+.sheet .primary:active{transform:scale(.98)}
+.sheet-close{display:block;margin:.4rem auto 0;min-height:44px;padding:.5rem 1rem;background:none;border:0;font-family:var(--sans);font-size:.85rem;color:rgba(239,228,207,.55);cursor:pointer}
+body.is-sheet{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.sheet-back,.sheet-panel{transition:none}}
+
+/* v11b */
+.christmas button.disc{border:1px solid rgba(217,190,134,.55);font-size:1.9rem;line-height:1;font-weight:300;padding:0 0 .12rem}
+.christmas .seat .disc{border-style:solid}
+.christmas .paper .err:empty{min-height:0;margin:0}

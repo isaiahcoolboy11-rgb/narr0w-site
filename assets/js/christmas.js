@@ -186,8 +186,21 @@
   var cardRoom=document.getElementById("card-room");
   var cardQr=document.getElementById("card-qr");
   var shareBtn=document.getElementById("share-btn");
-  var copyBtn=document.getElementById("copy-btn");
-  var saveBtn=document.getElementById("save-btn");
+  var cardShareBtn=document.getElementById("card-share");
+  var cardHint=document.getElementById("card-hint");
+  var cardFrame=document.getElementById("card-frame");
+  var cardMail=document.getElementById("card-mail");
+  var cardMailBtn=document.getElementById("card-mail-btn");
+  var cardMailNote=document.getElementById("card-mail-note");
+  var sheet=document.getElementById("sheet");
+  var sheetBack=document.getElementById("sheet-back");
+  var sheetPanel=sheet && sheet.querySelector(".sheet-panel");
+  var promptList=document.getElementById("prompts");
+  var ownMsg=document.getElementById("own-msg");
+  var msgPreview=document.getElementById("msg-preview");
+  var sheetSend=document.getElementById("sheet-send");
+  var sheetClose=document.getElementById("sheet-close");
+  var stepNo=document.getElementById("step-no");
   var sharePreview=document.getElementById("share-preview");
   var shareCardEl=document.getElementById("share-card");
   var inviteFriends=document.getElementById("invite-friends");
@@ -293,6 +306,36 @@
     return cleanText(s.split(/\s+/)[0], NAME_MAX);
   }
 
+  // Show names with a capital first letter ("isaiah" -> "Isaiah"). Display only; nothing stored changes.
+  function disp(s){
+    s=String(s==null?"":s);
+    try{ return s.replace(/(^|[\s\-'\u2019])(\p{L})/gu, function(m,a,b){ return a+b.toLocaleUpperCase(); }); }
+    catch(e){ return s.charAt(0).toUpperCase()+s.slice(1); }
+  }
+
+  // Message prompts for the invite sheet. Each one ends with the link when it is sent.
+  var PROMPTS=[
+    "will you read the christmas story with me dec 23 to 25? one chapter a day",
+    "i saved you a seat in my room",
+    "need 4 people who won't flake on me this christmas. you in?",
+    "no pressure. just luke 1, matthew 1 and luke 2 with a few of us",
+    "doing something for christmas and i want you in it",
+    "it takes five minutes a day for three days. i'll be reading too"
+  ];
+
+  // Common typos in the part after the @.
+  var DOMAIN_FIX={"gmial.com":"gmail.com","gmai.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmsil.com":"gmail.com","gmsil.con":"gmail.com",
+    "gmaill.com":"gmail.com","gnail.com":"gmail.com","gamil.com":"gmail.com","gmail.cmo":"gmail.com","gmail.om":"gmail.com","hotmial.com":"hotmail.com",
+    "hotmail.con":"hotmail.com","yaho.com":"yahoo.com","yahoo.con":"yahoo.com","yahoo.co":"yahoo.com","outlok.com":"outlook.com","outlook.con":"outlook.com",
+    "icloud.con":"icloud.com","iclod.com":"icloud.com","icloud.co":"icloud.com"};
+  function suggestEmail(v){
+    var i=v.lastIndexOf("@");
+    if(i<1) return "";
+    var dom=v.slice(i+1).toLowerCase(), fix=DOMAIN_FIX[dom];
+    if(!fix && /\.con$/.test(dom)) fix=dom.replace(/\.con$/,".com");
+    return fix ? v.slice(0,i+1)+fix : "";
+  }
+
   function chapterLabel(id){
     var i;
     for(i=0;i<NEXT_CHAPTERS.length;i++){
@@ -318,7 +361,7 @@
     var from=firstNameOf(name);
     var place=cleanText(city, CITY_MAX);
     if(!from || !hasWord(from)) return roomsLive && CODE_RE.test(roomCode) ? INVITE_BASE+"?r="+roomCode : INVITE_BASE;
-    var url=INVITE_BASE+"?from="+encodeURIComponent(from);
+    var url=INVITE_BASE+"?from="+encodeURIComponent(disp(from));
     if(roomsLive && CODE_RE.test(roomCode)) return url+"&r="+roomCode;
     if(place && hasWord(place)) url+="&city="+encodeURIComponent(place);
     return url;
@@ -419,9 +462,9 @@
 
   // The room line under the link: "ISAIAH'S ROOM · NO. 4", or "INVITED BY MAYA" with no room.
   function detailLine(from){
-    var host=roomHost||from;
+    var host=disp(roomHost||from);
     if(roomNumber>0 && host) return (host+"\u2019s room \u00B7 No. "+roomNumber).toUpperCase();
-    if(from) return ("Invited by "+from).toUpperCase();
+    if(from) return ("Invited by "+disp(from)).toUpperCase();
     return "";
   }
 
@@ -500,26 +543,24 @@
     var place=cleanText(city, CITY_MAX);
     if(!from || !hasWord(from)) return;
     inviteLink=inviteUrl(from, place);
-    cardWho.textContent=roomHost||from;
+    cardWho.textContent=disp(roomHost||from);
     cardCity.textContent=place && hasWord(place)?place:"";
     setRoomLabel(roomNumber);
     cardQr.innerHTML=qrSvg(inviteLink);
     prepareCardImage(from);
-    var full=roomFull;
-    if(shareBtn) shareBtn.hidden=full;
-    if(copyBtn) copyBtn.hidden=full;
-    var cue=document.getElementById("share-cue");
-    if(cue) cue.textContent=full ? "Your room is full." : "Who\u2019s coming?";
+    if(shareBtn) shareBtn.hidden=roomFull;
     hide(invitePrompt);
     hide(nameAsk);
     show(inviteBlock);
+    if(cardMail) cardMail.hidden=!(mode==="host" && roomsLive && CODE_RE.test(roomCode) && answers.email);
     if(done) done.classList.add("has-card");
+    setTimeout(updateHint, 60);
   }
 
   function applyInviteFromQuery(){
     var params;
     try{params=new URLSearchParams(window.location.search)}catch(e){return}
-    var from=firstNameOf(params.get("from"));
+    var from=disp(firstNameOf(params.get("from")));
     if(!from || !hasWord(from)) return;
     inviteLead.textContent="";
     inviteLead.appendChild(document.createTextNode(from+" invited you"));
@@ -544,7 +585,7 @@
   // Hero for someone who came from a friend's room link.
   function renderJoinHero(room){
     arrivalRoom=room;
-    var host=firstNameOf(room.host)||"your friend";
+    var host=disp(firstNameOf(room.host))||"your friend";
     var count=Number(room.count)||1, cap=Number(room.capacity)||ROOM_CAP;
     if(!inviteLead.textContent || inviteLead.hidden){
       inviteLead.textContent="";
@@ -907,6 +948,11 @@
       input.autocomplete=s.auto||"off";
       input.inputMode=s.inputmode||(s.type==="email"?"email":"text");
       input.maxLength=s.max||80;
+      input.setAttribute("autocapitalize", s.type==="email" ? "none" : "words");
+      input.setAttribute("autocorrect", s.type==="email" ? "off" : "on");
+      input.spellcheck=s.type!=="email";
+      input.enterKeyHint=step===steps().length-1 ? "send" : "next";
+      if(stepNo) stepNo.textContent="Step "+(step+1)+" of "+steps().length;
       input.value=answers[s.key]||"";
       input.setAttribute("aria-label", s.ask);
     }
@@ -924,6 +970,17 @@
     renderWritten();
   }
 
+  var warnedEmail="";
+  // "Did you mean name@gmail.com?" with one tap to accept. Tapping Continue again keeps what was typed.
+  function showSuggestion(fix){
+    err.textContent="Did you mean ";
+    var b=document.createElement("button");
+    b.type="button"; b.className="suggest"; b.textContent=fix;
+    b.addEventListener("click", function(){ input.value=fix; err.textContent=""; warnedEmail=""; input.focus(); });
+    err.appendChild(b);
+    err.appendChild(document.createTextNode("? Tap Continue to keep it as typed."));
+  }
+
   function validStep(){
     var s=steps()[step];
     if(s.key==="chapter"){
@@ -939,6 +996,12 @@
       if(v && /[@<>]|https?:|www\./i.test(v)) return "Please enter just your city.";
     } else if(s.key==="email"){
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return "Please enter a valid email address.";
+      var fix=suggestEmail(v);
+      if(fix && warnedEmail!==v){
+        warnedEmail=v;
+        showSuggestion(fix);
+        return "SUGGEST";
+      }
     }
     answers[s.key]=v;
     return "";
@@ -1032,24 +1095,32 @@
     var members=Array.isArray(room.members)?room.members:[];
     var cap=Number(room.capacity)||ROOM_CAP;
     var count=Math.min(cap, Number(room.count)||members.length||1);
-    var host=firstNameOf(room.host)||firstNameOf(members[0])||"";
+    var host=disp(firstNameOf(room.host)||firstNameOf(members[0])||"");
     circleRoom.textContent=(room.room_n?"Room No. "+room.room_n+" \u00B7 ":"")+(host?host+"\u2019s room":"");
     circleSeats.innerHTML="";
     var i, li, disc, nm, a, name;
     for(i=0;i<cap;i++){
-      name=firstNameOf(members[i]);
+      name=disp(firstNameOf(members[i]));
       li=document.createElement("li");
-      li.className="seat"+(name?" is-filled":"")+(i===0?" is-host":"");
+      li.className="seat"+(name?" is-filled":" is-open")+(i===0?" is-host":"");
       a=SEAT_ANGLES[i]*Math.PI/180;
       li.style.left=(50+40*Math.cos(a))+"%";
       li.style.top=(50+40*Math.sin(a))+"%";
-      disc=document.createElement("span");
+      if(name){
+        disc=document.createElement("span");
+        disc.setAttribute("aria-hidden","true");
+        disc.textContent=name.charAt(0);
+      } else {
+        disc=document.createElement("button");
+        disc.type="button";
+        disc.setAttribute("aria-label","Invite a friend to this seat");
+        disc.textContent="+";
+        disc.addEventListener("click", openSheet);
+      }
       disc.className="disc";
-      disc.setAttribute("aria-hidden","true");
-      disc.textContent=name ? name.charAt(0).toUpperCase() : "+";
       nm=document.createElement("span");
       nm.className="nm";
-      nm.textContent=name || "Open seat";
+      nm.textContent=name || "Invite";
       li.appendChild(disc);
       li.appendChild(nm);
       circleSeats.appendChild(li);
@@ -1064,6 +1135,7 @@
     circleCount.appendChild(big);
     circleCount.appendChild(sm);
     show(circle);
+    setTimeout(updateHint, 60);
   }
 
   function refreshCircle(){
@@ -1086,15 +1158,13 @@
     if(done) done.classList.remove("has-card");
     if(notYou) notYou.hidden=!remembered;
     if(mode==="host"){
-      if(remembered) thanks.textContent=roomNumber>0 ? "You\u2019re hosting Room\u00A0No.\u00A0"+roomNumber+"." : "You\u2019re hosting a room.";
-      else thanks.textContent=joinStatus==="host" ? "This is your room." : "We've got your circle down.";
+      thanks.textContent=joinStatus==="host" ? "This is your room." : "Your room is ready.";
       detail.textContent="";
       hide(detail);
       showShareCard(answers.name, answers.city);
       refreshCircle();
     } else if(mode==="join"){
-      var host=roomHost||"your friend";
-      thanks.textContent=(remembered||joinStatus==="already"||joinStatus==="elsewhere") ? "You\u2019re in "+host+"\u2019s room." : "You\u2019re in. Welcome to "+host+"\u2019s room.";
+      thanks.textContent="You\u2019re in.";
       detail.textContent="";
       hide(detail);
       showShareCard(answers.name, answers.city);
@@ -1113,24 +1183,18 @@
     if(!remembered) thanks.focus();
   }
 
-  function copyLink(){
-    if(!inviteLink) return Promise.resolve();
-    var ok=function(){
-      copyBtn.textContent="Copied";
-      clearTimeout(copyTimer);
-      copyTimer=setTimeout(function(){copyBtn.textContent="Copy link"}, 1800);
-    };
+  // Quiet fallback only: used when the share sheet isn't available. Returns a promise for "copied".
+  function copyText(text){
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      return navigator.clipboard.writeText(inviteLink).then(ok).catch(function(){fallbackCopy(); ok()});
+      return navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
     }
-    fallbackCopy();
-    ok();
+    fallbackCopy(text);
     return Promise.resolve();
   }
 
-  function fallbackCopy(){
+  function fallbackCopy(text){
     var ta=document.createElement("textarea");
-    ta.value=inviteLink;
+    ta.value=text;
     ta.setAttribute("readonly","");
     ta.style.position="fixed";
     ta.style.left="-9999px";
@@ -1140,20 +1204,79 @@
     document.body.removeChild(ta);
   }
 
-  // One bubble in iMessage: the link alone. Its preview is the painted card.
-  function shareInvite(){
-    if(!inviteLink) return;
-    if(!navigator.share){ copyLink(); return; }
-    navigator.share({url:inviteLink}).catch(function(e){
-      if(e && e.name==="AbortError") return;
-      copyLink();
+  // ---- Invite sheet: pick what to say, then the share sheet opens with the message and the link ----
+  var msgIndex=0, writingOwn=false, lastFocus=null;
+
+  function currentMessage(){
+    var t=writingOwn ? (ownMsg.value||"").trim() : PROMPTS[msgIndex];
+    if(!t) t=PROMPTS[0];
+    return t+"\n"+inviteLink;
+  }
+  function paintMessage(){
+    var i, kids=promptList.querySelectorAll(".prompt");
+    for(i=0;i<kids.length;i++){
+      var on=writingOwn ? kids[i].getAttribute("data-own")==="1" : String(i)===String(msgIndex) && kids[i].getAttribute("data-own")!=="1";
+      kids[i].setAttribute("aria-checked", on?"true":"false");
+      kids[i].classList.toggle("is-on", on);
+    }
+    ownMsg.hidden=!writingOwn;
+    msgPreview.textContent=writingOwn ? "" : PROMPTS[msgIndex];
+    msgPreview.hidden=writingOwn;
+  }
+  function buildPrompts(){
+    if(promptList.childNodes.length) return;
+    PROMPTS.forEach(function(t, i){
+      var b=document.createElement("button");
+      b.type="button"; b.className="prompt"; b.setAttribute("role","radio"); b.textContent=t;
+      b.addEventListener("click", function(){ writingOwn=false; msgIndex=i; paintMessage(); });
+      promptList.appendChild(b);
     });
+    var own=document.createElement("button");
+    own.type="button"; own.className="prompt own"; own.setAttribute("role","radio"); own.setAttribute("data-own","1");
+    own.textContent="Write my own";
+    own.addEventListener("click", function(){
+      writingOwn=true; paintMessage();
+      if(!ownMsg.value) ownMsg.value="";
+      setTimeout(function(){ try{ ownMsg.focus(); }catch(e){} }, 30);
+    });
+    promptList.appendChild(own);
+  }
+  function openSheet(){
+    if(!sheet || !inviteLink) return;
+    buildPrompts();
+    lastFocus=document.activeElement;
+    sheetSend.textContent="Send";
+    paintMessage();
+    sheet.hidden=false;
+    document.body.classList.add("is-sheet");
+    requestAnimationFrame(function(){ sheet.classList.add("is-open"); });
+    try{ sheetPanel.focus({preventScroll:true}); }catch(e){}
+  }
+  function closeSheet(){
+    if(!sheet || sheet.hidden) return;
+    sheet.classList.remove("is-open");
+    document.body.classList.remove("is-sheet");
+    setTimeout(function(){ sheet.hidden=true; }, reduced?0:220);
+    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+  // The message and the link go in one piece of text, so Messages sends one bubble with the link preview.
+  function sendMessage(){
+    var text=currentMessage();
+    if(navigator.share){
+      navigator.share({text:text}).then(closeSheet).catch(function(e){
+        if(e && e.name==="AbortError") return;
+        copyText(text).then(function(){ flash(sheetSend, "Send", "Copied"); });
+      });
+    } else {
+      copyText(text).then(function(){ flash(sheetSend, "Send", "Copied. Paste it in a message."); });
+    }
   }
 
   var IOS=/iP(hone|ad|od)/.test(navigator.userAgent||"") || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
   var MOBILE=IOS || /Android/i.test(navigator.userAgent||"");
 
   function flash(btn, label, doneLabel){
+    if(!label){ btn.classList.add("is-done"); clearTimeout(btn._t); btn._t=setTimeout(function(){btn.classList.remove("is-done")}, 1400); return; }
     btn.textContent=doneLabel;
     clearTimeout(btn._t);
     btn._t=setTimeout(function(){btn.textContent=label}, 1800);
@@ -1193,12 +1316,47 @@
     });
   }
 
-  function saveImage(){
-    shareImage(function(){return cardFile}, function(){return cardUrl}, cardPromise, CARD_FILE, saveBtn, "Save image");
+  function shareCardImage(){
+    shareImage(function(){return cardFile}, function(){return cardUrl}, cardPromise, CARD_FILE, cardShareBtn, "");
   }
   function shareStory(){
-    shareImage(function(){return storyFile}, function(){return storyUrl}, storyPromise, STORY_FILE, storyBtn, "Share to stories");
+    shareImage(function(){return storyFile}, function(){return storyUrl}, storyPromise, STORY_FILE, storyBtn, "Share to your story");
   }
+
+  // A small "Your card" hint when the card is below the first screen.
+  function updateHint(){
+    if(!cardHint || !cardFrame) return;
+    var visible=inviteBlock && !inviteBlock.hidden && done && !done.hidden;
+    if(!visible){ cardHint.hidden=true; return; }
+    var r=cardFrame.getBoundingClientRect();
+    cardHint.hidden=!(r.top>window.innerHeight-90);
+  }
+  window.addEventListener("scroll", updateHint, {passive:true});
+  window.addEventListener("resize", updateHint);
+  if(cardHint) cardHint.addEventListener("click", function(){
+    cardFrame.scrollIntoView({behavior:reduced?"auto":"smooth", block:"start"});
+  });
+
+  // Hosts can have their card link emailed again. It goes only to the address on file.
+  function mailCardLink(){
+    if(!cardMailBtn || cardMailBtn.disabled) return;
+    cardMailBtn.disabled=true;
+    cardMailNote.textContent="";
+    fetch(URL+"/functions/v1/resend-card-link",{method:"POST",headers:headers,body:JSON.stringify({code:roomCode,email:answers.email})})
+      .then(function(res){ if(!res.ok) throw new Error("x"); return res.json(); })
+      .then(function(d){
+        var st=d&&d.status;
+        cardMailNote.textContent=st==="already" ? "We have your address. Your card is coming."
+          : st==="full" ? "The cards are spoken for. Thank you for hosting."
+          : "Sent. Check your email for the link.";
+        if(st==="sent") setTimeout(function(){ cardMailBtn.disabled=false; }, 60000); else cardMailBtn.disabled=true;
+      })
+      .catch(function(){
+        cardMailNote.textContent="That didn\u2019t go through. Try again in a minute, or email support@narr0wapp.com.";
+        cardMailBtn.disabled=false;
+      });
+  }
+  if(cardMailBtn) cardMailBtn.addEventListener("click", mailCardLink);
 
   // Someone who already hosted or joined in this browser sees their room, not the sign-up.
   function showMine(me){
@@ -1246,6 +1404,7 @@
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var msg=validStep();
+    if(msg==="SUGGEST") return;
     if(msg){err.textContent=msg; return}
     if(step<steps().length-1){
       step++;
@@ -1272,9 +1431,12 @@
     showShareCard(v, answers.city||"");
   });
 
-  shareBtn.addEventListener("click", shareInvite);
-  copyBtn.addEventListener("click", function(){copyLink()});
-  if(saveBtn) saveBtn.addEventListener("click", saveImage);
+  shareBtn.addEventListener("click", openSheet);
+  if(cardShareBtn) cardShareBtn.addEventListener("click", shareCardImage);
+  if(sheetSend) sheetSend.addEventListener("click", sendMessage);
+  if(sheetClose) sheetClose.addEventListener("click", closeSheet);
+  if(sheetBack) sheetBack.addEventListener("click", closeSheet);
+  if(ownMsg) ownMsg.addEventListener("input", function(){ msgPreview.hidden=true; });
 
   if(readerClose) readerClose.addEventListener("click", closeReader);
   if(readerPick) readerPick.addEventListener("click", function(){
@@ -1286,6 +1448,6 @@
     if(e.target===reader) closeReader();
   });
   document.addEventListener("keydown", function(e){
-    if(e.key==="Escape") closeReader();
+    if(e.key==="Escape"){ closeReader(); closeSheet(); }
   });
 })();

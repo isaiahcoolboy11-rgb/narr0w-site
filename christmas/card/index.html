@@ -17,8 +17,8 @@
 <link rel="stylesheet" href="/assets/css/v3.css">
 <link rel="stylesheet" href="/assets/css/site8.css">
 <link rel="stylesheet" href="/assets/css/christmas.css?v=7">
-<link rel="stylesheet" href="/assets/css/christmas-card.css?v=2">
-<script src="/assets/js/christmas-card.js?v=4" defer></script>
+<link rel="stylesheet" href="/assets/css/christmas-card.css?v=3">
+<script src="/assets/js/christmas-card.js?v=5" defer></script>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="inner christmas card-page">
@@ -41,33 +41,33 @@
 <img class="ink" src="/assets/img/wordmark-ink.svg" width="7480" height="1895" alt="NARR0W">
 <h1 class="card-ask">Where should we send your card?</h1>
 <label class="fld" for="f-name">Name on the envelope</label>
-<input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+<input id="f-name" autocapitalize="words" enterkeyhint="next" name="name" type="text" autocomplete="name" maxlength="80" required>
 <label class="fld" for="f-line1">Street address</label>
-<input id="f-line1" name="line1" type="text" autocomplete="address-line1" maxlength="120" required>
+<input id="f-line1" autocapitalize="words" enterkeyhint="next" name="line1" type="text" autocomplete="address-line1" maxlength="120" required>
 <label class="fld" for="f-line2">Apartment, suite <span class="opt">(optional)</span></label>
-<input id="f-line2" name="line2" type="text" autocomplete="address-line2" maxlength="120">
+<input id="f-line2" autocapitalize="words" enterkeyhint="next" name="line2" type="text" autocomplete="address-line2" maxlength="120">
 <div class="row">
 <div class="col">
 <label class="fld" for="f-city">City</label>
-<input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required>
+<input id="f-city" autocapitalize="words" enterkeyhint="next" name="city" type="text" autocomplete="address-level2" maxlength="80" required>
 </div>
 <div class="col">
 <label class="fld" for="f-region">State or region</label>
-<input id="f-region" name="region" type="text" autocomplete="address-level1" maxlength="80">
+<input id="f-region" autocapitalize="words" enterkeyhint="next" name="region" type="text" autocomplete="address-level1" maxlength="80">
 </div>
 </div>
 <div class="row">
 <div class="col">
 <label class="fld" for="f-postal">Postal code</label>
-<input id="f-postal" name="postal" type="text" autocomplete="postal-code" maxlength="20">
+<input id="f-postal" inputmode="numeric" enterkeyhint="next" name="postal" type="text" autocomplete="postal-code" maxlength="20">
 </div>
 <div class="col">
 <label class="fld" for="f-country">Country</label>
-<input id="f-country" name="country" type="text" autocomplete="country-name" maxlength="60" value="United States" required>
+<input id="f-country" autocapitalize="words" enterkeyhint="next" name="country" type="text" autocomplete="country-name" maxlength="60" value="United States" required>
 </div>
 </div>
 <label class="fld fld-long" for="f-verse">A verse that means a lot to you <span class="opt">(optional)</span></label>
-<input id="f-verse" name="favorite_verse" type="text" maxlength="60" placeholder="e.g. Psalm 23:1" autocomplete="off" spellcheck="false">
+<input id="f-verse" autocapitalize="words" enterkeyhint="done" name="favorite_verse" type="text" maxlength="60" placeholder="e.g. Psalm 23:1" autocomplete="off" spellcheck="false">
 <p class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></p>
 <p class="note age-note">If you're under 18, check with a parent first.</p>
 <div class="paper-foot"><button type="submit" id="send">Send me a card</button></div>
@@ -78,6 +78,7 @@
 <div class="card-result" id="result" hidden>
 <p class="rh" id="r-head" tabindex="-1"></p>
 <p class="rd" id="r-detail"></p>
+<p class="rl" id="r-again" hidden><a class="r-btn" href="/christmas/">Open my room</a></p>
 <p class="rl"><a href="/christmas/">Back to the 3 Days of Christmas</a></p>
 </div>
 </div>
