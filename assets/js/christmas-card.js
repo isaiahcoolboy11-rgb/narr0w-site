@@ -6,7 +6,7 @@
   var headers={"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"};
 
   var MSG={
-    ok:["Thank you.","Your card is on its way. We use your address only to mail it, then we delete it."],
+    ok:["Got it.","Your card is on its way soon. We use your address only to mail it, then we delete it."],
     already:["We have your address.","Your card is coming. Nothing more to do."],
     full:["The cards are spoken for.","Thank you for hosting. We're grateful you're one of the rooms."],
     invalid:["This link doesn't work.","Reply to the email you got from us and we'll sort it out."],
@@ -24,8 +24,18 @@
   var token="";
   try{ token=(new URLSearchParams(location.search).get("t")||"").trim(); }catch(e){}
   var tokenOk=/^[0-9a-f]{64}$/i.test(token);
-  // Keep the token out of the address bar and browser history once we have it.
-  if(tokenOk){ try{ history.replaceState(null,"",location.pathname); }catch(e){} }
+  // Keep the token out of the address bar and browser history once we have it. It stays in this
+  // tab's session storage so a reload or a back-and-forward doesn't break the link.
+  var SKEY="narr0w.card.t";
+  if(tokenOk){
+    try{ sessionStorage.setItem(SKEY, token); }catch(e){}
+    try{ history.replaceState(null,"",location.pathname); }catch(e){}
+  } else {
+    try{
+      var saved=(sessionStorage.getItem(SKEY)||"").trim();
+      if(/^[0-9a-f]{64}$/i.test(saved)){ token=saved; tokenOk=true; }
+    }catch(e){}
+  }
 
   function show(key){
     var m=MSG[key]||MSG.broken;

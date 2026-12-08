@@ -1,6 +1,7 @@
 (function(){
   var URL="https://yqjjyzrpgegadykbhfnz.supabase.co";
   var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxamp5enJwZ2VnYWR5a2JoZm56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMjk3MzcsImV4cCI6MjA4ODkwNTczN30.dNIWi4UVudTXLKhWwBkz95xNSQwQHETN9HLDiuYwzV4";
+  var URL_=window.URL||window.webkitURL;
   var headers={"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"};
   var INVITE_BASE="https://narr0wapp.com/christmas/";
   var NAME_MAX=32;
@@ -16,6 +17,13 @@
     {id:"luke_15", label:"Luke 15"}
   ];
   var VOTE_REVEAL_AT=50;
+
+  // The pick is locked once it is saved. Kept in this browser so a reload still shows it.
+  var PICK_KEY="narr0w.christmas.pick";
+  // Text drawn on the invite card image. Change the time line here when the plan is final.
+  var CARD_TIME_LINE="December 23 to 25. Read any time.";
+  var CARD_BG="/assets/img/invite-card-bg.jpg";
+  var CARD_FILE="narr0w-christmas-invite.png";
 
   var reduced=false;
   try{reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
@@ -85,12 +93,16 @@
   var cardQr=document.getElementById("card-qr");
   var shareBtn=document.getElementById("share-btn");
   var copyBtn=document.getElementById("copy-btn");
+  var saveBtn=document.getElementById("save-btn");
+  var sharePreview=document.getElementById("share-preview");
+  var shareCardEl=document.getElementById("share-card");
   var inviteFriends=document.getElementById("invite-friends");
   var choices=document.getElementById("choices");
   var wallOpt=document.getElementById("wall-opt");
   var onTheWall=document.getElementById("on-the-wall");
   var nextRead=document.getElementById("next-read");
   var nextHeading=document.getElementById("next-heading");
+  var nextSub=document.getElementById("next-sub");
   var nextCopy=document.getElementById("next-copy");
   var picks=document.getElementById("picks");
   var tally=document.getElementById("tally");
@@ -109,8 +121,10 @@
   var voteErr=document.getElementById("vote-err");
   var lastPick=null;
   var readerChapter="";
+  var lockedPick="";
+  var pendingPick="";
 
-  var PRIVACY='We\'ll only write about Christmas Eve and NARR0W. Want it deleted? Email <a href="mailto:support@narr0wapp.com">support@narr0wapp.com</a>.';
+  var PRIVACY='We\'ll only write about the 3 Days of Christmas and NARR0W. Want it deleted? Email <a href="mailto:support@narr0wapp.com">support@narr0wapp.com</a>.';
   var CHAPTER_IDS=NEXT_CHAPTERS.map(function(c){return c.id});
 
   var mode="host";
@@ -119,6 +133,7 @@
   var inviteLink="";
   var roomNumber=null;
   var copyTimer=0;
+  var saveTimer=0;
 
   var hostSteps=[
     {key:"name", ask:"Your name.", type:"text", auto:"name", max:80},
@@ -204,6 +219,148 @@
     }
   }
 
+  // ---- Invite card image (drawn in the browser, so the name and QR are real) ----------------
+  var cardBlob=null, cardFile=null, cardUrl="", cardJob=0, cardPromise=null;
+
+  function fontsReady(){
+    if(!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.all([
+      document.fonts.load('italic 400 66px "Cormorant Garamond"'),
+      document.fonts.load('500 22px Inter')
+    ]).catch(function(){});
+  }
+
+  function loadImg(src){
+    return new Promise(function(res, rej){
+      var i=new Image();
+      i.onload=function(){res(i)};
+      i.onerror=function(){rej(new Error("img"))};
+      i.src=src;
+    });
+  }
+
+  // Letter-spaced, centered. Safari has no ctx.letterSpacing everywhere, so draw per character.
+  function trackText(ctx, text, cx, y, sp){
+    var chars=text.split(""), ws=chars.map(function(c){return ctx.measureText(c).width});
+    var total=ws.reduce(function(a,b){return a+b},0)+sp*(chars.length-1);
+    var x=cx-total/2, i;
+    ctx.textAlign="left";
+    for(i=0;i<chars.length;i++){ ctx.fillText(chars[i], x, y); x+=ws[i]+sp; }
+    ctx.textAlign="center";
+  }
+
+  function fitSize(ctx, text, maxW, start, min, tpl){
+    var n=start;
+    while(n>min){
+      ctx.font=tpl.replace("{n}", n);
+      if(ctx.measureText(text).width<=maxW) break;
+      n-=2;
+    }
+    ctx.font=tpl.replace("{n}", n);
+    return n;
+  }
+
+  function drawQr(ctx, text, x, y, size){
+    var Qr=window.qrcodegen && qrcodegen.QrCode;
+    if(!Qr) return;
+    var qr=Qr.encodeText(text, Qr.Ecc.MEDIUM);
+    var n=qr.size, quiet=2, dim=n+quiet*2, m=size/dim, i, j;
+    ctx.fillStyle="#efe4cf";
+    ctx.fillRect(x, y, size, size);
+    ctx.fillStyle="#2b2118";
+    for(j=0;j<n;j++){
+      for(i=0;i<n;i++){
+        if(qr.getModule(i,j)) ctx.fillRect(Math.round(x+(i+quiet)*m), Math.round(y+(j+quiet)*m), Math.ceil(m), Math.ceil(m));
+      }
+    }
+  }
+
+  function drawCard(from, place, link, room){
+    return Promise.all([loadImg(CARD_BG), fontsReady()]).then(function(r){
+      var W=1080, H=1350, c=document.createElement("canvas");
+      c.width=W; c.height=H;
+      var ctx=c.getContext("2d");
+      var serif='"Cormorant Garamond",Georgia,"Times New Roman",serif';
+      var sans='Inter,"Helvetica Neue",Helvetica,Arial,sans-serif';
+      var CREAM="#efe4cf", GOLD="#d9be86";
+      ctx.drawImage(r[0], 0, 0, W, H);
+      ctx.textAlign="center";
+      ctx.textBaseline="alphabetic";
+
+      if(room){
+        ctx.fillStyle="rgba(217,190,134,.9)";
+        ctx.font="500 22px "+sans;
+        trackText(ctx, "ROOM #"+room, W/2, 212, 5);
+      }
+
+      var tpl="italic 400 {n}px "+serif;
+      var l1=from+" invited you";
+      var size=Math.min(fitSize(ctx, l1, 900, 84, 40, tpl), fitSize(ctx, "to the 3 Days of Christmas.", 900, 84, 40, tpl));
+      var gap=Math.round(size*1.06);
+      var y=852;
+      ctx.fillStyle=CREAM;
+      ctx.fillText(l1, W/2, y);
+      // "to the 3 Days of Christmas." with the event name in gold
+      ctx.font=tpl.replace("{n}", size);
+      var a="to the ", b="3 Days of Christmas.";
+      var wa=ctx.measureText(a).width, wb=ctx.measureText(b).width;
+      var x0=W/2-(wa+wb)/2;
+      ctx.textAlign="left";
+      y+=gap;
+      ctx.fillStyle=CREAM; ctx.fillText(a, x0, y);
+      ctx.fillStyle=GOLD; ctx.fillText(b, x0+wa, y);
+      ctx.textAlign="center";
+
+      y+=54;
+      if(place){
+        ctx.fillStyle="rgba(239,228,207,.62)";
+        ctx.font="500 21px "+sans;
+        trackText(ctx, place.toUpperCase(), W/2, y, 5);
+        y+=50;
+      }
+      ctx.fillStyle="rgba(217,190,134,.95)";
+      ctx.font="italic 400 36px "+serif;
+      ctx.fillText(CARD_TIME_LINE, W/2, y);
+
+      var q=164, qy=Math.max(y+34, 1090);
+      drawQr(ctx, link, (W-q)/2, qy, q);
+      return c;
+    });
+  }
+
+  function canvasBlob(c){
+    return new Promise(function(res){
+      if(c.toBlob) c.toBlob(function(b){res(b)}, "image/png");
+      else res(null);
+    });
+  }
+
+  function prepareCardImage(from, place){
+    var job=++cardJob;
+    cardBlob=null; cardFile=null;
+    if(cardUrl){ try{URL_.revokeObjectURL(cardUrl)}catch(e){} cardUrl=""; }
+    hide(sharePreview);
+    hide(shareCardEl);
+    cardPromise=drawCard(from, place, inviteLink, ENABLE_VOTE_WALL && roomNumber>0 ? roomNumber : 0).then(canvasBlob).then(function(blob){
+      if(job!==cardJob) return;
+      if(!blob) throw new Error("blob");
+      cardBlob=blob;
+      try{ cardFile=new File([blob], CARD_FILE, {type:"image/png"}); }catch(e){ cardFile=null; }
+      cardUrl=URL_.createObjectURL(blob);
+      if(sharePreview){
+        sharePreview.src=cardUrl;
+        sharePreview.alt=from+" invited you to the 3 Days of Christmas, December 23 to 25.";
+        show(sharePreview);
+      }
+      hide(shareCardEl);
+    }).catch(function(){
+      // Canvas or the image failed: the dark HTML card stays on screen as the fallback.
+      if(job!==cardJob) return;
+      show(shareCardEl);
+    });
+    return cardPromise;
+  }
+
   function showShareCard(name, city){
     var from=firstNameOf(name);
     var place=cleanText(city, CITY_MAX);
@@ -213,6 +370,7 @@
     cardCity.textContent=place && hasWord(place)?place:"";
     setRoomLabel(roomNumber);
     cardQr.innerHTML=qrSvg(inviteLink);
+    prepareCardImage(from, place);
     hide(invitePrompt);
     hide(nameAsk);
     show(inviteBlock);
@@ -227,15 +385,10 @@
     inviteLead.textContent="";
     inviteLead.appendChild(document.createTextNode(from+" invited you"));
     inviteLead.appendChild(document.createElement("br"));
-    inviteLead.appendChild(document.createTextNode("to read "));
+    inviteLead.appendChild(document.createTextNode("to the "));
     var em=document.createElement("em");
-    em.textContent="Luke 2";
+    em.textContent="3 Days of Christmas.";
     inviteLead.appendChild(em);
-    inviteLead.appendChild(document.createElement("br"));
-    var keep=document.createElement("span");
-    keep.className="keep";
-    keep.textContent="on Christmas\u00A0Eve.";
-    inviteLead.appendChild(keep);
     inviteLead.hidden=false;
     document.body.classList.add("is-invited");
   }
@@ -264,29 +417,83 @@
     return payload;
   }
 
-  function markVoteCards(){
-    if(!confirmPicks) return;
-    var btns=confirmPicks.querySelectorAll(".pick-vote");
-    var i, id;
-    for(i=0;i<btns.length;i++){
-      id=btns[i].getAttribute("data-id");
-      btns[i].textContent=answers.chapter===id ? "Picked" : "Pick";
-      btns[i].setAttribute("aria-pressed", answers.chapter===id ? "true" : "false");
-    }
-    if(readerPick) readerPick.textContent=answers.chapter && answers.chapter===readerChapter ? "Picked" : "This one";
+  // ---- The pick is final -------------------------------------------------------------
+  function validChapter(id){return typeof id==="string" && CHAPTER_IDS.indexOf(id)!==-1}
+
+  function readSavedPick(){
+    try{
+      var raw=window.localStorage.getItem(PICK_KEY);
+      if(!raw) return "";
+      var v=JSON.parse(raw);
+      return v && validChapter(v.id) ? v.id : "";
+    }catch(e){ return ""; }
   }
+
+  function lockPick(id){
+    if(!validChapter(id)) return;
+    lockedPick=id;
+    pendingPick="";
+    answers.chapter=id;
+    try{ window.localStorage.setItem(PICK_KEY, JSON.stringify({id:id})); }catch(e){}
+    applyVoteLock();
+    if(reader && !reader.hidden) closeReader();
+  }
+
+  // Once there is a pick (saved or being saved), only that card is left and it has no button.
+  function applyVoteLock(){
+    var id=lockedPick||pendingPick;
+    var label=id?chapterLabel(id):"";
+    [picks, confirmPicks].forEach(function(c){
+      if(!c) return;
+      c.classList.toggle("is-locked", !!id);
+      var cards=c.querySelectorAll(".pick"), i, card, mine, vb, tag;
+      for(i=0;i<cards.length;i++){
+        card=cards[i];
+        mine=card.getAttribute("data-id")===id;
+        card.hidden=!!id && !mine;
+        card.classList.toggle("is-picked", !!id && mine);
+        vb=card.querySelector(".pick-vote");
+        if(vb){
+          vb.hidden=!!id;
+          vb.disabled=!!id;
+        }
+        tag=card.querySelector(".pick-lock");
+        if(id && mine){
+          if(!tag){ tag=document.createElement("p"); tag.className="pick-lock"; card.appendChild(tag); }
+          tag.textContent=lockedPick ? "Your pick. It\u2019s locked in." : "Saving your pick.";
+        } else if(tag){
+          card.removeChild(tag);
+        }
+      }
+    });
+    var ch=document.getElementById("confirm-vote-heading");
+    if(ch) ch.textContent=id ? "You picked "+label.replace(/ /g,"\u00A0")+"." : "One more thing: what should we read in January?";
+    if(ENABLE_VOTE_WALL && nextHeading) nextHeading.textContent=id ? "You picked "+label.replace(/ /g,"\u00A0")+"." : "What should we read in January?";
+    if(nextSub) nextSub.textContent=id ? "Your pick is locked." : "Tap one to read it. Then pick.";
+    if(readerVote){
+      if(id) hide(readerVote);
+      else if(canVote() && reader && !reader.hidden) show(readerVote);
+    }
+  }
+
+  function markVoteCards(){ applyVoteLock(); }
 
   function castVote(id){
     if(!canVote()) return;
-    if(CHAPTER_IDS.indexOf(id)===-1) return;
+    if(!validChapter(id)) return;
+    if(lockedPick || pendingPick) return;
+    pendingPick=id;
     answers.chapter=id;
     if(voteErr) voteErr.textContent="";
-    markVoteCards();
-    rpc("join_christmas_eve", joinPayload()).then(function(){
+    applyVoteLock();
+    rpc("join_christmas_eve", joinPayload()).then(function(data){
+      lockPick(validChapter(data&&data.next_chapter) ? data.next_chapter : id);
       return loadCount();
-    }).then(function(){
-      markVoteCards();
     }).catch(function(e){
+      if(lockedPick) return;
+      pendingPick="";
+      answers.chapter="";
+      applyVoteLock();
       if(voteErr) voteErr.textContent=e&&e.message?e.message:"Something went wrong. Please try again.";
     });
   }
@@ -326,8 +533,7 @@
         voteBtn.type="button";
         voteBtn.className="pick-vote";
         voteBtn.setAttribute("data-id", ch.id);
-        voteBtn.textContent=answers.chapter===ch.id ? "Picked" : "Pick";
-        voteBtn.setAttribute("aria-pressed", answers.chapter===ch.id ? "true" : "false");
+        voteBtn.textContent="Pick";
         voteBtn.addEventListener("click", function(e){
           e.preventDefault();
           e.stopPropagation();
@@ -337,6 +543,7 @@
       }
       container.appendChild(card);
     });
+    applyVoteLock();
   }
 
   function buildPicks(){
@@ -369,7 +576,7 @@
     });
     readerChapter=id;
     if(readerVote){
-      if(canVote()){ show(readerVote); markVoteCards(); }
+      if(canVote() && !lockedPick && !pendingPick) show(readerVote);
       else hide(readerVote);
     }
     document.body.classList.add("is-reading");
@@ -385,6 +592,7 @@
     if(lastPick) lastPick.focus();
   }
 
+  lockedPick=readSavedPick();
   buildPicks();
 
   function renderVoteWall(data){
@@ -397,6 +605,10 @@
       hide(nextRead); hide(tally); hide(firstNight);
       return;
     }
+
+    // If the server ever sends this browser's own stored pick, it wins.
+    if(!lockedPick && validChapter(data.next_chapter)) lockPick(data.next_chapter);
+    applyVoteLock();
 
     var votes=data.votes||{};
     var total=Number(votes.total)||0;
@@ -448,7 +660,7 @@
   function openLetter(nextMode){
     mode=nextMode;
     step=0;
-    answers={name:"",city:"",email:"",chapter:""};
+    answers={name:"",city:"",email:"",chapter:lockedPick||""};
     roomNumber=null;
     if(onTheWall) onTheWall.checked=true;
     document.body.classList.add("is-writing");
@@ -489,7 +701,6 @@
     var lines=[];
     if(answers.name) lines.push(answers.name);
     if(answers.city) lines.push(answers.city);
-    if(answers.chapter) lines.push(chapterLabel(answers.chapter));
     if(!lines.length){written.hidden=true; return}
     lines.forEach(function(t){var p=document.createElement("p"); p.textContent=t; written.appendChild(p)});
     written.hidden=false;
@@ -555,6 +766,7 @@
     goOn.disabled=true;
     return rpc("join_christmas_eve",joinPayload()).then(function(data){
       roomNumber=data&&data.room_n?Number(data.room_n):null;
+      if(validChapter(data&&data.next_chapter)) lockPick(data.next_chapter);
       return loadCount();
     }).then(function(){
       playFinish();
@@ -584,7 +796,7 @@
       hide(detail);
       showShareCard(answers.name, answers.city);
     } else {
-      thanks.textContent="We'll write you before Christmas\u00A0Eve.";
+      thanks.textContent="We'll write you before December\u00A023.";
       detail.textContent="";
       hide(detail);
       show(invitePrompt);
@@ -626,12 +838,47 @@
 
   function shareInvite(){
     var from=cardWho.textContent||"A friend";
-    var text=from+" invited you to read Luke 2 on Christmas Eve.";
-    if(navigator.share){
-      navigator.share({title:"Christmas Eve · NARR0W", text:text, url:inviteLink}).catch(function(){});
-      return;
-    }
-    copyLink();
+    var text=from+" invited you to the 3 Days of Christmas, December 23 to 25.";
+    var title="3 Days of Christmas \u00B7 NARR0W";
+    if(!navigator.share){ copyLink(); return; }
+    var go=function(){
+      var file=cardFile;
+      var data;
+      if(file && navigator.canShare && navigator.canShare({files:[file]})){
+        // The link rides in the text so every app that takes an image and a message keeps it.
+        data={files:[file], title:title, text:text+" "+inviteLink};
+      } else {
+        data={title:title, text:text, url:inviteLink};
+      }
+      navigator.share(data).catch(function(e){
+        if(e && e.name==="AbortError") return;
+        copyLink();
+      });
+    };
+    if(!cardFile && cardPromise) cardPromise.then(go, go); else go();
+  }
+
+  function saveImage(){
+    var done=function(){
+      saveBtn.textContent="Saved";
+      clearTimeout(saveTimer);
+      saveTimer=setTimeout(function(){saveBtn.textContent="Save image"}, 1800);
+    };
+    var go=function(){
+      var a=document.createElement("a");
+      if(cardBlob && cardUrl){
+        a.href=cardUrl;
+      } else {
+        a.href="/assets/img/christmas-og.png";
+      }
+      a.download=CARD_FILE;
+      a.rel="noopener";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      done();
+    };
+    if(!cardBlob && cardPromise) cardPromise.then(go, go); else go();
   }
 
   document.getElementById("start-host").addEventListener("click", function(){openLetter("host")});
@@ -669,6 +916,7 @@
 
   shareBtn.addEventListener("click", shareInvite);
   copyBtn.addEventListener("click", function(){copyLink()});
+  if(saveBtn) saveBtn.addEventListener("click", saveImage);
 
   if(readerClose) readerClose.addEventListener("click", closeReader);
   if(readerPick) readerPick.addEventListener("click", function(){
