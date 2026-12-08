@@ -42,7 +42,7 @@
   var reduced=false;
   try{reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 
-  function rpc(name, body){
+  function rpcSend(name, body){
     return fetch(URL+"/rest/v1/rpc/"+name,{method:"POST",headers:headers,body:JSON.stringify(body||{})}).then(function(res){
       return res.json().then(function(data){
         if(!res.ok){
@@ -50,6 +50,61 @@
           throw new Error(msg);
         }
         return data;
+      });
+    });
+  }
+
+  // ---- Tracked links: narr0wapp.com/christmas?s=tt3 ------------------------------------------
+  // The code is kept for the visit (sessionStorage) and the browser (localStorage), sent with a host signup or a
+  // room join once the database accepts it (probe below), and carried on invite links as f-<code> so a friend who
+  // arrives from a host's link shows up as second-generation spread. Nothing here can block a signup.
+  var ENABLE_SOURCE_TRACKING=true;
+  var SRC_KEY="narr0w.christmas.src";
+  var SRC_RE=/^[a-z0-9][a-z0-9_-]{0,23}$/;
+  var SRC_RPCS=["join_christmas_eve","join_christmas_room"];
+  function cleanSource(v){
+    v=String(v==null?"":v).trim().toLowerCase();
+    return SRC_RE.test(v) ? v : "";
+  }
+  function storeSource(v){
+    try{ window.sessionStorage.setItem(SRC_KEY, v); }catch(e){}
+    try{ window.localStorage.setItem(SRC_KEY, v); }catch(e){}
+  }
+  var sourceCode=(function(){
+    if(!ENABLE_SOURCE_TRACKING) return "";
+    var fromUrl="";
+    try{ fromUrl=cleanSource(new URLSearchParams(window.location.search).get("s")); }catch(e){}
+    if(fromUrl){ storeSource(fromUrl); return fromUrl; }
+    var saved="";
+    try{ saved=cleanSource(window.sessionStorage.getItem(SRC_KEY)); }catch(e){}
+    if(!saved){ try{ saved=cleanSource(window.localStorage.getItem(SRC_KEY)); }catch(e){} }
+    if(saved) storeSource(saved);
+    return saved;
+  })();
+  // Turns on only after migration 05 is applied (christmas_source_ready exists). Until then nothing is sent.
+  var sourceReady=false;
+  var sourceProbe=sourceCode
+    ? fetch(URL+"/rest/v1/rpc/christmas_source_ready",{method:"POST",headers:headers,body:"{}"})
+        .then(function(res){ sourceReady=res.ok; return sourceReady; })
+        .catch(function(){ sourceReady=false; return false; })
+    : Promise.resolve(false);
+  var SRC_MISSING=/could not find the function|could not choose the best candidate/i;
+
+  function rpc(name, body){
+    body=body||{};
+    var wantsSource=!!sourceCode && SRC_RPCS.indexOf(name)>=0;
+    if(!wantsSource) return rpcSend(name, body);
+    return sourceProbe.then(function(){
+      if(!sourceReady) return rpcSend(name, body);
+      body.p_source=sourceCode;
+      return rpcSend(name, body).catch(function(e){
+        // The database doesn't take p_source after all: send it again without, so the signup still goes through.
+        if(SRC_MISSING.test(e&&e.message||"")){
+          sourceReady=false;
+          delete body.p_source;
+          return rpcSend(name, body);
+        }
+        throw e;
       });
     });
   }
@@ -246,7 +301,20 @@
     return "";
   }
 
+  // A friend who opens an invite link gets s=f-<root code>, so their join counts as second-generation spread.
+  function inviteSource(){
+    if(!sourceCode) return "";
+    var root=sourceCode.replace(/^f-/,"");
+    return cleanSource("f-"+root);
+  }
+
   function inviteUrl(name, city){
+    var url=inviteUrlBase(name, city), src=inviteSource();
+    if(!src) return url;
+    return url+(url.indexOf("?")>=0 ? "&" : "?")+"s="+src;
+  }
+
+  function inviteUrlBase(name, city){
     var from=firstNameOf(name);
     var place=cleanText(city, CITY_MAX);
     if(!from || !hasWord(from)) return roomsLive && CODE_RE.test(roomCode) ? INVITE_BASE+"?r="+roomCode : INVITE_BASE;
@@ -893,7 +961,7 @@
 
   function rememberMe(role){
     saveMe({v:1, role:role, name:answers.name, city:answers.city||"", email:answers.email,
-      room_n:roomNumber||null, code:roomCode||"", host:roomHost||""});
+      room_n:roomNumber||null, code:roomCode||"", host:roomHost||"", src:sourceCode||""});
   }
 
   function submitAll(){
@@ -1135,6 +1203,7 @@
   // Someone who already hosted or joined in this browser sees their room, not the sign-up.
   function showMine(me){
     remembered=true;
+    if(!sourceCode && cleanSource(me.src)) sourceCode=cleanSource(me.src);
     mode=me.role==="guest" ? "join" : "host";
     answers={name:me.name||"", city:me.city||"", email:me.email||"", chapter:lockedPick||""};
     roomNumber=Number(me.room_n)||null;
