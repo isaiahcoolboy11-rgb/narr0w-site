@@ -34,7 +34,7 @@
   .card-page .row{grid-template-columns:1fr 1fr}
 }
 
-.card-page .card-result .r-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.5rem;border-radius:14px;background:var(--gold);color:#15110a;font-weight:600;border:0;text-decoration:none}
+.card-page .card-result .rl a.r-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.5rem;border-radius:14px;background:var(--gold);color:#15110a;font-weight:600;border:0;border-bottom:0;text-decoration:none}
 .card-page .card-result .rl[hidden]{display:none}
 .card-page .paper .fld{min-height:0}
 .card-page .paper input{font-size:max(16px,1.2rem)}
