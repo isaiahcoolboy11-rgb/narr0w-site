@@ -32,3 +32,11 @@ services:
       - path: /assets/audio/*.m4a
         name: Content-Type
         value: audio/mp4
+      # Universal links: Apple needs the AASA file served as application/json (it has no extension).
+      # This render.yaml isn't connected as a Blueprint, so set the same header in Dashboard > Settings > Headers.
+      - path: /.well-known/apple-app-site-association
+        name: Content-Type
+        value: application/json
+      - path: /apple-app-site-association
+        name: Content-Type
+        value: application/json
