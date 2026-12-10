@@ -31,11 +31,11 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/v3.css">
 <link rel="stylesheet" href="/assets/css/site8.css">
-<link rel="stylesheet" href="/assets/css/christmas.css?v=13">
+<link rel="stylesheet" href="/assets/css/christmas.css?v=14">
 <script src="/assets/js/site8.js" defer></script>
 <script src="/assets/js/qrcodegen.min.js?v=1" defer></script>
 <script src="/assets/js/christmas-chapters.js?v=1" defer></script>
-<script src="/assets/js/christmas.js?v=12" defer></script>
+<script src="/assets/js/christmas.js?v=13" defer></script>
 <script>document.documentElement.classList.add("js");try{if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver" in window)document.documentElement.classList.add("sfi")}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/xmas-look-a.css?v=3">
 </head>
@@ -73,6 +73,7 @@
 <div class="acts fade d3" id="acts">
 <button type="button" class="primary" id="start-join" hidden>Join the room</button>
 <button type="button" class="primary" id="start-host">Host a room</button>
+<p class="nogroup-line" id="nogroup-line">No group? Sign up anyway. We’ll put you in a room by Dec&nbsp;22.</p>
 <p class="iphone-line" id="iphone-line">NARR0W is an iPhone app. We’ll email you on Dec&nbsp;21.</p>
 <button type="button" class="remind-link" id="start-remind">Or just remind me before Dec&nbsp;23.</button>
 </div>
@@ -158,6 +159,11 @@
 </div>
 <p class="note-status" id="note-status" role="status" aria-live="polite"></p>
 </form>
+<div class="solo-box" id="solo-box" hidden>
+<p class="solo-line">Fewer than 3 in your room? We’ll put you in a room by Dec&nbsp;22.</p>
+<label class="solo-opt"><input type="checkbox" id="solo-check"><span>Just me, that’s fine.</span></label>
+<p class="solo-status" id="solo-status" role="status" aria-live="polite"></p>
+</div>
 <div class="invite-prompt" id="invite-prompt" hidden>
 <button type="button" class="ghost" id="invite-friends">Invite your friends</button>
 </div>

@@ -48,6 +48,7 @@
   //   reading: Dec 23 to Dec 25, 10 PM ET. "Today: Luke 1", the count line, the host's note, the button.
   //   after  : later.
   var APP_URL="https://apps.apple.com/us/app/narr0w/id6761238293";
+  var MERGE_T=Date.parse("2026-12-22T18:00:00-05:00");  // solo and short rooms are merged then
   var DAY_T={get:Date.parse("2026-12-21T09:00:00-05:00"), read:Date.parse("2026-12-23T00:00:00-05:00"), end:Date.parse("2026-12-25T22:00:00-05:00")};
   var DAY_CH={"2026-12-23":"Luke 1","2026-12-24":"Matthew 1","2026-12-25":"Luke 2"};
   var COUNT_SHOW_AT=50;
@@ -272,6 +273,12 @@
   var noteInput=document.getElementById("note-input");
   var noteSave=document.getElementById("note-save");
   var noteStatus=document.getElementById("note-status");
+  var soloBox=document.getElementById("solo-box");
+  var soloCheck=document.getElementById("solo-check");
+  var soloStatus=document.getElementById("solo-status");
+  var roomCount=0;       // people in this person's room, from the last load
+  var roomMoved=false;   // true once this person's old room was merged into another
+  var soloLoadedFor="";  // the room code the checkbox was last read for
   var stepSub=document.getElementById("step-sub");
   var iphoneLine=document.getElementById("iphone-line");
   var roomNoteText="";   // the host's note for the room on screen
@@ -1066,6 +1073,8 @@
     if(CODE_RE.test(room.code||"")) roomCode=room.code;
     roomHost=firstNameOf(room.host)||roomHost;
     roomFull=(Number(room.count)||0)>=(Number(room.capacity)||ROOM_CAP);
+    roomCount=Number(room.count)||0;
+    roomMoved=room.moved===true;
     roomNoteText=typeof room.note==="string" ? room.note : "";
     renderDays();
   }
@@ -1194,6 +1203,8 @@
       useRoom(room);
       renderCircle(room);
       renderNoteBox();
+      renderSoloBox();
+      if(roomMoved && thanks && mode==="host") thanks.textContent="You\u2019re in a room now.";
       if(wasFull!==roomFull) showShareCard(firstNameOf(answers.name)||roomHost, answers.city);
     });
   }
@@ -1232,6 +1243,7 @@
     if(roomView) hide(roomView);
     renderDays();
     renderNoteBox();
+    renderSoloBox();
     if(howSec) show(howSec);
     if(!remembered) thanks.focus();
   }
@@ -1320,7 +1332,7 @@
   // ---- The host's note: "We're reading at 8 PM." ----------------------------------------------
   function renderNoteBox(){
     if(!noteBox) return;
-    var ok=mode==="host" && roomsLive && CODE_RE.test(roomCode) && !!answers.email && nowMs()<DAY_T.end;
+    var ok=mode==="host" && !roomMoved && roomsLive && CODE_RE.test(roomCode) && !!answers.email && nowMs()<DAY_T.end;
     noteBox.hidden=!ok;
     if(ok && noteInput && document.activeElement!==noteInput) noteInput.value=roomNoteText||"";
   }
@@ -1345,6 +1357,34 @@
     }).then(function(){ noteSave.disabled=false; });
   }
   if(noteBox) noteBox.addEventListener("submit", saveNote);
+
+  // ---- "Just me, that's fine": a host with fewer than 3 in the room can stay solo instead of being merged ----
+  function renderSoloBox(){
+    if(!soloBox) return;
+    var ok=mode==="host" && !roomMoved && roomsLive && CODE_RE.test(roomCode) && !!answers.email && roomCount>0 && roomCount<3 && nowMs()<MERGE_T;
+    if(!ok){ soloBox.hidden=true; return; }
+    if(soloLoadedFor===roomCode){ soloBox.hidden=false; return; }
+    soloLoadedFor=roomCode;
+    // Read the current setting first; if the database can't answer, the box stays hidden.
+    rpcSend("set_christmas_room_solo",{p_code:roomCode, p_email:answers.email, p_solo:null}).then(function(r){
+      if(r && r.ok){ soloCheck.checked=r.solo===true; soloBox.hidden=false; }
+      else { soloBox.hidden=true; soloLoadedFor=""; }
+    }).catch(function(){ soloBox.hidden=true; soloLoadedFor=""; });
+  }
+  function saveSolo(){
+    if(!soloCheck) return;
+    var want=soloCheck.checked;
+    soloCheck.disabled=true;
+    soloStatus.textContent="";
+    rpcSend("set_christmas_room_solo",{p_code:roomCode, p_email:answers.email, p_solo:want}).then(function(r){
+      if(r && r.ok){ soloStatus.textContent=r.solo ? "Got it. We\u2019ll leave your room as it is." : ""; }
+      else { soloCheck.checked=!want; soloStatus.textContent="That didn\u2019t save. Try again in a minute."; }
+    }).catch(function(){
+      soloCheck.checked=!want;
+      soloStatus.textContent="That didn\u2019t save. Try again in a minute.";
+    }).then(function(){ soloCheck.disabled=false; });
+  }
+  if(soloCheck) soloCheck.addEventListener("change", saveSolo);
 
   // Quiet fallback only: used when the share sheet isn't available. Returns a promise for "copied".
   function copyText(text){
@@ -1552,6 +1592,10 @@
     if(arrivalCode){
       loadRoom(arrivalCode).then(function(room){
         if(readMe()) return;
+        // An old link from a room that was merged: keep the address current so it can be shared as it is.
+        if(room && room.moved===true && CODE_RE.test(room.code||"") && room.code!==arrivalCode){
+          try{ var u=new window.URL(window.location.href); u.searchParams.set("r", room.code); window.history.replaceState(null,"",u.toString()); }catch(e){}
+        }
         if(room){ renderJoinHero(room); renderRoomView(room); }
         else badRoomLink();
       });

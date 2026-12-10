@@ -535,3 +535,14 @@ body.is-sheet{overflow:hidden}
 .christmas .how-tile{width:112px;height:242px;display:flex;align-items:center;justify-content:center}
 .christmas .how-tile img{width:88px;height:88px;border-radius:22.5%;box-shadow:0 0 0 1px rgba(239,228,207,.10),0 22px 44px -18px rgba(0,0,0,.9)}
 @media (max-width:359px){.christmas .how-steps li{grid-template-columns:1fr 92px}.christmas .how-shot,.christmas .how-tile{width:92px;height:199px}}
+
+/* ---- Dec 9: "No group?" line, and the host's quiet "Just me, that's fine" ---- */
+.christmas .acts .nogroup-line{margin:-.3rem 0 0;max-width:17.5rem;text-wrap:balance;font-family:var(--sans);font-size:.8rem;line-height:1.45;color:rgba(239,228,207,.66)}
+.christmas .acts #start-join:not([hidden]) ~ .nogroup-line{display:none}
+.christmas .solo-box{margin:1.1rem auto 0;max-width:24rem;text-align:left}
+.christmas .solo-box[hidden]{display:none}
+.christmas .solo-line{margin:0 0 .5rem;font-family:var(--sans);font-size:.78rem;line-height:1.45;color:rgba(239,228,207,.55)}
+.christmas .solo-opt{display:flex;align-items:center;gap:.6rem;font-family:var(--sans);font-size:.78rem;color:rgba(239,228,207,.55);cursor:pointer;min-height:44px}
+.christmas .solo-opt input{flex:none;width:1.05rem;height:1.05rem;margin:0;accent-color:#d9be86}
+.christmas .solo-opt input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.christmas .solo-status{min-height:1.1em;margin:.1rem 0 0;font-family:var(--sans);font-size:.74rem;color:rgba(239,228,207,.5)}
