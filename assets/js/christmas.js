@@ -1296,6 +1296,18 @@
     }
     if(viewRoom && rvDay) fillDay(rvDay, disp(firstNameOf(viewRoom.host)), typeof viewRoom.note==="string" ? viewRoom.note : "");
     if(noteBox && !noteBox.hidden && nowMs()>=DAY_T.end) hide(noteBox);
+    renderQuietLine();
+  }
+  // The one quiet line under the three days on the room screen. It follows the date, like the day block does.
+  var roomQuiet=document.getElementById("room-quiet");
+  function renderQuietLine(){
+    if(!roomQuiet) return;
+    var ms=nowMs(), st=dayStage(ms), ch=chapterToday(ms);
+    roomQuiet.textContent=
+      st==="before" ? "We\u2019ll email you the app on Dec\u00A021." :
+      st==="get" ? "Get NARR0W today. It\u2019s for iPhone." :
+      (st==="reading" && ch) ? "Today: "+ch+". Open NARR0W and read it any time today." :
+      "Merry Christmas. Thank you for reading with us.";
   }
   setInterval(renderDays, 60000);
 
@@ -1532,7 +1544,8 @@
     if(!circlePlan || circlePlan.closest("[hidden]")) return;
     var li=circlePlan.querySelector("li")||circlePlan, r=li.getBoundingClientRect();
     // Put the three days about a third of the way down the screen, clear of any browser bars.
-    var y=window.scrollY + r.top - Math.round(window.innerHeight*0.3);
+    var y=Math.min(window.scrollY + r.top - Math.round(window.innerHeight*0.3), document.documentElement.scrollHeight - window.innerHeight);
+    if(cardHint && !cardHint.hidden){ var hb=window.scrollY + cardHint.getBoundingClientRect().bottom; if(y < hb + 24) y=Math.min(hb + 24, document.documentElement.scrollHeight - window.innerHeight); }
     try{ window.scrollTo({top:y, behavior:reduced?"auto":"smooth"}); }catch(e){ window.scrollTo(0,y); }
   }
   function updateHint(){

@@ -593,3 +593,23 @@ body.is-sheet{overflow:hidden}
 .christmas .done.has-card .solo-box{text-align:center}
 .christmas .done.has-card .note-row{text-align:left}
 .christmas .done.has-card .solo-opt{justify-content:center}
+
+/* ---- Dec 9 (late): room screen stripped down. Card, then your circle, then the three days and one quiet line. ---- */
+.christmas .done.has-card #room-day,
+.christmas .done.has-card #note-box,
+.christmas .done.has-card #solo-box,
+.christmas .done.has-card #story-btn,
+.christmas .done.has-card #card-mail,
+.christmas .done.has-card #confirm-vote,
+.christmas .done.has-card #count-after,
+.christmas .done.has-card #not-you{display:none!important}
+.christmas:has(#done.has-card:not([hidden])) #how,
+.christmas:has(#done.has-card:not([hidden])) footer.site{display:none!important}
+.christmas .done.has-card > .wrap{padding-bottom:0}
+.christmas .done.has-card .card-hint{margin-top:clamp(2.4rem,6svh,4rem)}
+.christmas .done.has-card .circle-plan{order:8;margin:0;padding:0;flex-wrap:wrap;row-gap:2.2rem;align-content:center;
+  min-height:100svh}
+.christmas .done.has-card .circle-plan .room-quiet{flex:0 0 100%;display:block;text-align:center;font-family:var(--sans);
+  font-size:.8rem;font-weight:400;letter-spacing:.03em;line-height:1.5;color:rgba(239,228,207,.55)}
+/* The dates screen is the last viewport: it starts just below the arrow and its content sits in the middle. */
+.christmas .done.has-card .circle-plan{padding-top:clamp(4rem,12svh,8rem)}
