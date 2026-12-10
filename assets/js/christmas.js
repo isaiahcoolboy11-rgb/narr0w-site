@@ -1665,8 +1665,62 @@
     showShareCard(v, answers.city||"");
   });
 
-  shareBtn.addEventListener("click", openSheet);
-  if(cardShareBtn) cardShareBtn.addEventListener("click", shareCardImage);
+  // ---- Share sheet (Dec 10): Share opens three choices. Send to a friend keeps the invite sheet; the other two use the 9:16 story image. ----
+  var shareOpts=document.getElementById("share-opts");
+  var shareOptsPanel=shareOpts && shareOpts.querySelector(".sheet-panel");
+  var shareOptsBack=document.getElementById("share-opts-back");
+  var shareOptsClose=document.getElementById("share-opts-close");
+  var shareOptSend=document.getElementById("share-opt-send");
+  var shareOptStory=document.getElementById("share-opt-story");
+  var shareOptSave=document.getElementById("share-opt-save");
+  var shareOptsNote=document.getElementById("share-opts-note");
+  var shareOptsFocus=null;
+
+  function openShareOpts(){
+    if(!shareOpts || !inviteLink) { openSheet(); return; }
+    shareOptsFocus=document.activeElement;
+    if(shareOptsNote) shareOptsNote.textContent="";
+    shareOpts.hidden=false;
+    document.body.classList.add("is-sheet");
+    requestAnimationFrame(function(){ shareOpts.classList.add("is-open"); });
+    try{ shareOptsPanel.focus({preventScroll:true}); }catch(e){}
+  }
+  function closeShareOpts(keepFocus){
+    if(!shareOpts || shareOpts.hidden) return;
+    shareOpts.classList.remove("is-open");
+    if(!sheet || sheet.hidden) document.body.classList.remove("is-sheet");
+    setTimeout(function(){ shareOpts.hidden=true; }, reduced?0:220);
+    if(!keepFocus && shareOptsFocus && shareOptsFocus.focus){ try{ shareOptsFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+  // Save the 9:16 story image. Computers download it. On phones the image opens by itself in a new tab,
+  // where it can be pressed and held to save (Save to Photos on iPhone, Download image on Android).
+  function saveStoryImage(){
+    var note=function(t){ if(shareOptsNote) shareOptsNote.textContent=t; };
+    var hold="Press and hold the image to save it.";
+    if(storyUrl){
+      if(MOBILE){ window.open(storyUrl, "_blank"); note(hold); }
+      else { downloadUrl(storyUrl, STORY_FILE); note("Saved to your downloads."); }
+      return;
+    }
+    var w=MOBILE ? window.open("", "_blank") : null;
+    (storyPromise||Promise.resolve()).then(function(){
+      if(!storyUrl){ if(w) w.close(); note("The image didn\u2019t load. Try again in a moment."); return; }
+      if(w) w.location.href=storyUrl;
+      else if(MOBILE){ window.open(storyUrl, "_blank"); note(hold); }
+      else { downloadUrl(storyUrl, STORY_FILE); note("Saved to your downloads."); }
+    });
+  }
+  if(shareOpts){
+    if(shareOptSend) shareOptSend.addEventListener("click", function(){ closeShareOpts(true); openSheet(); });
+    if(shareOptStory) shareOptStory.addEventListener("click", shareStory);
+    if(shareOptSave) shareOptSave.addEventListener("click", saveStoryImage);
+    if(shareOptsClose) shareOptsClose.addEventListener("click", function(){ closeShareOpts(); });
+    if(shareOptsBack) shareOptsBack.addEventListener("click", function(){ closeShareOpts(); });
+  }
+
+  shareBtn.addEventListener("click", openShareOpts);
+  // The share icon on the invite card opens the same three-choice sheet as the Share button.
+  if(cardShareBtn) cardShareBtn.addEventListener("click", openShareOpts);
   if(sheetSend) sheetSend.addEventListener("click", sendMessage);
   if(sheetClose) sheetClose.addEventListener("click", closeSheet);
   if(sheetBack) sheetBack.addEventListener("click", closeSheet);
@@ -1682,6 +1736,6 @@
     if(e.target===reader) closeReader();
   });
   document.addEventListener("keydown", function(e){
-    if(e.key==="Escape"){ closeReader(); closeSheet(); }
+    if(e.key==="Escape"){ closeReader(); closeSheet(); closeShareOpts(); }
   });
 })();
