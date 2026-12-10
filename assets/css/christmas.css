@@ -626,3 +626,32 @@ body.is-sheet{overflow:hidden}
 .share-opts-note{margin:0;min-height:0;text-align:center;font-family:var(--sans);font-size:.8rem;line-height:1.45;color:rgba(239,228,207,.6)}
 .share-opts-note:not(:empty){margin-top:.9rem}
 .share-opts .sheet-close{margin-top:.3rem}
+
+/* ---- Dec 10: the "Share to your story" row becomes two quiet buttons side by side: Instagram Story and TikTok.
+   Same glyph, same share flow for both. Monochrome cream glyphs, unaltered shapes. ---- */
+.share-apps{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid rgba(217,190,134,.16)}
+.share-app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;min-height:92px;padding:1.1rem .5rem 1rem;
+  background:none;border:0;border-radius:0;font-family:var(--sans);font-size:.9rem;font-weight:450;letter-spacing:.005em;color:var(--cream);cursor:pointer;transition:color .15s}
+.share-app+.share-app{border-left:1px solid rgba(217,190,134,.16)}
+.share-app-icon{display:block;width:26px;height:26px;fill:currentColor}
+.share-app:active{color:var(--gold)}
+.share-app:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+/* ---- Dec 10: clearer scroll-down cue under Share on the room screen. A short label and a thin chevron that eases
+   down 6px and back on a 1.6s loop. It fades out once the user scrolls on toward the three days. ---- */
+.christmas .done.has-card .card-hint{flex-direction:column;gap:.55rem;width:auto;min-width:44px;padding:.4rem .8rem;
+  transition:opacity .35s ease}
+/* Reset the old rule that turned every span in the hint into a rotated chevron. */
+.christmas .done.has-card .card-hint .card-hint-label,
+.christmas .done.has-card .card-hint .card-hint-bob{width:auto;height:auto;margin:0;border:0;transform:none}
+.christmas .done.has-card .card-hint .card-hint-label{animation:none}
+.christmas .done.has-card .card-hint .card-hint-label{display:block;font-family:var(--sans);font-size:.68rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;line-height:1;color:rgba(217,190,134,.78)}
+.christmas .done.has-card .card-hint .card-hint-bob{display:block;margin:0;border:0;width:auto;height:auto;transform:none;animation:hint-drop 1.6s ease-in-out infinite}
+.christmas .done.has-card .card-hint .card-hint-bob span{display:block;width:.7rem;height:.7rem;margin:-.25rem 0 0;border-right:1.5px solid rgba(217,190,134,.85);border-bottom:1.5px solid rgba(217,190,134,.85);transform:rotate(45deg)}
+@keyframes hint-drop{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.christmas .done.has-card .card-hint.is-gone{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  .christmas .done.has-card .card-hint .card-hint-bob{animation:none}
+  .christmas .done.has-card .card-hint{transition:none}
+}

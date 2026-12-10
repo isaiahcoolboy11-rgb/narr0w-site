@@ -1553,9 +1553,29 @@
     var visible=inviteBlock && !inviteBlock.hidden && done && !done.hidden;
     if(!visible){ cardHint.hidden=true; return; }
     cardHint.hidden=false;
+    // Fade the cue out once the user scrolls on from its screen toward the three days; bring it back if they scroll up.
+    var gone=hintGoneAt!==null && window.scrollY > hintGoneAt;
+    cardHint.classList.toggle("is-gone", gone);
+    if(gone) cardHint.setAttribute("aria-hidden","true"); else cardHint.removeAttribute("aria-hidden");
+  }
+  // The scroll position where the cue starts to leave: a little past the top of the screen the cue sits on.
+  var hintGoneAt=null;
+  function measureHint(){
+    if(!cardHint || cardHint.hidden) return;
+    var wasGone=cardHint.classList.contains("is-gone");
+    if(wasGone) cardHint.classList.remove("is-gone");
+    var top=window.scrollY + cardHint.getBoundingClientRect().top;
+    if(wasGone) cardHint.classList.add("is-gone");
+    // Its screen starts where the room heading sits (one viewport below the card).
+    var th=document.getElementById("thanks");
+    var screenTop=th ? window.scrollY + th.getBoundingClientRect().top : top - window.innerHeight*0.6;
+    hintGoneAt=screenTop + 48;
+    updateHint();
   }
   window.addEventListener("scroll", updateHint, {passive:true});
-  window.addEventListener("resize", updateHint);
+  window.addEventListener("resize", measureHint);
+  window.addEventListener("load", measureHint);
+  setTimeout(measureHint, 600); setTimeout(measureHint, 2500);
   if(cardHint) cardHint.addEventListener("click", function(){
     if(circlePlan && !circlePlan.closest("[hidden]")) scrollToRest();
     else cardFrame.scrollIntoView({behavior:reduced?"auto":"smooth", block:"start"});
@@ -1671,7 +1691,8 @@
   var shareOptsBack=document.getElementById("share-opts-back");
   var shareOptsClose=document.getElementById("share-opts-close");
   var shareOptSend=document.getElementById("share-opt-send");
-  var shareOptStory=document.getElementById("share-opt-story");
+  var shareOptIg=document.getElementById("share-opt-ig");
+  var shareOptTt=document.getElementById("share-opt-tt");
   var shareOptSave=document.getElementById("share-opt-save");
   var shareOptsNote=document.getElementById("share-opts-note");
   var shareOptsFocus=null;
@@ -1710,9 +1731,25 @@
       else { downloadUrl(storyUrl, STORY_FILE); note("Saved to your downloads."); }
     });
   }
+  // Instagram Story / TikTok: the same navigator.share({files:[story png]}) flow as "Share to your story".
+  // Where the phone can't share files (or on a computer), fall back to Save image, with its note.
+  function shareStoryToApp(){
+    var file=storyFile;
+    var canFiles=false;
+    try{ canFiles=!!(file && MOBILE && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
+    if(canFiles){
+      navigator.share({files:[file]}).catch(function(e){
+        if(e && e.name==="AbortError") return;
+        saveStoryImage();
+      });
+      return;
+    }
+    saveStoryImage();
+  }
   if(shareOpts){
     if(shareOptSend) shareOptSend.addEventListener("click", function(){ closeShareOpts(true); openSheet(); });
-    if(shareOptStory) shareOptStory.addEventListener("click", shareStory);
+    if(shareOptIg) shareOptIg.addEventListener("click", shareStoryToApp);
+    if(shareOptTt) shareOptTt.addEventListener("click", shareStoryToApp);
     if(shareOptSave) shareOptSave.addEventListener("click", saveStoryImage);
     if(shareOptsClose) shareOptsClose.addEventListener("click", function(){ closeShareOpts(); });
     if(shareOptsBack) shareOptsBack.addEventListener("click", function(){ closeShareOpts(); });
