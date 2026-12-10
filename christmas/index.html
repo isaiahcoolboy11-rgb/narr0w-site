@@ -31,11 +31,11 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/v3.css">
 <link rel="stylesheet" href="/assets/css/site8.css">
-<link rel="stylesheet" href="/assets/css/christmas.css?v=12">
+<link rel="stylesheet" href="/assets/css/christmas.css?v=13">
 <script src="/assets/js/site8.js" defer></script>
 <script src="/assets/js/qrcodegen.min.js?v=1" defer></script>
 <script src="/assets/js/christmas-chapters.js?v=1" defer></script>
-<script src="/assets/js/christmas.js?v=11" defer></script>
+<script src="/assets/js/christmas.js?v=12" defer></script>
 <script>document.documentElement.classList.add("js");try{if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver" in window)document.documentElement.classList.add("sfi")}catch(e){}</script>
 </head>
 <body class="inner christmas">
@@ -61,13 +61,22 @@
 <div class="acts fade d3" id="acts">
 <button type="button" class="primary" id="start-join" hidden>Join the room</button>
 <button type="button" class="primary" id="start-host">Host a room</button>
-<button type="button" class="remind-link" id="start-remind">Or just remind me</button>
+<p class="iphone-line" id="iphone-line">NARR0W is an iPhone app. We’ll email you on Dec&nbsp;21.</p>
+<button type="button" class="remind-link" id="start-remind">Or just remind me before Dec&nbsp;23.</button>
 </div>
 <p class="count fade d4" id="count">The goal is 1,000 rooms.</p>
 </div>
 </div>
 </section>
 
+<section class="room-view" id="room-view" hidden aria-label="The room">
+<div class="wrap">
+<p class="rv-room" id="rv-room"></p>
+<ul class="rv-members" id="rv-members"></ul>
+<p class="rv-count" id="rv-count"></p>
+<div class="room-day" id="rv-day"></div>
+</div>
+</section>
 
 <section class="days-sec" id="days">
 <div class="wrap">
@@ -87,6 +96,7 @@
 <form class="paper" id="paper" novalidate>
 <img class="ink" src="/assets/img/wordmark-ink.svg" width="7480" height="1895" alt="NARR0W">
 <div class="written" id="written" hidden></div>
+<p class="step-sub" id="step-sub" hidden></p>
 <p class="step-no" id="step-no" aria-hidden="true"></p>
 <label class="ask" id="ask" for="line">Your name.</label>
 <input id="line" name="line" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80">
@@ -127,6 +137,15 @@
 <li><span class="d">Dec 25</span><span class="c">Luke 2</span></li>
 </ol>
 </div>
+<div class="room-day" id="room-day" hidden></div>
+<form class="note-box" id="note-box" hidden novalidate>
+<label class="note-label" for="note-input">A note for your room. Optional.</label>
+<div class="note-row">
+<input id="note-input" name="note-input" type="text" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="We’re reading at 8 PM">
+<button type="submit" id="note-save">Save</button>
+</div>
+<p class="note-status" id="note-status" role="status" aria-live="polite"></p>
+</form>
 <div class="invite-prompt" id="invite-prompt" hidden>
 <button type="button" class="ghost" id="invite-friends">Invite your friends</button>
 </div>
@@ -171,11 +190,36 @@
 </div>
 </section>
 
+<section class="how" id="how" hidden aria-labelledby="how-h">
+<div class="wrap">
+<p class="how-eyebrow">3 Days of Christmas</p>
+<h2 class="how-h" id="how-h">How it works.</h2>
+<ol class="how-steps">
+<li>
+<div class="how-txt"><span class="how-n">01</span><h3>Get <img class="brand" src="/assets/img/wordmark-sm.svg" width="7480" height="1895" alt="NARR0W"><br>on Dec&nbsp;21.</h3><p>We’ll send you the link that morning.</p><p class="how-ios"><img class="brand" src="/assets/img/wordmark-sm.svg" width="7480" height="1895" alt="NARR0W"> is for iPhone.</p></div>
+<div class="how-tile"><img src="/assets/img/apple-touch-icon.png" width="180" height="180" alt="The NARR0W app icon" loading="lazy" decoding="async"></div>
+</li>
+<li>
+<div class="how-txt"><span class="how-n">02</span><h3>Open your room.</h3><p>From the link in each morning’s email.</p></div>
+<div class="how-shot"><img src="/assets/img/how-room-host.webp" width="224" height="484" alt="A room on narr0wapp.com" loading="lazy" decoding="async"></div>
+</li>
+<li>
+<div class="how-txt"><span class="how-n">03</span><h3>Read that day’s chapter.</h3><p>Press play. The words light up.</p></div>
+<div class="how-shot"><img src="/assets/img/how-reader.webp" width="224" height="484" alt="NARR0W reading a chapter aloud" loading="lazy" decoding="async"></div>
+</li>
+<li>
+<div class="how-txt"><span class="how-n">04</span><h3>Your friends read it too.</h3><p>Same chapter, same day.</p></div>
+<div class="how-shot"><img src="/assets/img/how-room-guest.webp" width="224" height="484" alt="A room with friends in it" loading="lazy" decoding="async"></div>
+</li>
+</ol>
+</div>
+</section>
+
 <section class="next-read" id="next-read">
 <div class="wrap">
 <h2 id="next-heading">What should we read in January?</h2>
 <p class="next-copy" id="next-copy">In January, every room reads the chapter that wins.</p>
-<p class="next-sub" id="next-sub">Tap one to read it. Then pick.</p>
+<p class="next-sub" id="next-sub">Tap one to read it. You can pick after you join.</p>
 <div class="picks" id="picks"></div>
 <ul class="tally" id="tally" hidden></ul>
 </div>

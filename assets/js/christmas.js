@@ -42,6 +42,29 @@
   var reduced=false;
   try{reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 
+  // ---- What the room page says, by the Eastern clock ----------------------------------------
+  //   before : until Dec 21, 9 AM ET. No App Store button (an early download would use up the free week).
+  //   get    : Dec 21, 9 AM ET (when the download email goes out) until Dec 23. The App Store button.
+  //   reading: Dec 23 to Dec 25, 10 PM ET. "Today: Luke 1", the count line, the host's note, the button.
+  //   after  : later.
+  var APP_URL="https://apps.apple.com/us/app/narr0w/id6761238293";
+  var DAY_T={get:Date.parse("2026-12-21T09:00:00-05:00"), read:Date.parse("2026-12-23T00:00:00-05:00"), end:Date.parse("2026-12-25T22:00:00-05:00")};
+  var DAY_CH={"2026-12-23":"Luke 1","2026-12-24":"Matthew 1","2026-12-25":"Luke 2"};
+  var COUNT_SHOW_AT=50;
+  var WALL_MIN_ROOMS=5;
+  function nowMs(){ var t=Number(window.__XMAS_NOW); return t>0 ? t : Date.now(); }
+  function dayStage(ms){ return ms>=DAY_T.end ? "after" : ms>=DAY_T.read ? "reading" : ms>=DAY_T.get ? "get" : "before"; }
+  function etDate(ms){
+    try{ return new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms)); }
+    catch(e){ return new Date(ms-5*3600000).toISOString().slice(0,10); }
+  }
+  function chapterToday(ms){ return DAY_CH[etDate(ms)]||""; }
+  function todayCountLine(people, rooms, chapter){
+    if(!(people>=COUNT_SHOW_AT)) return "Rooms all over are reading today.";
+    return people+" people in "+(rooms===1?"1 room":rooms+" rooms")+" signed up to read "+chapter+" today.";
+  }
+  var lastCount={};
+
   function rpcSend(name, body){
     return fetch(URL+"/rest/v1/rpc/"+name,{method:"POST",headers:headers,body:JSON.stringify(body||{})}).then(function(res){
       return res.json().then(function(data){
@@ -142,6 +165,8 @@
 
   function setCount(data){
     data=data||{};
+    lastCount=data;
+    renderDays();
     var rooms=Number(data.rooms)||0;
     var text=formatCount(data);
     var a=document.getElementById("count");
@@ -236,6 +261,21 @@
   var circleCount=document.getElementById("circle-count");
   var notYou=document.getElementById("not-you");
   var storyBtn=document.getElementById("story-btn");
+  var roomDay=document.getElementById("room-day");
+  var roomView=document.getElementById("room-view");
+  var rvRoom=document.getElementById("rv-room");
+  var rvMembers=document.getElementById("rv-members");
+  var rvCount=document.getElementById("rv-count");
+  var rvDay=document.getElementById("rv-day");
+  var howSec=document.getElementById("how");
+  var noteBox=document.getElementById("note-box");
+  var noteInput=document.getElementById("note-input");
+  var noteSave=document.getElementById("note-save");
+  var noteStatus=document.getElementById("note-status");
+  var stepSub=document.getElementById("step-sub");
+  var iphoneLine=document.getElementById("iphone-line");
+  var roomNoteText="";   // the host's note for the room on screen
+  var viewRoom=null;     // a room shown read-only from a ?r= link
   var lastPick=null;
   var readerChapter="";
   var lockedPick="";
@@ -260,7 +300,7 @@
   var saveTimer=0;
 
   var hostSteps=[
-    {key:"name", ask:"Your name.", type:"text", auto:"name", max:80},
+    {key:"name", ask:"Your name.", type:"text", auto:"name", max:80, sub:"Start a room, invite up to 4 friends. We email you the details."},
     {key:"city", ask:"Where you are.", type:"text", auto:"address-level2", max:80},
     {key:"email", ask:"Your email.", type:"email", auto:"email", max:254, inputmode:"email", note:PRIVACY, wall:ENABLE_VOTE_WALL}
   ];
@@ -581,6 +621,8 @@
     }catch(e){ return ""; }
   }
   arrivalCode=arrivalParams();
+  // Any ?r= at all, even one cut off when it was pasted.
+  var arrivalRaw=(function(){ try{ return new URLSearchParams(window.location.search).has("r"); }catch(e){ return false; } })();
 
   // Hero for someone who came from a friend's room link.
   function renderJoinHero(room){
@@ -691,7 +733,7 @@
     var ch=document.getElementById("confirm-vote-heading");
     if(ch) ch.textContent=id ? "You picked "+label.replace(/ /g,"\u00A0")+"." : "One more thing: what should we read in January?";
     if(ENABLE_VOTE_WALL && nextHeading) nextHeading.textContent=id ? "You picked "+label.replace(/ /g,"\u00A0")+"." : "What should we read in January?";
-    if(nextSub) nextSub.textContent=id ? "Your pick is locked." : "Tap one to read it. Then pick.";
+    if(nextSub) nextSub.textContent=id ? "Your pick is locked." : (canVote() ? "Tap one to read it. Then pick." : "Tap one to read it. You can pick after you join.");
     if(readerVote){
       if(id) hide(readerVote);
       else if(canVote() && reader && !reader.hidden) show(readerVote);
@@ -865,13 +907,16 @@
       tally.innerHTML="";
     }
 
+    // The wall waits until there are a few real rooms. Rows that look like tests are never shown.
     var wall=Array.isArray(data.wall)?data.wall:[];
+    if(!((Number(data.rooms)||0)>=WALL_MIN_ROOMS)) wall=[];
     wallList.innerHTML="";
     var shown=0;
     wall.forEach(function(row){
       var first=firstNameOf(row && (row.first_name||row.name));
       var city=cleanText(row && row.city, CITY_MAX);
       if(!first || !hasWord(first)) return;
+      if(/\btest/i.test(first+" "+(city||""))) return;
       var li=document.createElement("li");
       var line=first+"\u2019s room";
       if(city && hasWord(city)) line+=", "+city;
@@ -957,6 +1002,7 @@
       input.setAttribute("aria-label", s.ask);
     }
     if(s.note){note.innerHTML=s.note; note.hidden=false} else {note.innerHTML=""; note.hidden=true}
+    if(stepSub){ stepSub.textContent=s.sub||""; stepSub.hidden=!s.sub; }
     if(ageNote){
       if(s.key==="email" && (mode==="host" || mode==="join")){
         ageNote.textContent=mode==="join" ? "You must be 13 or older to join." : "You must be 13 or older to host.";
@@ -1020,6 +1066,8 @@
     if(CODE_RE.test(room.code||"")) roomCode=room.code;
     roomHost=firstNameOf(room.host)||roomHost;
     roomFull=(Number(room.count)||0)>=(Number(room.capacity)||ROOM_CAP);
+    roomNoteText=typeof room.note==="string" ? room.note : "";
+    renderDays();
   }
 
   function rememberMe(role){
@@ -1145,6 +1193,7 @@
       var wasFull=roomFull;
       useRoom(room);
       renderCircle(room);
+      renderNoteBox();
       if(wasFull!==roomFull) showShareCard(firstNameOf(answers.name)||roomHost, answers.city);
     });
   }
@@ -1180,8 +1229,122 @@
       show(confirmVote);
     }
     if(silent){thanks.textContent="You're in."; detail.textContent=""; hide(detail); hide(invitePrompt); hide(inviteBlock); hide(nameAsk); hide(confirmVote); hide(circle)}
+    if(roomView) hide(roomView);
+    renderDays();
+    renderNoteBox();
+    if(howSec) show(howSec);
     if(!remembered) thanks.focus();
   }
+
+  // ---- The day block: what to do now, by date ------------------------------------------------
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function fillDay(box, hostFirst, note){
+    if(!box) return;
+    var ms=nowMs(), st=dayStage(ms), ch=chapterToday(ms);
+    box.innerHTML="";
+    box.setAttribute("data-stage", st);
+    if(st==="before"){
+      box.appendChild(el("p","rd-main","Get NARR0W on Dec\u00A021."));
+      box.appendChild(el("p","rd-sub","We\u2019ll send you the link that morning. NARR0W is for iPhone."));
+    } else if(st==="get"){
+      box.appendChild(el("p","rd-main","Get NARR0W today."));
+      box.appendChild(el("p","rd-sub","NARR0W is for iPhone. Your free week covers all three days."));
+    } else if(st==="reading" && ch){
+      box.appendChild(el("p","rd-eyebrow","Today"));
+      box.appendChild(el("p","rd-main","Today: "+ch+"."));
+      box.appendChild(el("p","rd-sub","Open NARR0W and read it any time today."));
+      box.appendChild(el("p","rd-count",todayCountLine(Number(lastCount.people)||0, Number(lastCount.rooms)||0, ch)));
+    } else {
+      box.appendChild(el("p","rd-main","Merry Christmas."));
+      box.appendChild(el("p","rd-sub","Thank you for reading with us."));
+    }
+    if(note && st!=="after"){
+      box.appendChild(el("p","rd-note",(hostFirst?hostFirst+"\u2019s note: ":"Note: ")+"\u201C"+note+"\u201D"));
+    }
+    if(st==="get" || st==="reading"){
+      var a=el("a","rd-app","Get NARR0W");
+      a.href=APP_URL; a.rel="noopener";
+      box.appendChild(a);
+    }
+    box.hidden=false;
+  }
+  // The hero follows the date too, so nothing on it goes stale after Dec 21.
+  var whenEl=document.getElementById("when");
+  function renderHeroDay(){
+    var ms=nowMs(), st=dayStage(ms), ch=chapterToday(ms);
+    if(iphoneLine) iphoneLine.textContent=st==="before" ? "NARR0W is an iPhone app. We\u2019ll email you on Dec\u00A021." : "NARR0W is an iPhone app.";
+    if(st==="reading" || st==="after"){ if(startRemind) hide(startRemind); }
+    if(whenEl && st==="reading" && ch) whenEl.textContent="Today: "+ch+". Read any time today.";
+  }
+  function renderDays(){
+    renderHeroDay();
+    if(roomDay){
+      if(done && !done.hidden && (mode==="host" || mode==="join" || mode==="remind")) fillDay(roomDay, disp(roomHost), roomCode ? roomNoteText : "");
+      else hide(roomDay);
+    }
+    if(viewRoom && rvDay) fillDay(rvDay, disp(firstNameOf(viewRoom.host)), typeof viewRoom.note==="string" ? viewRoom.note : "");
+    if(noteBox && !noteBox.hidden && nowMs()>=DAY_T.end) hide(noteBox);
+  }
+  setInterval(renderDays, 60000);
+
+  // A room seen from its link, read-only: who is in it and what today is. Works in any browser.
+  function renderRoomView(room){
+    if(!roomView || !room) return;
+    viewRoom=room;
+    var members=Array.isArray(room.members)?room.members:[];
+    var cap=Number(room.capacity)||ROOM_CAP;
+    var count=Math.min(cap, Number(room.count)||members.length||1);
+    var host=disp(firstNameOf(room.host)||firstNameOf(members[0])||"");
+    rvRoom.textContent=(room.room_n?"Room No. "+room.room_n+" \u00B7 ":"")+(host?host+"\u2019s room":"");
+    rvMembers.innerHTML="";
+    members.slice(0,cap).forEach(function(m, i){
+      var n=disp(firstNameOf(m));
+      if(!n) return;
+      rvMembers.appendChild(el("li", i===0?"is-host":"", n+(i===0?" (host)":"")));
+    });
+    rvCount.textContent=count+" of "+cap+" in the room";
+    fillDay(rvDay, host, typeof room.note==="string" ? room.note : "");
+    show(roomView);
+    if(howSec) show(howSec);
+  }
+
+  function badRoomLink(){
+    if(roomNote){
+      roomNote.textContent="That room link isn\u2019t working. You can host your own room.";
+      show(roomNote);
+    }
+    if(startHost){ startHost.className="primary"; startHost.textContent="Host your own room"; }
+    hide(startJoin);
+  }
+
+  // ---- The host's note: "We're reading at 8 PM." ----------------------------------------------
+  function renderNoteBox(){
+    if(!noteBox) return;
+    var ok=mode==="host" && roomsLive && CODE_RE.test(roomCode) && !!answers.email && nowMs()<DAY_T.end;
+    noteBox.hidden=!ok;
+    if(ok && noteInput && document.activeElement!==noteInput) noteInput.value=roomNoteText||"";
+  }
+  function saveNote(e){
+    if(e) e.preventDefault();
+    if(!noteInput || !noteSave || noteSave.disabled) return;
+    var v=cleanText(noteInput.value, 60);
+    if(/https?:|www\.|@/i.test(v)){ noteStatus.textContent="Just a short note, no links."; return; }
+    noteSave.disabled=true;
+    noteStatus.textContent="";
+    rpcSend("set_christmas_room_note",{p_code:roomCode, p_email:answers.email, p_note:v}).then(function(r){
+      if(r && r.ok){
+        roomNoteText=r.note||"";
+        noteInput.value=roomNoteText;
+        noteStatus.textContent=roomNoteText ? "Saved. Your room will see it." : "Note removed.";
+        renderDays();
+      } else {
+        noteStatus.textContent=r && r.status==="invalid" ? "Just a short note, no links." : "That didn\u2019t save. Try again in a minute.";
+      }
+    }).catch(function(){
+      noteStatus.textContent="That didn\u2019t save. Try again in a minute.";
+    }).then(function(){ noteSave.disabled=false; });
+  }
+  if(noteBox) noteBox.addEventListener("submit", saveNote);
 
   // Quiet fallback only: used when the share sheet isn't available. Returns a promise for "copied".
   function copyText(text){
@@ -1387,7 +1550,13 @@
       return;
     }
     if(arrivalCode){
-      loadRoom(arrivalCode).then(function(room){ if(room && !readMe()) renderJoinHero(room); });
+      loadRoom(arrivalCode).then(function(room){
+        if(readMe()) return;
+        if(room){ renderJoinHero(room); renderRoomView(room); }
+        else badRoomLink();
+      });
+    } else if(arrivalRaw){
+      badRoomLink();
     }
   });
   if(notYou) notYou.addEventListener("click", function(){
