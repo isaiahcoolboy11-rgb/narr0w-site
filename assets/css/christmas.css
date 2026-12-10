@@ -567,7 +567,7 @@ body.is-sheet{overflow:hidden}
 .christmas .done.has-card .card-hint{order:7;align-items:center;justify-content:center;width:44px;margin:1.5rem auto 0;padding:0;min-height:44px;font-size:0;letter-spacing:0}
 .christmas .done.has-card .card-hint span{display:block;width:.85rem;height:.85rem;margin:-.3rem 0 0;border-right:1.5px solid rgba(217,190,134,.8);border-bottom:1.5px solid rgba(217,190,134,.8);transform:rotate(45deg);animation:hint-bob 2.6s ease-in-out infinite}
 @keyframes hint-bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(3px,3px)}}
-.christmas .done.has-card .circle-plan{order:8;margin:0;padding-top:clamp(3rem, calc(100svh - var(--bar) - 30rem), 24rem)}
+.christmas .done.has-card .circle-plan{order:8;margin:0;padding-top:clamp(3rem, calc(100svh - var(--bar) - 30rem + 2.5rem), 26rem)}
 .christmas .done.has-card .room-day{order:9;margin-top:3.2rem}
 .christmas .done.has-card .note-box{order:10;margin-top:3.2rem}
 .christmas .done.has-card .solo-box{order:11;margin-top:2.8rem}
@@ -583,3 +583,13 @@ body.is-sheet{overflow:hidden}
   .christmas .done.has-card .card-frame{animation:none}
   .christmas .done.has-card .card-hint span{animation:none}
 }
+/* The heading gets focus after sign-up for screen readers; now that it sits below the card, its focus ring peeked in at the bottom edge. */
+.christmas .done.has-card .thanks:focus{outline:none}
+@media (max-width:799px){
+  .christmas .done.has-card{--g2:1rem}
+  .christmas .done.has-card > .wrap{padding-inline:1rem}
+}
+.christmas .done.has-card .note-box,
+.christmas .done.has-card .solo-box{text-align:center}
+.christmas .done.has-card .note-row{text-align:left}
+.christmas .done.has-card .solo-opt{justify-content:center}
