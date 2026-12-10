@@ -1,14 +1,14 @@
 /* Variant A: a small gold Bethlehem star beside the NARR0W wordmark. */
 /* Shared placement.
-   The ornament is position:fixed in the top bar row, just right of the NARR0W wordmark, so it stays
+   The ornament sits in the top bar row (absolute, so it scrolls away with the wordmark), just right of the NARR0W wordmark, so it stays
    in the same spot on the landing, the signup letter, the room, and the how-it-works tutorial below the room. */
-.xorn{position:fixed;z-index:4;pointer-events:none;
-  left:calc(var(--gutter) + 6.5rem + .7rem);
+.xorn{position:absolute;z-index:4;pointer-events:none;
+  left:calc(max(0px, (100% - 90rem) / 2) + var(--gutter) + 6.5rem + .7rem);
   top:calc(env(safe-area-inset-top) + .6rem + .9rem + .8rem);
   width:20px;height:20px;transform:translateY(-50%)}
 .xorn svg{display:block;width:100%;height:100%;overflow:visible}
 @media (min-width:900px){
-  .xorn{left:calc(var(--gutter) + 8.5rem + .9rem);
+  .xorn{left:calc(max(0px, (100% - 90rem) / 2) + var(--gutter) + 8.5rem + .9rem);
     top:calc(env(safe-area-inset-top) + .6rem + .9rem + 1.07rem);
     width:24px;height:24px}
 }
