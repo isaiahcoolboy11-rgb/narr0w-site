@@ -627,16 +627,6 @@ body.is-sheet{overflow:hidden}
 .share-opts-note:not(:empty){margin-top:.9rem}
 .share-opts .sheet-close{margin-top:.3rem}
 
-/* ---- Dec 10: the "Share to your story" row becomes two quiet buttons side by side: Instagram Story and TikTok.
-   Same glyph, same share flow for both. Monochrome cream glyphs, unaltered shapes. ---- */
-.share-apps{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid rgba(217,190,134,.16)}
-.share-app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;min-height:92px;padding:1.1rem .5rem 1rem;
-  background:none;border:0;border-radius:0;font-family:var(--sans);font-size:.9rem;font-weight:450;letter-spacing:.005em;color:var(--cream);cursor:pointer;transition:color .15s}
-.share-app+.share-app{border-left:1px solid rgba(217,190,134,.16)}
-.share-app-icon{display:block;width:26px;height:26px;fill:currentColor}
-.share-app:active{color:var(--gold)}
-.share-app:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-
 /* ---- Dec 10: clearer scroll-down cue under Share on the room screen. A short label and a thin chevron that eases
    down 6px and back on a 1.6s loop. It fades out once the user scrolls on toward the three days. ---- */
 .christmas .done.has-card .card-hint{flex-direction:column;gap:.55rem;width:auto;min-width:44px;padding:.4rem .8rem;
@@ -655,3 +645,15 @@ body.is-sheet{overflow:hidden}
   .christmas .done.has-card .card-hint .card-hint-bob{animation:none}
   .christmas .done.has-card .card-hint{transition:none}
 }
+
+/* ---- Dec 10 (later): Instagram Story and TikTok move out of the share sheet to sit right under the main Share button
+   on the room screen, as two small unlabeled circles styled like the open INVITE seats. The sheet keeps Send to a friend
+   and Save image. ---- */
+.christmas .story-apps{display:flex;justify-content:center;align-items:center;gap:1.4rem}
+.christmas .story-app{display:flex;align-items:center;justify-content:center;flex:none;width:3rem;height:3rem;padding:0;border-radius:50%;
+  -webkit-appearance:none;appearance:none;cursor:pointer;color:rgba(239,228,207,.88);border:1px solid rgba(217,190,134,.4);background:rgba(15,12,9,.7);
+  transition:border-color .2s,color .2s,transform .15s}
+.christmas .story-app svg{display:block;width:22px;height:22px;fill:currentColor}
+.christmas .story-app:active{transform:scale(.96);border-color:var(--gold);color:var(--gold)}
+.christmas .story-app:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.christmas .done.has-card .story-apps{order:6;margin-top:1.3rem}

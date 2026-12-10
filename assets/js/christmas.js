@@ -1691,8 +1691,8 @@
   var shareOptsBack=document.getElementById("share-opts-back");
   var shareOptsClose=document.getElementById("share-opts-close");
   var shareOptSend=document.getElementById("share-opt-send");
-  var shareOptIg=document.getElementById("share-opt-ig");
-  var shareOptTt=document.getElementById("share-opt-tt");
+  var storyAppIg=document.getElementById("story-app-ig");
+  var storyAppTt=document.getElementById("story-app-tt");
   var shareOptSave=document.getElementById("share-opt-save");
   var shareOptsNote=document.getElementById("share-opts-note");
   var shareOptsFocus=null;
@@ -1746,10 +1746,10 @@
     }
     saveStoryImage();
   }
+  if(storyAppIg) storyAppIg.addEventListener("click", shareStoryToApp);
+  if(storyAppTt) storyAppTt.addEventListener("click", shareStoryToApp);
   if(shareOpts){
     if(shareOptSend) shareOptSend.addEventListener("click", function(){ closeShareOpts(true); openSheet(); });
-    if(shareOptIg) shareOptIg.addEventListener("click", shareStoryToApp);
-    if(shareOptTt) shareOptTt.addEventListener("click", shareStoryToApp);
     if(shareOptSave) shareOptSave.addEventListener("click", saveStoryImage);
     if(shareOptsClose) shareOptsClose.addEventListener("click", function(){ closeShareOpts(); });
     if(shareOptsBack) shareOptsBack.addEventListener("click", function(){ closeShareOpts(); });
