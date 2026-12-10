@@ -1245,7 +1245,7 @@
     renderNoteBox();
     renderSoloBox();
     if(howSec) show(howSec);
-    if(!remembered) thanks.focus();
+    if(!remembered){ try{thanks.focus({preventScroll:true})}catch(e){thanks.focus()} }
   }
 
   // ---- The day block: what to do now, by date ------------------------------------------------
@@ -1526,18 +1526,26 @@
     shareImage(function(){return storyFile}, function(){return storyUrl}, storyPromise, STORY_FILE, storyBtn, "Share to your story");
   }
 
-  // A small "Your card" hint when the card is below the first screen.
+  // A small down arrow after the circle. It scrolls to the three days and what follows.
+  var circlePlan=document.querySelector("#circle .circle-plan");
+  function scrollToRest(){
+    if(!circlePlan || circlePlan.closest("[hidden]")) return;
+    var li=circlePlan.querySelector("li")||circlePlan, r=li.getBoundingClientRect();
+    // Put the three days about a third of the way down the screen, clear of any browser bars.
+    var y=window.scrollY + r.top - Math.round(window.innerHeight*0.3);
+    try{ window.scrollTo({top:y, behavior:reduced?"auto":"smooth"}); }catch(e){ window.scrollTo(0,y); }
+  }
   function updateHint(){
     if(!cardHint || !cardFrame) return;
     var visible=inviteBlock && !inviteBlock.hidden && done && !done.hidden;
     if(!visible){ cardHint.hidden=true; return; }
-    var r=cardFrame.getBoundingClientRect();
-    cardHint.hidden=!(r.top>window.innerHeight-90);
+    cardHint.hidden=false;
   }
   window.addEventListener("scroll", updateHint, {passive:true});
   window.addEventListener("resize", updateHint);
   if(cardHint) cardHint.addEventListener("click", function(){
-    cardFrame.scrollIntoView({behavior:reduced?"auto":"smooth", block:"start"});
+    if(circlePlan && !circlePlan.closest("[hidden]")) scrollToRest();
+    else cardFrame.scrollIntoView({behavior:reduced?"auto":"smooth", block:"start"});
   });
 
   // Hosts can have their card link emailed again. It goes only to the address on file.

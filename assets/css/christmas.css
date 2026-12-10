@@ -546,3 +546,40 @@ body.is-sheet{overflow:hidden}
 .christmas .solo-opt input{flex:none;width:1.05rem;height:1.05rem;margin:0;accent-color:#d9be86}
 .christmas .solo-opt input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .christmas .solo-status{min-height:1.1em;margin:.1rem 0 0;font-family:var(--sans);font-size:.74rem;color:rgba(239,228,207,.5)}
+
+/* ---- Dec 9: room screen, reordered. One idea per screen: the card, then your circle, then the rest. ---- */
+.christmas .done.has-card{--bar:4.05rem; --g2:clamp(1.75rem,6vw,6rem);
+  --card-w:min(24rem, calc(100vw - 2 * var(--g2))); --card-h:calc(var(--card-w) * 1.25);
+  --pad:clamp(.75rem, calc((100svh - var(--bar) - .9rem - var(--card-h)) / 2), 16rem)}
+.christmas .done.has-card > .wrap{display:flex;flex-direction:column;align-items:center}
+.christmas .done.has-card .circle:not([hidden]),
+.christmas .done.has-card .invite-block:not([hidden]),
+.christmas .done.has-card .invite-acts{display:contents}
+.christmas .done.has-card > .wrap > *,.christmas .done.has-card .card-frame,.christmas .done.has-card #share-btn,.christmas .done.has-card #story-btn{width:100%;max-width:24rem}
+.christmas .done.has-card .card-frame{order:1;margin-top:calc(.5rem + var(--pad));margin-bottom:var(--pad);animation:card-in .6s ease-out both}
+@keyframes card-in{from{opacity:0}to{opacity:1}}
+.christmas .done.has-card .thanks{order:2;margin:0 0 1.4rem;text-align:center}
+.christmas .done.has-card .detail{order:3;text-align:center}
+.christmas .done.has-card .circle-room{order:4}
+.christmas .done.has-card .ring{order:5}
+.christmas .done.has-card #share-btn{order:6;margin-top:2.2rem}
+.christmas .done.has-card .card-hint:not([hidden]){display:flex}
+.christmas .done.has-card .card-hint{order:7;align-items:center;justify-content:center;width:44px;margin:1.5rem auto 0;padding:0;min-height:44px;font-size:0;letter-spacing:0}
+.christmas .done.has-card .card-hint span{display:block;width:.85rem;height:.85rem;margin:-.3rem 0 0;border-right:1.5px solid rgba(217,190,134,.8);border-bottom:1.5px solid rgba(217,190,134,.8);transform:rotate(45deg);animation:hint-bob 2.6s ease-in-out infinite}
+@keyframes hint-bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(3px,3px)}}
+.christmas .done.has-card .circle-plan{order:8;margin:0;padding-top:clamp(3rem, calc(100svh - var(--bar) - 30rem), 24rem)}
+.christmas .done.has-card .room-day{order:9;margin-top:3.2rem}
+.christmas .done.has-card .note-box{order:10;margin-top:3.2rem}
+.christmas .done.has-card .solo-box{order:11;margin-top:2.8rem}
+.christmas .done.has-card #story-btn{order:12;margin-top:3.2rem}
+.christmas .done.has-card .card-mail{order:13;margin-top:1.4rem}
+.christmas .done.has-card .invite-prompt,
+.christmas .done.has-card .name-ask,
+.christmas .done.has-card .confirm-vote,
+.christmas .done.has-card .done-count,
+.christmas .done.has-card .not-you{order:14}
+.christmas .done.has-card .not-you{text-align:center}
+@media (prefers-reduced-motion:reduce){
+  .christmas .done.has-card .card-frame{animation:none}
+  .christmas .done.has-card .card-hint span{animation:none}
+}
