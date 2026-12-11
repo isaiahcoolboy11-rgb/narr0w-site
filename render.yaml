@@ -9,6 +9,10 @@ services:
       - type: rewrite
         source: /n/*
         destination: /n/index.html
+      # Circle invite links: /join/CODE shows the code with a copy button.
+      - type: rewrite
+        source: /join/*
+        destination: /join/index.html
       # Short card links. If this rewrite isn't applied, 404.html sends /c/CODE to /christmas/card/#c=CODE.
       - type: rewrite
         source: /c/*

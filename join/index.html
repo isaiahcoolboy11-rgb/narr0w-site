@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Join a circle · NARR0W</title>
+  <style>
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: #0d0b08; color: #f5edd6; font-family: Georgia, serif; }
+    main { max-width: 420px; margin: 0 auto; padding: 36px 24px 56px; }
+    .mark { color: #c9922a; letter-spacing: 0.4em; font-size: 12px; margin: 0 0 40px; }
+    h1 { font-weight: 400; font-style: italic; font-size: 32px; line-height: 1.2; margin: 0 0 28px; }
+    .code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 34px; letter-spacing: 0.12em; color: #f5edd6; margin: 0 0 20px; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+    button { width: 100%; min-height: 52px; border: 0; border-radius: 999px; background: #c9922a; color: #1a140c; font-family: inherit; font-size: 16px; }
+    .steps { color: #a89880; font-size: 17px; line-height: 1.5; margin: 28px 0 0; }
+    .store { display: block; margin-top: 28px; color: #c9922a; font-size: 16px; }
+    .none { color: #a89880; font-size: 17px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="mark">NARR0W</p>
+    <div id="has" hidden>
+      <h1>A friend invited you to read together.</h1>
+      <p class="code" id="code"></p>
+      <button id="copy" type="button">Copy code</button>
+      <p class="steps">Open NARR0W, tap Your Circle, Join with code, paste this.</p>
+      <a class="store" href="https://apps.apple.com/app/id6761238293">Get NARR0W on the App Store</a>
+    </div>
+    <div id="none" hidden>
+      <h1>This invite has no code.</h1>
+      <p class="none">Ask your friend to send it again from Your Circle in NARR0W.</p>
+      <a class="store" href="https://apps.apple.com/app/id6761238293">Get NARR0W on the App Store</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var fromPath = (location.pathname.match(/\/join\/([A-Za-z0-9]+)/) || [])[1];
+      var raw = (fromPath || params.get('code') || '').toUpperCase();
+      var code = /^[A-Z0-9]{6,12}$/.test(raw) ? raw : '';
+      document.getElementById(code ? 'has' : 'none').hidden = false;
+      if (!code) return;
+      document.getElementById('code').textContent = code;
+      var btn = document.getElementById('copy');
+      btn.addEventListener('click', function () {
+        function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy code'; }, 2000); }
+        function fallback() {
+          var r = document.createRange(); r.selectNodeContents(document.getElementById('code'));
+          var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+          try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Press and hold the code to copy'; }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, fallback);
+        else fallback();
+      });
+    })();
+  </script>
+</body>
+</html>
