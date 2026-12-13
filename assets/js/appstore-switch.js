@@ -4,7 +4,7 @@
            App Store badge look, the "App Store" footer links, and the Circle Night (/n/) fallback.
    The Smart App Banner meta on /n/ is commented out in n/index.html; uncomment it there too when flipping back. */
 (function () {
-  var APPSTORE_LINKS_LIVE = false;
+  var APPSTORE_LINKS_LIVE = true;   // Dec 13, 2026: live app is 1.0.6, App Store links are back on
   if (!APPSTORE_LINKS_LIVE) return;
   document.documentElement.classList.add("appstore-live");
   var els = document.querySelectorAll("[data-appstore-href], [data-appstore-fallback]");
