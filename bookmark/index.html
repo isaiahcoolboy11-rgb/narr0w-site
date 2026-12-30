@@ -5,13 +5,17 @@
 <script>
 (function(){
   var root=document.documentElement;
-  root.className+=" js hold";
+  root.className+=" js";
+  var skipIntro=false;
   try{
     if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){
       root.className+=" reduce";
-      root.className=root.className.replace(/\bhold\b/,"");
+      skipIntro=true;
     }
+    if(localStorage.getItem("narr0w-cream-visit")) skipIntro=true;
   }catch(e){}
+  if(skipIntro) root.className+=" seen";
+  else root.className+=" hold";
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -43,7 +47,11 @@
   --pad-b:max(16px,env(safe-area-inset-bottom));
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--cream);color:var(--ink)}
+html,body{margin:0;background:#120e0b;color:var(--ink)}
+.glow{position:fixed;inset:0;z-index:0;overflow:hidden;background:#120e0b;pointer-events:none}
+.glow img{width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.14);filter:blur(24px);display:block}
+.glow:after{content:"";position:absolute;inset:0;background:rgba(12,9,7,.62)}
+main{position:relative;z-index:1}
 html.hold,html.hold body{overflow:hidden;height:100%}
 body{font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"zero" 1}
 img,video{max-width:100%}
@@ -52,7 +60,7 @@ img,video{max-width:100%}
   background:var(--cream);
   display:flex;align-items:center;justify-content:center;
   cursor:pointer;
-  transition:transform .7s cubic-bezier(.22,.8,.2,1);
+  transition:transform 1.8s cubic-bezier(.2,.8,.2,1), opacity 1.8s cubic-bezier(.2,.8,.2,1);
 }
 .opening img{
   height:100%;
@@ -62,8 +70,22 @@ img,video{max-width:100%}
   display:block;
   pointer-events:none;
 }
-.opening.gone{transform:translateY(-104%)}
-html.reduce .opening,html:not(.js) .opening{display:none}
+.opening.gone{transform:translateY(-16%);opacity:0}
+.verse-fly{
+  position:fixed;z-index:22;
+  overflow:hidden;
+  pointer-events:none;
+  transform-origin:center center;
+  transition:transform 1.8s cubic-bezier(.2,.8,.2,1), opacity .55s cubic-bezier(.2,.8,.2,1);
+  will-change:transform, opacity;
+}
+.verse-fly img{
+  position:absolute;
+  max-width:none;
+  display:block;
+}
+.verse-fly.land{opacity:0}
+html.reduce .opening,html.seen .opening,html:not(.js) .opening,html.reduce .verse-fly,html.seen .verse-fly{display:none}
 .hero{
   height:100svh;
   height:100dvh;
@@ -120,8 +142,8 @@ html.reduce .opening,html:not(.js) .opening{display:none}
   gap:10px;
   padding:8px 16px 8px 10px;
   border-radius:14px;
-  background:var(--ink);
-  color:var(--cream);
+  background:var(--cream);
+  color:var(--ink);
   text-decoration:none;
   font-size:16px;
   font-weight:600;
@@ -144,15 +166,19 @@ html.reduce .opening,html:not(.js) .opening{display:none}
   font-size:22px;
   line-height:1.2;
   letter-spacing:-.01em;
+  color:var(--cream);
   font-variant-numeric:lining-nums tabular-nums;
   font-feature-settings:"lnum" 1;
 }
 .claim{
   padding:28px var(--pad-x) 40px;
-  max-width:440px;
-  margin:0 auto;
-  border-top:1px solid var(--line);
+  max-width:none;
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  border-top:1px solid #565044;
 }
+.claim h1,.claim .subline,.claim form,.claim .privacy,.claim .holder,.claim .quiet{max-width:440px;margin-left:auto;margin-right:auto}
 .claim h1{
   margin:0 0 6px;
   font-family:var(--serif);
@@ -220,8 +246,14 @@ input[type=email],input[type=tel]{
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true">
+  <img src="/assets/img/bookmark/app-screen.jpg" width="1500" height="3252" alt="">
+</div>
 <div class="opening" id="opening" role="button" tabindex="0" aria-label="Show the NARR0W app">
-  <img src="/assets/img/bookmark/cream-front-3x.png" width="1890" height="5490" alt="Cream NARR0W bookmark. Matthew 7:14, King James Version.">
+  <img id="paper" src="/assets/img/bookmark/cream-front-3x.png" width="1890" height="5490" alt="Cream NARR0W bookmark. Matthew 7:14, King James Version.">
+</div>
+<div class="verse-fly" id="verse-fly" hidden aria-hidden="true">
+  <img src="/assets/img/bookmark/cream-front-3x.png" width="1890" height="5490" alt="">
 </div>
 <main>
   <section class="hero">
@@ -282,35 +314,130 @@ input[type=email],input[type=tel]{
     if(play&&play.catch) play.catch(function(){});
   }
 
+  var NOLOG=/(?:^|[?&])nolog=1(?:&|$)/.test(location.search);
+  var LOG_URL="https://yqjjyzrpgegadykbhfnz.supabase.co/rest/v1/rpc/log_bookmark_event";
+  var ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxamp5enJwZ2VnYWR5a2JoZm56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMjk3MzcsImV4cCI6MjA4ODkwNTczN30.dNIWi4UVudTXLKhWwBkz95xNSQwQHETN9HLDiuYwzV4";
+  function logEvent(name){
+    if(NOLOG) return;
+    try{
+      fetch(LOG_URL,{
+        method:"POST",
+        headers:{
+          "apikey":ANON,
+          "Authorization":"Bearer "+ANON,
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify({p_event:name,p_color:"cream"}),
+        keepalive:true
+      }).catch(function(){});
+    }catch(e){}
+  }
+  logEvent("page_view");
+
+  function markVisit(){
+    try{ localStorage.setItem("narr0w-cream-visit","1"); }catch(e){}
+  }
+
   var opening=document.getElementById("opening");
+  var paper=document.getElementById("paper");
+  var fly=document.getElementById("verse-fly");
+  var flyImg=fly&&fly.querySelector("img");
   var reduce=document.documentElement.className.indexOf("reduce")!==-1;
+  var seen=document.documentElement.className.indexOf("seen")!==-1;
+  var playing=false;
   function hideOpening(){
-    if(!opening) return;
-    opening.hidden=true;
-    opening.setAttribute("aria-hidden","true");
-    document.documentElement.className=document.documentElement.className.replace(/\bhold\b/,"");
+    if(opening){
+      opening.hidden=true;
+      opening.setAttribute("aria-hidden","true");
+    }
+    if(fly) fly.hidden=true;
+    document.documentElement.className=document.documentElement.className.replace(/\bhold\b/g,"");
+    markVisit();
   }
-  function slideUp(){
-    if(!opening||opening.hidden) return;
+  function verseRectFromPaper(){
+    var r=paper.getBoundingClientRect();
+    return {
+      x:r.left+r.width*(250/1890),
+      y:r.top+r.height*(3720/5490),
+      w:r.width*(1400/1890),
+      h:r.height*((5060-3720)/5490),
+      paper:r
+    };
+  }
+  function verseRectInPhone(){
+    var screen=document.querySelector(".screen").getBoundingClientRect();
+    return {
+      x:screen.left+screen.width*(101/1500),
+      y:screen.top+screen.height*(1010/3252),
+      w:screen.width*(1297/1500),
+      h:screen.height*(361/3252)
+    };
+  }
+  function playIntro(){
+    if(!opening||opening.hidden||playing) return;
+    playing=true;
+    var start=verseRectFromPaper();
+    fly.hidden=false;
+    fly.className="verse-fly";
+    fly.style.width=start.w+"px";
+    fly.style.height=start.h+"px";
+    fly.style.left=start.x+"px";
+    fly.style.top=start.y+"px";
+    fly.style.transform="none";
+    fly.style.opacity="1";
+    flyImg.style.width=start.paper.width+"px";
+    flyImg.style.height=start.paper.height+"px";
+    flyImg.style.left=(start.paper.left-start.x)+"px";
+    flyImg.style.top=(start.paper.top-start.y)+"px";
+    var dest=verseRectInPhone();
+    var dx=(dest.x+dest.w/2)-(start.x+start.w/2);
+    var dy=(dest.y+dest.h/2)-(start.y+start.h/2);
+    var sx=dest.w/start.w;
+    var sy=dest.h/start.h;
     opening.className="opening gone";
-    setTimeout(hideOpening,800);
+    requestAnimationFrame(function(){
+      fly.style.transform="translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")";
+    });
+    setTimeout(function(){ fly.className="verse-fly land"; }, 1180);
+    setTimeout(hideOpening, 1850);
   }
-  if(!opening||reduce){
+  if(!opening||reduce||seen){
     hideOpening();
   }else{
-    document.documentElement.className+=" hold";
-    var timer=setTimeout(slideUp,1500);
+    var timer=setTimeout(playIntro,700);
     function skip(){
       clearTimeout(timer);
-      slideUp();
+      logEvent("intro_skipped");
+      hideOpening();
     }
     opening.addEventListener("pointerdown",skip);
     opening.addEventListener("keydown",function(ev){
       if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();skip();}
     });
-    opening.addEventListener("transitionend",function(ev){
-      if(ev.target===opening) hideOpening();
+  }
+
+  var borrow=document.querySelector(".borrow");
+  if(borrow){
+    borrow.addEventListener("click",function(ev){
+      logEvent("borrow_tap");
     });
+  }
+
+  var claim=document.getElementById("claim");
+  if(claim&&"IntersectionObserver" in window){
+    var seenSignup=false;
+    var io=new IntersectionObserver(function(entries){
+      if(seenSignup) return;
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting){
+          seenSignup=true;
+          logEvent("signup_open");
+          io.disconnect();
+          break;
+        }
+      }
+    },{threshold:0.2});
+    io.observe(claim);
   }
 
   var form=document.getElementById("claim-form");
@@ -355,6 +482,7 @@ input[type=email],input[type=tel]{
       holder.textContent="Edition 01 Holder #"+padded;
       offer.hidden=true;
       done.hidden=false;
+      logEvent("signup_submit");
     }).catch(function(){
       err.textContent="The claim did not go through. Please try again.";
       send.disabled=false;
