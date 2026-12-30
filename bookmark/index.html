@@ -45,7 +45,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--cream);color:var(--ink)}
 html.hold,html.hold body{overflow:hidden;height:100%}
-body{font-family:var(--sans);font-feature-settings:"zero" 1}
+body{font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"zero" 1}
 img,video{max-width:100%}
 .opening{
   position:fixed;inset:0;z-index:20;
@@ -71,7 +71,7 @@ html.reduce .opening,html:not(.js) .opening{display:none}
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:14px;
+  gap:20px;
   padding:var(--pad-t) var(--pad-x) var(--pad-b);
 }
 .phone{
@@ -126,7 +126,7 @@ html.reduce .opening,html:not(.js) .opening{display:none}
   font-size:16px;
   font-weight:600;
   letter-spacing:.01em;
-  font-feature-settings:"zero" 1;
+  font-feature-settings:"lnum" 1,"zero" 1;
 }
 .borrow img{
   width:34px;height:34px;
@@ -185,13 +185,16 @@ input[type=email],input[type=tel]{
 .err{color:#6e2c28}
 .err:empty{display:none}
 .holder{
-  margin:8px 0 0;
+  margin:0;
   font-family:var(--serif);
   font-size:34px;
   line-height:1.05;
   font-weight:500;
+  font-variant-numeric:lining-nums tabular-nums;
+  font-feature-settings:"lnum" 1;
 }
-.holder[hidden],form[hidden]{display:none}
+.quiet{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--muted)}
+#claim-done[hidden],#claim-offer[hidden],form[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -212,25 +215,30 @@ input[type=email],input[type=tel]{
     </a>
   </section>
   <section class="claim" id="claim">
-    <h1>Get Edition 02. We'll mail it to you free.</h1>
-    <form id="claim-form">
-      <div class="field">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
-      </div>
-      <div class="field">
-        <label for="phone">Phone (optional)</label>
-        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
-      </div>
-      <label class="sms">
-        <input id="sms" name="sms" type="checkbox">
-        <span>Text me when the next drop is ready. Msg &amp; data rates may apply. Reply STOP to opt out.</span>
-      </label>
-      <button class="mail" id="send" type="submit">Mail me Edition 02</button>
-      <p class="err" id="err" role="alert"></p>
-    </form>
-    <p class="holder" id="holder" hidden></p>
-    <p class="privacy">Used only to reach you about your bookmark.</p>
+    <div id="claim-offer">
+      <h1>Get Edition 02. We'll mail it to you free.</h1>
+      <form id="claim-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone (optional)</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+        </div>
+        <label class="sms">
+          <input id="sms" name="sms" type="checkbox">
+          <span>Text me when the next drop is ready. Msg &amp; data rates may apply. Reply STOP to opt out.</span>
+        </label>
+        <button class="mail" id="send" type="submit">Mail me Edition 02</button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+      <p class="privacy">Used only to reach you about your bookmark.</p>
+    </div>
+    <div id="claim-done" hidden>
+      <p class="holder" id="holder"></p>
+      <p class="quiet">We'll email you when Edition 02 is ready to mail.</p>
+    </div>
   </section>
 </main>
 <script>
@@ -285,6 +293,8 @@ input[type=email],input[type=tel]{
   var err=document.getElementById("err");
   var send=document.getElementById("send");
   var holder=document.getElementById("holder");
+  var offer=document.getElementById("claim-offer");
+  var done=document.getElementById("claim-done");
   if(!form) return;
   form.addEventListener("submit",function(ev){
     ev.preventDefault();
@@ -319,8 +329,8 @@ input[type=email],input[type=tel]{
       var padded=String(n);
       while(padded.length<4) padded="0"+padded;
       holder.textContent="Edition 01 Holder #"+padded;
-      holder.hidden=false;
-      form.hidden=true;
+      offer.hidden=true;
+      done.hidden=false;
     }).catch(function(){
       err.textContent="The claim did not go through. Please try again.";
       send.disabled=false;
