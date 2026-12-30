@@ -5,10 +5,11 @@
 <script>
 (function(){
   var root=document.documentElement;
-  root.className+=" js";
+  root.className+=" js hold";
   try{
     if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){
       root.className+=" reduce";
+      root.className=root.className.replace(/\bhold\b/,"");
     }
   }catch(e){}
 })();
@@ -17,364 +18,286 @@
 <meta name="robots" content="noindex">
 <title>Borrow NARR0W</title>
 <meta name="description" content="Borrow NARR0W for 7 days.">
-<meta name="theme-color" content="#f3eee4">
+<meta name="theme-color" content="#f6f0e1">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://narr0wapp.com/bookmark/cream">
-<link rel="preload" href="/assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/bookmark/cream-front-3x.png" as="image">
+<link rel="preload" href="/assets/img/bookmark/app-screen.jpg" as="image">
 <link rel="preload" href="/assets/img/narr0w-app-icon.png" as="image">
-<link rel="preload" href="/assets/img/wordmark-splash-ink.png" as="image">
 <link rel="icon" href="/assets/img/narr0w-app-icon.png">
 <link rel="apple-touch-icon" href="/assets/img/narr0w-app-icon.png">
 <style>
-@font-face{font-family:"Cormorant Garamond";src:url("/assets/fonts/cormorant-italic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
 @font-face{font-family:Inter;src:url("/assets/fonts/inter-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("/assets/fonts/cormorant.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
 :root{
-  --bg:#f3eee4;--ink:#1c1916;--muted:rgba(28,25,22,.52);
-  --line:rgba(28,25,22,.14);--stamp:#6e2c28;
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --cream:#f6f0e1;
+  --ink:#2b2118;
+  --muted:rgba(43,33,24,.62);
+  --line:rgba(43,33,24,.22);
   --sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
-  --pad-x:max(28px,env(safe-area-inset-left),env(safe-area-inset-right));
-  --pad-t:max(16px,env(safe-area-inset-top));
-  --pad-b:max(20px,env(safe-area-inset-bottom));
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --pad-x:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));
+  --pad-t:max(14px,env(safe-area-inset-top));
+  --pad-b:max(16px,env(safe-area-inset-bottom));
 }
-*,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink)}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{
-  min-height:100vh;min-height:100dvh;
-  font-family:var(--sans);font-variant-numeric:lining-nums;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  color-scheme:light;
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink)}
+html.hold,html.hold body{overflow:hidden;height:100%}
+body{font-family:var(--sans);font-feature-settings:"zero" 1}
+img,video{max-width:100%}
+.opening{
+  position:fixed;inset:0;z-index:20;
+  background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  transition:transform .7s cubic-bezier(.22,.8,.2,1);
 }
-.page{
-  position:relative;
-  min-height:100vh;min-height:100dvh;
-  display:flex;flex-direction:column;align-items:center;
+.opening img{
+  height:100%;
+  width:auto;
+  max-width:100%;
+  object-fit:contain;
+  display:block;
+  pointer-events:none;
+}
+.opening.gone{transform:translateY(-104%)}
+html.reduce .opening,html:not(.js) .opening{display:none}
+.hero{
+  height:100svh;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
   padding:var(--pad-t) var(--pad-x) var(--pad-b);
-  background:
-    radial-gradient(120% 80% at 50% 0%,rgba(255,252,246,.9),transparent 55%),
-    var(--bg);
 }
-.page::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  opacity:.11;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-}
-.wm{
-  position:relative;z-index:1;
-  display:block;width:132px;max-width:100%;height:auto;margin:6px 0 0;object-fit:contain;
-}
-.stage{
-  position:relative;z-index:1;
-  width:100%;max-width:22rem;
-  display:flex;flex-direction:column;align-items:center;
-  text-align:center;
-  padding:18px 0 8px;
-  flex:1;
-}
-.verse{margin:auto 0 0;width:100%}
-.quote{
-  margin:0;
-  font-family:var(--serif);font-style:italic;font-weight:400;
-  font-size:clamp(1.72rem,7.4vw,2.05rem);
-  line-height:1.28;letter-spacing:-.012em;
-}
-.ref{
-  display:block;margin:14px 0 0;
-  font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:450;
-}
-.borrow-wrap{
+.phone{
+  flex:1 1 auto;
+  min-height:0;
+  height:100%;
+  width:auto;
+  max-width:100%;
+  aspect-ratio:1500/3252;
+  padding:9px;
+  border-radius:46px;
+  background:#111;
+  box-shadow:0 18px 40px rgba(43,33,24,.22), inset 0 0 0 1px rgba(255,255,255,.08);
   position:relative;
+}
+.phone:before{
+  content:"";
+  position:absolute;
+  top:18px;left:50%;
+  width:86px;height:24px;
+  margin-left:-43px;
+  border-radius:16px;
+  background:#050505;
+  z-index:2;
+}
+.screen{
+  height:100%;
+  border-radius:38px;
+  overflow:hidden;
+  background:#000;
+}
+.screen img,.screen video{
   width:100%;
-  margin:28px 0 0;
-  padding-top:10px;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
 }
 .borrow{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  width:100%;min-height:54px;padding:10px 16px;
-  border-radius:16px;text-decoration:none;
-  background:var(--ink);color:var(--bg);
-  font-size:15.5px;font-weight:560;letter-spacing:.01em;line-height:1.2;
-  font-variant-numeric:lining-nums slashed-zero;
+  flex:0 0 auto;
+  width:min(100%, 360px);
+  min-height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:8px 16px 8px 10px;
+  border-radius:14px;
+  background:var(--ink);
+  color:var(--cream);
+  text-decoration:none;
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:.01em;
+  font-feature-settings:"zero" 1;
 }
-.borrow > img{
-  width:32px;height:32px;border-radius:7px;flex:0 0 auto;
+.borrow img{
+  width:34px;height:34px;
+  border-radius:8px;
   display:block;
-}
-.borrow-name{
-  display:inline-block;height:14px;width:auto;max-width:78px;
-  vertical-align:-2px;filter:invert(1);
-}
-.stamp{
-  display:block;
-  width:max-content;
-  margin:12px 4px 0 auto;
-  padding:5px 7px 4px;
-  border:1.5px solid var(--stamp);
-  color:var(--stamp);
-  font-size:9px;font-weight:700;letter-spacing:.12em;
-  line-height:1;text-transform:uppercase;
-  transform:rotate(-8deg);
-  opacity:.86;
-  background:rgba(243,238,228,.35);
-  box-shadow:inset 0 0 0 1px rgba(110,44,40,.16);
-  pointer-events:none;
-  font-variant-numeric:lining-nums;
+  flex:0 0 auto;
 }
 .claim{
-  margin:22px 0 0;width:100%;
+  padding:28px var(--pad-x) 40px;
+  max-width:440px;
+  margin:0 auto;
 }
-.claim-link{
-  appearance:none;border:0;background:transparent;padding:8px 4px;
-  color:var(--muted);font:inherit;font-size:13px;line-height:1.4;
-  text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+.claim h1{
+  margin:0 0 16px;
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:32px;
+  line-height:1.05;
+  letter-spacing:-.02em;
 }
-.claim-link[aria-expanded="true"]{text-decoration:none;color:var(--ink)}
-.form{
-  display:none;
-  margin:12px 0 0;width:100%;
-  text-align:left;
+label{display:block;margin:0 0 6px;font-size:13px;font-weight:600}
+.field{margin:0 0 12px}
+input[type=email],input[type=tel]{
+  width:100%;
+  min-height:48px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fffdf8;
+  color:var(--ink);
+  font:500 16px var(--sans);
+  padding:10px 12px;
 }
-.form.open{display:block}
-.form label{
-  display:block;margin:10px 0 0;
-  font-size:11px;letter-spacing:.04em;color:var(--muted);
-}
-.form input[type="text"],
-.form input[type="email"],
-.form input[type="tel"]{
-  display:block;width:100%;margin:4px 0 0;
-  min-height:42px;padding:8px 10px;
-  border:1px solid var(--line);border-radius:10px;
-  background:rgba(255,252,246,.7);color:var(--ink);
-  font:inherit;font-size:16px;
-}
-.row{display:flex;gap:8px}
-.row label{flex:1}
 .sms{
-  display:flex;gap:8px;align-items:flex-start;
-  margin:14px 0 0;
-  font-size:11px;line-height:1.4;color:var(--muted);
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  margin:4px 0 16px;
+  font-size:13px;
+  line-height:1.35;
+  color:var(--ink);
+  font-weight:500;
 }
-.sms input{margin:2px 0 0;flex:0 0 auto}
-.privacy{
-  margin:12px 0 0;
-  font-size:11px;line-height:1.4;color:var(--muted);
+.sms input{margin-top:2px;width:18px;height:18px;flex:0 0 auto}
+.mail{
+  width:100%;
+  min-height:50px;
+  border:1.5px solid var(--ink);
+  border-radius:14px;
+  background:transparent;
+  color:var(--ink);
+  font:650 16px var(--sans);
+  cursor:pointer;
 }
-.send{
-  display:block;width:100%;margin:14px 0 0;
-  min-height:44px;border:1px solid var(--ink);border-radius:12px;
-  background:transparent;color:var(--ink);
-  font:inherit;font-size:14px;font-weight:560;cursor:pointer;
-}
-.send:disabled{opacity:.5;cursor:default}
-.err{
-  display:none;margin:10px 0 0;
-  font-size:13px;line-height:1.4;color:var(--stamp);
-}
-.err.show{display:block}
+.mail:disabled{opacity:.55}
+.privacy,.err{margin:12px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
+.err{color:#6e2c28}
+.err:empty{display:none}
 .holder{
-  display:none;
-  margin:16px 0 0;
-  font-family:var(--serif);font-style:italic;font-size:1.45rem;
-  letter-spacing:-.01em;
+  margin:8px 0 0;
+  font-family:var(--serif);
+  font-size:34px;
+  line-height:1.05;
+  font-weight:500;
 }
-.holder.show{display:block}
-.borrow:focus-visible,.claim-link:focus-visible,.send:focus-visible,
-.form input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-
-/* Intro sits above the settled page from the first paint. */
-.intro{
-  position:fixed;inset:0;z-index:5;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--bg);
-  padding:var(--pad-t) var(--pad-x) var(--pad-b);
-}
-html.reduce .intro,html.skip .intro,.intro.done{display:none}
-html.js:not(.reduce):not(.skip) .stage,
-html.js:not(.reduce):not(.skip) .wm{visibility:hidden}
-html.skip .stage,html.skip .wm,html.reduce .stage,html.reduce .wm{visibility:visible}
-.book{
-  position:relative;
-  width:min(72vw,248px);
-  height:min(92vw,318px);
-  perspective:1200px;
-}
-.leaf{
-  position:absolute;inset:0;
-  border-radius:3px 10px 10px 3px;
-  background:
-    linear-gradient(90deg,rgba(28,25,22,.10),transparent 16%),
-    #fbf7ef;
-  border:1px solid rgba(92,72,42,.16);
-  box-shadow:0 22px 46px rgba(48,36,20,.22);
-  padding:36px 22px 28px 28px;
-  display:flex;flex-direction:column;justify-content:center;
-  text-align:center;
-}
-.leaf .quote{font-size:1.28rem;line-height:1.3;opacity:0}
-.leaf .ref{opacity:0}
-.cover{
-  position:absolute;inset:0;
-  transform-origin:left center;
-  transform-style:preserve-3d;
-  border-radius:3px 10px 10px 3px;
-  background:
-    linear-gradient(90deg,#d9cbb3 0 12px,#efe4d2 12px 100%);
-  border:1px solid rgba(92,72,42,.22);
-  box-shadow:0 18px 40px rgba(48,36,20,.24);
-  display:flex;align-items:center;justify-content:center;
-  backface-visibility:hidden;
-}
-.cover img{
-  width:58%;height:auto;border-radius:18%;
-  box-shadow:0 8px 18px rgba(28,25,22,.18);
-}
-.spine{
-  position:absolute;left:0;top:0;bottom:0;width:10px;
-  background:linear-gradient(90deg,#d9ccb6,#efe6d6);
-  border-radius:3px 0 0 3px;
-}
-html.js:not(.reduce):not(.skip) .cover{animation:open 1.05s cubic-bezier(.2,.7,.2,1) .35s both}
-html.js:not(.reduce):not(.skip) .leaf .quote,
-html.js:not(.reduce):not(.skip) .leaf .ref{animation:versein .55s ease 1.2s both}
-html.js:not(.reduce):not(.skip) .intro{animation:leave .35s ease 1.85s both}
-@keyframes open{from{transform:rotateY(0)}to{transform:rotateY(-158deg)}}
-@keyframes versein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes leave{from{opacity:1}to{opacity:0;visibility:hidden}}
-@media (max-height:700px){
-  .quote{font-size:1.52rem}
-  .borrow-wrap{margin-top:18px}
-}
-@media (prefers-reduced-motion:reduce){
-  .book,.cover,.leaf .quote,.leaf .ref,.intro{animation:none!important}
-}
+.holder[hidden],form[hidden]{display:none}
 </style>
-<noscript>
-<style>
-.intro{display:none!important}
-.stage,.wm{visibility:visible!important}
-.form{display:block}
-</style>
-</noscript>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="book">
-    <div class="leaf">
-      <p class="quote">“Because strait is the gate, and narrow is the way, which leadeth unto life, and few there be that find it.”</p>
-      <span class="ref">Matthew 7:14</span>
-    </div>
-    <div class="cover">
-      <span class="spine"></span>
-      <img src="/assets/img/narr0w-app-icon.png" width="1024" height="1024" alt="">
-    </div>
-  </div>
+<div class="opening" id="opening" role="button" tabindex="0" aria-label="Show the NARR0W app">
+  <img src="/assets/img/bookmark/cream-front-3x.png" width="1890" height="5490" alt="Cream NARR0W bookmark. Matthew 7:14, King James Version.">
 </div>
-<main class="page">
-  <img class="wm" src="/assets/img/wordmark-splash-ink.png" width="3134" height="704" alt="NARR0W">
-  <div class="stage">
-    <div class="verse">
-      <p class="quote">“Because strait is the gate, and narrow is the way, which leadeth unto life, and few there be that find it.”</p>
-      <span class="ref">Matthew 7:14</span>
+<main>
+  <section class="hero">
+    <div class="phone">
+      <div class="screen">
+        <img id="app-screen" src="/assets/img/bookmark/app-screen.jpg" width="1500" height="3252" alt="NARR0W reading Matthew 7:13">
+        <video id="app-video" muted playsinline loop hidden></video>
+      </div>
     </div>
-    <div class="borrow-wrap">
-      <a class="borrow" href="https://apps.apple.com/app/id6761238293" aria-label="Borrow NARR0W for 7 days">
-        <img src="/assets/img/narr0w-app-icon.png" width="1024" height="1024" alt="">
-        <span>Borrow <img class="borrow-name" src="/assets/img/wordmark-splash-ink.png" width="3134" height="704" alt=""> for 7 days</span>
-      </a>
-      <p class="stamp" id="stamp">DUE BACK</p>
-    </div>
-    <div class="claim" id="claim">
-      <button class="claim-link" id="claim-link" type="button" aria-expanded="false" aria-controls="claim-form">Get Edition 02. We'll mail it to you free.</button>
-      <form class="form" id="claim-form" novalidate>
-        <label>Name<input name="name" type="text" autocomplete="name" required></label>
-        <label>Address line 1<input name="address1" type="text" autocomplete="address-line1" required></label>
-        <label>Address line 2<input name="address2" type="text" autocomplete="address-line2"></label>
-        <label>City<input name="city" type="text" autocomplete="address-level2" required></label>
-        <div class="row">
-          <label>State<input name="state" type="text" autocomplete="address-level1" required></label>
-          <label>ZIP<input name="zip" type="text" autocomplete="postal-code" inputmode="numeric" required></label>
-        </div>
-        <label>Email<input name="email" type="email" autocomplete="email" required></label>
-        <label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
-        <label class="sms"><input name="sms" type="checkbox"> <span>Text me when the next drop is ready. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
-        <p class="privacy">Your address is used only to mail your bookmark.</p>
-        <p class="err" id="err" role="status"></p>
-        <button class="send" id="send" type="submit">Mail Edition 02</button>
-      </form>
-      <p class="holder" id="holder" hidden></p>
-    </div>
-  </div>
+    <a class="borrow" href="https://apps.apple.com/app/id6761238293">
+      <img src="/assets/img/narr0w-app-icon.png" width="34" height="34" alt="">
+      <span>Borrow NARR0W for 7 days</span>
+    </a>
+  </section>
+  <section class="claim" id="claim">
+    <h1>Get Edition 02. We'll mail it to you free.</h1>
+    <form id="claim-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+      </div>
+      <label class="sms">
+        <input id="sms" name="sms" type="checkbox">
+        <span>Text me when the next drop is ready. Msg &amp; data rates may apply. Reply STOP to opt out.</span>
+      </label>
+      <button class="mail" id="send" type="submit">Mail me Edition 02</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <p class="holder" id="holder" hidden></p>
+    <p class="privacy">Used only to reach you about your bookmark.</p>
+  </section>
 </main>
 <script>
 (function(){
-  var months=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-  var due=new Date();
-  due.setDate(due.getDate()+7);
-  var stamp=document.getElementById("stamp");
-  if(stamp) stamp.textContent="DUE BACK "+months[due.getMonth()]+" "+due.getDate();
+  /* Swap the reading screen here. Leave APP_SCREEN_MP4 empty to use the still. */
+  var APP_SCREEN="/assets/img/bookmark/app-screen.jpg";
+  var APP_SCREEN_MP4="";
 
-  var intro=document.getElementById("intro");
-  var root=document.documentElement;
-  var finished=false;
-  function finish(){
-    if(finished) return;
-    finished=true;
-    root.className+=" skip";
-    if(intro){
-      intro.className+=" done";
-      intro.setAttribute("aria-hidden","true");
+  var screenImg=document.getElementById("app-screen");
+  var screenVid=document.getElementById("app-video");
+  if(screenImg) screenImg.src=APP_SCREEN;
+  if(APP_SCREEN_MP4&&screenVid){
+    screenVid.src=APP_SCREEN_MP4;
+    screenVid.hidden=false;
+    if(screenImg) screenImg.hidden=true;
+    var play=screenVid.play();
+    if(play&&play.catch) play.catch(function(){});
+  }
+
+  var opening=document.getElementById("opening");
+  var reduce=document.documentElement.className.indexOf("reduce")!==-1;
+  function hideOpening(){
+    if(!opening) return;
+    opening.hidden=true;
+    opening.setAttribute("aria-hidden","true");
+    document.documentElement.className=document.documentElement.className.replace(/\bhold\b/,"");
+  }
+  function slideUp(){
+    if(!opening||opening.hidden) return;
+    opening.className="opening gone";
+    setTimeout(hideOpening,800);
+  }
+  if(!opening||reduce){
+    hideOpening();
+  }else{
+    document.documentElement.className+=" hold";
+    var timer=setTimeout(slideUp,1500);
+    function skip(){
+      clearTimeout(timer);
+      slideUp();
     }
-  }
-  if(root.className.indexOf("reduce")!==-1){
-    finish();
-  }else if(intro){
-    intro.addEventListener("click",finish);
-    intro.addEventListener("animationend",function(ev){
-      if(ev.target===intro) finish();
+    opening.addEventListener("pointerdown",skip);
+    opening.addEventListener("keydown",function(ev){
+      if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();skip();}
     });
-    setTimeout(finish,2300);
+    opening.addEventListener("transitionend",function(ev){
+      if(ev.target===opening) hideOpening();
+    });
   }
 
-  var link=document.getElementById("claim-link");
   var form=document.getElementById("claim-form");
   var err=document.getElementById("err");
   var send=document.getElementById("send");
   var holder=document.getElementById("holder");
-  if(link&&form){
-    link.addEventListener("click",function(){
-      var open=form.className.indexOf("open")===-1;
-      form.className=open?"form open":"form";
-      link.setAttribute("aria-expanded",open?"true":"false");
-      if(open){
-        var first=form.querySelector("input");
-        if(first) first.focus();
-      }
-    });
-  }
   if(!form) return;
   form.addEventListener("submit",function(ev){
     ev.preventDefault();
-    err.className="err";
     err.textContent="";
-    var name=form.name.value.trim();
-    var address1=form.address1.value.trim();
-    var address2=form.address2.value.trim();
-    var city=form.city.value.trim();
-    var state=form.state.value.trim();
-    var zip=form.zip.value.trim();
     var email=form.email.value.trim();
     var phone=form.phone.value.trim();
-    if(!name||!address1||!city||!state||!zip||!email){
-      err.textContent="Please fill in your name, address, and email.";
-      err.className="err show";
+    if(!email){
+      err.textContent="Please enter your email.";
       return;
     }
     var sms=!!(form.sms.checked&&phone);
     send.disabled=true;
-    fetch("https://yqjjyzrpgegadykbhfnz.supabase.co/rest/v1/rpc/claim_bookmark",{
+    fetch("https://yqjjyzrpgegadykbhfnz.supabase.co/rest/v1/rpc/claim_bookmark_email",{
       method:"POST",
       headers:{
         "apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxamp5enJwZ2VnYWR5a2JoZm56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMjk3MzcsImV4cCI6MjA4ODkwNTczN30.dNIWi4UVudTXLKhWwBkz95xNSQwQHETN9HLDiuYwzV4",
@@ -382,17 +305,10 @@ html.js:not(.reduce):not(.skip) .intro{animation:leave .35s ease 1.85s both}
         "Content-Type":"application/json"
       },
       body:JSON.stringify({
-        p_name:name,
-        p_address_line1:address1,
-        p_address_line2:address2||null,
-        p_city:city,
-        p_state:state,
-        p_postal_code:zip,
         p_email:email,
-        p_color:"cream",
-        p_country:"US",
         p_phone:phone||null,
-        p_sms_consent:sms
+        p_sms_consent:sms,
+        p_color:"cream"
       })
     }).then(function(res){
       if(!res.ok) throw new Error("bad");
@@ -404,12 +320,9 @@ html.js:not(.reduce):not(.skip) .intro{animation:leave .35s ease 1.85s both}
       while(padded.length<4) padded="0"+padded;
       holder.textContent="Edition 01 Holder #"+padded;
       holder.hidden=false;
-      holder.className="holder show";
-      form.className="form";
-      link.hidden=true;
+      form.hidden=true;
     }).catch(function(){
       err.textContent="The claim did not go through. Please try again.";
-      err.className="err show";
       send.disabled=false;
     });
   });
