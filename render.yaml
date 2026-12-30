@@ -17,6 +17,14 @@ services:
       - type: rewrite
         source: /c/*
         destination: /christmas/card/index.html
+      # Draft bookmark landing. Color comes from the path; unknown colors fall back to oxblood.
+      # Live QR scans stay on /b/* and are not changed here.
+      - type: rewrite
+        source: /bookmark
+        destination: /bookmark/index.html
+      - type: rewrite
+        source: /bookmark/*
+        destination: /bookmark/index.html
     domains:
       - narr0wapp.com
       - www.narr0wapp.com
