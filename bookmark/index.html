@@ -15,7 +15,6 @@
     if(localStorage.getItem("narr0w-cream-visit")) skipIntro=true;
   }catch(e){}
   if(skipIntro) root.className+=" seen";
-  else root.className+=" hold";
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -27,7 +26,6 @@
 <link rel="canonical" href="https://narr0wapp.com/bookmark/cream">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/img/bookmark/cream-front-3x.png" as="image">
 <link rel="preload" href="/assets/img/bookmark/app-matthew-7-plain.jpg" as="image">
 <link rel="preload" href="/assets/img/bookmark/app-matthew-7-14-focus.jpg" as="image">
 <link rel="preload" href="/assets/img/narr0w-app-icon.png" as="image">
@@ -50,45 +48,13 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:#0c0907;color:var(--cream)}
-.glow{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0c0907;pointer-events:none}
+.glow{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0c0907;pointer-events:none;opacity:1}
 .glow img{width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.2);filter:blur(52px);display:block}
 .glow:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,9,7,.40),rgba(12,9,7,.52))}
 main{position:relative;z-index:1}
-html.hold,html.hold body{overflow:hidden;height:100%}
 body{font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"zero" 1}
 img,video{max-width:100%}
-.opening{
-  position:fixed;inset:0;z-index:20;
-  background:var(--cream);
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;
-  transition:transform 1.8s cubic-bezier(.2,.8,.2,1), opacity 1.8s cubic-bezier(.2,.8,.2,1);
-}
-.opening img{
-  height:100%;
-  width:auto;
-  max-width:100%;
-  object-fit:contain;
-  display:block;
-  pointer-events:none;
-}
-.opening.gone{transform:translateY(-16%);opacity:0}
-.verse-fly{
-  position:fixed;z-index:22;
-  overflow:hidden;
-  pointer-events:none;
-  transform-origin:center center;
-  transition:transform 1.8s cubic-bezier(.2,.8,.2,1), opacity .28s cubic-bezier(.2,.8,.2,1);
-  will-change:transform, opacity;
-}
-.verse-fly img{
-  position:absolute;
-  max-width:none;
-  display:block;
-}
-.verse-fly.land{opacity:0}
-html.reduce .opening,html.seen .opening,html:not(.js) .opening,html.reduce .verse-fly,html.seen .verse-fly{display:none}
-html.reduce .phone:before,html.seen .phone:before,html:not(.js) .phone:before,.phone.lit:before{display:none}
+html.reduce .phone:before,html.seen .phone:before,html:not(.js) .phone:before,html.lit .phone:before{display:none}
 .hero{
   height:100svh;
   height:100dvh;
@@ -111,6 +77,8 @@ html.reduce .phone:before,html.seen .phone:before,html:not(.js) .phone:before,.p
   background:#111;
   box-shadow:0 18px 40px rgba(43,33,24,.22), inset 0 0 0 1px rgba(255,255,255,.08);
   position:relative;
+  opacity:1;
+  transform:none;
 }
 .phone:before{
   content:"";
@@ -138,10 +106,9 @@ html.reduce .phone:before,html.seen .phone:before,html:not(.js) .phone:before,.p
   object-position:center top;
   display:block;
 }
-.screen img.plain,.screen img.focus{transition:opacity .6s cubic-bezier(.2,.8,.2,1)}
 .screen img.focus{opacity:0}
-.phone.lit .screen img.focus,html.reduce .screen img.focus,html.seen .screen img.focus,html:not(.js) .screen img.focus{opacity:1}
-.phone.lit .screen img.plain,html.reduce .screen img.plain,html.seen .screen img.plain,html:not(.js) .screen img.plain{opacity:0}
+html.shown .screen img.focus,html.reduce .screen img.focus,html.seen .screen img.focus,html:not(.js) .screen img.focus{opacity:1}
+html.shown .screen img.plain,html.reduce .screen img.plain,html.seen .screen img.plain,html:not(.js) .screen img.plain{opacity:0}
 .borrow{
   flex:0 0 auto;
   width:min(100%, 360px);
@@ -159,6 +126,7 @@ html.reduce .phone:before,html.seen .phone:before,html:not(.js) .phone:before,.p
   font-weight:600;
   letter-spacing:.01em;
   font-feature-settings:"lnum" 1,"zero" 1;
+  opacity:1;
 }
 .borrow img{
   width:34px;height:34px;
@@ -193,7 +161,19 @@ html.reduce .phone:before,html.seen .phone:before,html:not(.js) .phone:before,.p
   color:var(--cream);
   font-variant-numeric:lining-nums tabular-nums;
   font-feature-settings:"lnum" 1;
+  opacity:1;
 }
+@keyframes cream-fade{from{opacity:0}to{opacity:1}}
+@keyframes cream-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cream-fade-out{from{opacity:1}to{opacity:0}}
+html.js:not(.seen):not(.reduce) .glow{opacity:0;animation:cream-fade .5s ease-out both}
+html.js:not(.seen):not(.reduce) .phone{opacity:0;transform:translateY(12px);animation:cream-rise .6s ease-out both}
+html.js:not(.seen):not(.reduce) .screen img.focus{opacity:0;animation:cream-fade .7s ease-out .4s both}
+html.js:not(.seen):not(.reduce) .screen img.plain{opacity:1;animation:cream-fade-out .7s ease-out .4s both}
+html.js:not(.seen):not(.reduce) .subhead{opacity:0;animation:cream-fade .3s ease-out 1.1s both}
+html.js:not(.seen):not(.reduce) .borrow{opacity:0;animation:cream-fade .3s ease-out 1.22s both}
+html.js.shown:not(.seen):not(.reduce) .screen img.focus{opacity:1;animation:none}
+html.js.shown:not(.seen):not(.reduce) .screen img.plain{opacity:0;animation:none}
 .claim{
   padding:56px var(--pad-x) 80px;
   max-width:none;
@@ -312,12 +292,6 @@ input:-webkit-autofill{
 <div class="glow" aria-hidden="true">
   <img src="/assets/img/bookmark/app-matthew-7-plain.jpg" width="1500" height="3252" alt="">
 </div>
-<div class="opening" id="opening" role="button" tabindex="0" aria-label="Show the NARR0W app">
-  <img id="paper" src="/assets/img/bookmark/cream-front-3x.png" width="1890" height="5490" alt="Cream NARR0W bookmark. Matthew 7:14, King James Version.">
-</div>
-<div class="verse-fly" id="verse-fly" hidden aria-hidden="true">
-  <img src="/assets/img/bookmark/cream-front-3x.png" width="1890" height="5490" alt="">
-</div>
 <main>
   <section class="hero">
     <div class="phone">
@@ -371,7 +345,6 @@ input:-webkit-autofill{
   var screenImg=document.getElementById("app-screen");
   var focusImg=document.getElementById("app-focus");
   var screenVid=document.getElementById("app-video");
-  var phone=document.querySelector(".phone");
   if(screenImg) screenImg.src=APP_SCREEN_PLAIN;
   if(focusImg) focusImg.src=APP_SCREEN_FOCUS;
   if(APP_SCREEN_MP4&&screenVid){
@@ -381,9 +354,6 @@ input:-webkit-autofill{
     if(focusImg) focusImg.hidden=true;
     var play=screenVid.play();
     if(play&&play.catch) play.catch(function(){});
-  }
-  function showFocus(){
-    if(phone&&phone.className.indexOf("lit")===-1) phone.className+=" lit";
   }
 
   var NOLOG=/(?:^|[?&])nolog=1(?:&|$)/.test(location.search);
@@ -410,86 +380,19 @@ input:-webkit-autofill{
     try{ localStorage.setItem("narr0w-cream-visit","1"); }catch(e){}
   }
 
-  var opening=document.getElementById("opening");
-  var paper=document.getElementById("paper");
-  var fly=document.getElementById("verse-fly");
-  var flyImg=fly&&fly.querySelector("img");
   var reduce=document.documentElement.className.indexOf("reduce")!==-1;
   var seen=document.documentElement.className.indexOf("seen")!==-1;
-  var playing=false;
-  function hideOpening(){
-    if(opening){
-      opening.hidden=true;
-      opening.setAttribute("aria-hidden","true");
-    }
-    if(fly) fly.hidden=true;
-    document.documentElement.className=document.documentElement.className.replace(/\bhold\b/g,"");
+  function addClass(name){
+    if(document.documentElement.className.indexOf(name)===-1) document.documentElement.className+=" "+name;
+  }
+  if(reduce||seen){
+    addClass("lit");
+    addClass("shown");
     markVisit();
-    showFocus();
-  }
-  function verseRectFromPaper(){
-    var r=paper.getBoundingClientRect();
-    return {
-      x:r.left+r.width*(250/1890),
-      y:r.top+r.height*(3720/5490),
-      w:r.width*(1400/1890),
-      h:r.height*((5060-3720)/5490),
-      paper:r
-    };
-  }
-  function verseRectInPhone(){
-    var screen=document.querySelector(".screen").getBoundingClientRect();
-    return {
-      x:screen.left+screen.width*(100/1500),
-      y:screen.top+screen.height*(1020/3252),
-      w:screen.width*(1290/1500),
-      h:screen.height*(350/3252)
-    };
-  }
-  function playIntro(){
-    if(!opening||opening.hidden||playing) return;
-    playing=true;
-    var start=verseRectFromPaper();
-    fly.hidden=false;
-    fly.className="verse-fly";
-    fly.style.width=start.w+"px";
-    fly.style.height=start.h+"px";
-    fly.style.left=start.x+"px";
-    fly.style.top=start.y+"px";
-    fly.style.transform="none";
-    fly.style.opacity="1";
-    flyImg.style.width=start.paper.width+"px";
-    flyImg.style.height=start.paper.height+"px";
-    flyImg.style.left=(start.paper.left-start.x)+"px";
-    flyImg.style.top=(start.paper.top-start.y)+"px";
-    var dest=verseRectInPhone();
-    var dx=(dest.x+dest.w/2)-(start.x+start.w/2);
-    var dy=(dest.y+dest.h/2)-(start.y+start.h/2);
-    var scale=Math.min(dest.w/start.w, dest.h/start.h);
-    opening.className="opening gone";
-    requestAnimationFrame(function(){
-      fly.style.transform="translate("+dx+"px,"+dy+"px) scale("+scale+")";
-    });
-    setTimeout(function(){
-      fly.style.opacity="0";
-      fly.className="verse-fly land";
-    }, 1800);
-    setTimeout(showFocus, 1980);
-    setTimeout(hideOpening, 2700);
-  }
-  if(!opening||reduce||seen){
-    hideOpening();
   }else{
-    var timer=setTimeout(playIntro,700);
-    function skip(){
-      clearTimeout(timer);
-      logEvent("intro_skipped");
-      hideOpening();
-    }
-    opening.addEventListener("pointerdown",skip);
-    opening.addEventListener("keydown",function(ev){
-      if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();skip();}
-    });
+    setTimeout(function(){ addClass("lit"); }, 400);
+    setTimeout(function(){ addClass("shown"); }, 1100);
+    setTimeout(function(){ markVisit(); }, 1520);
   }
 
   var borrow=document.querySelector(".borrow");
