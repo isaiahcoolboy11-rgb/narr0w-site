@@ -134,24 +134,46 @@ html.reduce .opening,html:not(.js) .opening{display:none}
   display:block;
   flex:0 0 auto;
 }
+.subhead{
+  flex:0 0 auto;
+  margin:0;
+  max-width:18em;
+  text-align:center;
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:22px;
+  line-height:1.2;
+  letter-spacing:-.01em;
+  font-variant-numeric:lining-nums tabular-nums;
+  font-feature-settings:"lnum" 1;
+}
 .claim{
   padding:28px var(--pad-x) 40px;
   max-width:440px;
   margin:0 auto;
+  border-top:1px solid var(--line);
 }
 .claim h1{
-  margin:0 0 16px;
+  margin:0 0 6px;
   font-family:var(--serif);
   font-weight:500;
-  font-size:32px;
-  line-height:1.05;
-  letter-spacing:-.02em;
+  font-size:22px;
+  line-height:1.15;
+  letter-spacing:-.01em;
+  font-variant-numeric:lining-nums tabular-nums;
+  font-feature-settings:"lnum" 1;
 }
-label{display:block;margin:0 0 6px;font-size:13px;font-weight:600}
+.subline{
+  margin:0 0 16px;
+  font-size:14px;
+  line-height:1.4;
+  color:var(--muted);
+}
+label{display:block;margin:0 0 6px;font-size:12px;font-weight:600}
 .field{margin:0 0 12px}
 input[type=email],input[type=tel]{
   width:100%;
-  min-height:48px;
+  min-height:44px;
   border:1px solid var(--line);
   border-radius:12px;
   background:#fffdf8;
@@ -163,21 +185,21 @@ input[type=email],input[type=tel]{
   display:flex;
   gap:10px;
   align-items:flex-start;
-  margin:4px 0 16px;
-  font-size:13px;
+  margin:4px 0 14px;
+  font-size:12px;
   line-height:1.35;
-  color:var(--ink);
+  color:var(--muted);
   font-weight:500;
 }
 .sms input{margin-top:2px;width:18px;height:18px;flex:0 0 auto}
 .mail{
   width:100%;
-  min-height:50px;
-  border:1.5px solid var(--ink);
-  border-radius:14px;
+  min-height:44px;
+  border:1px solid var(--line);
+  border-radius:12px;
   background:transparent;
   color:var(--ink);
-  font:650 16px var(--sans);
+  font:600 15px var(--sans);
   cursor:pointer;
 }
 .mail:disabled{opacity:.55}
@@ -209,6 +231,7 @@ input[type=email],input[type=tel]{
         <video id="app-video" muted playsinline loop hidden></video>
       </div>
     </div>
+    <p class="subhead">You've got the bookmark. Now get the book.</p>
     <a class="borrow" href="https://apps.apple.com/app/id6761238293">
       <img src="/assets/img/narr0w-app-icon.png" width="34" height="34" alt="">
       <span>Borrow NARR0W for 7 days</span>
@@ -216,7 +239,8 @@ input[type=email],input[type=tel]{
   </section>
   <section class="claim" id="claim">
     <div id="claim-offer">
-      <h1>Get Edition 02. We'll mail it to you free.</h1>
+      <h1>New bookmark drops soon.</h1>
+      <p class="subline">Get the next edition free. We'll reach out when it's ready.</p>
       <form id="claim-form">
         <div class="field">
           <label for="email">Email</label>
@@ -230,7 +254,7 @@ input[type=email],input[type=tel]{
           <input id="sms" name="sms" type="checkbox">
           <span>Text me when the next drop is ready. Msg &amp; data rates may apply. Reply STOP to opt out.</span>
         </label>
-        <button class="mail" id="send" type="submit">Mail me Edition 02</button>
+        <button class="mail" id="send" type="submit">Notify me</button>
         <p class="err" id="err" role="alert"></p>
       </form>
       <p class="privacy">Used only to reach you about your bookmark.</p>
