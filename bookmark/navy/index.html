@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-color="navy">
+<head>
+<meta charset="utf-8">
+<script>
+(function(){
+  var p=(location.pathname||"").replace(/\/+$/,"");
+  var m=/\/bookmark(?:\/([^\/]+))?$/.exec(p);
+  var c=m&&m[1]?String(m[1]).toLowerCase():"oxblood";
+  if(c!=="navy"&&c!=="cream")c="oxblood";
+  var root=document.documentElement;
+  root.setAttribute("data-color",c);
+  var theme=c==="navy"?"#1a2740":c==="cream"?"#f3eee4":"#5c1c24";
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute("content",theme);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>A gift, for you. NARR0W</title>
+<meta name="description" content="You found a NARR0W bookmark. Borrow NARR0W free for 7 days.">
+<meta name="theme-color" content="#1a2740">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://narr0wapp.com/bookmark/navy">
+<link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/wordmark-splash.png" as="image">
+<link rel="preload" href="/assets/img/wordmark-splash-ink.png" as="image">
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Cormorant Garamond";src:url("/assets/fonts/cormorant.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("/assets/fonts/cormorant-italic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url("/assets/fonts/inter-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --bg:#5c1c24;--bg-deep:#4a151c;--ink:#ead7a8;--muted:rgba(234,215,168,.74);
+  --btn:#d7c08a;--btn-ink:#3a1418;--hair:rgba(215,192,138,.38);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --pad-x:max(28px,env(safe-area-inset-left),env(safe-area-inset-right));
+  --pad-t:max(22px,env(safe-area-inset-top));
+  --pad-b:max(22px,env(safe-area-inset-bottom));
+}
+html[data-color="navy"]{
+  --bg:#1a2740;--bg-deep:#121b2e;--ink:#e7eaf0;--muted:rgba(231,234,240,.72);
+  --btn:#d9dde6;--btn-ink:#152033;--hair:rgba(217,221,230,.34);
+}
+html[data-color="cream"]{
+  --bg:#f3eee4;--bg-deep:#e8e1d4;--ink:#1c1916;--muted:rgba(28,25,22,.64);
+  --btn:#1c1916;--btn-ink:#f3eee4;--hair:rgba(28,25,22,.22);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100dvh;
+  font-family:var(--serif);font-weight:400;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  color-scheme:dark;
+}
+html[data-color="cream"] body{color-scheme:light}
+.page{
+  position:relative;isolation:isolate;
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:var(--pad-t) var(--pad-x) var(--pad-b);
+  overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.05),transparent 55%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg-deep) 100%);
+}
+html[data-color="cream"] .page{
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.55),transparent 58%),
+    linear-gradient(180deg,#f6f1e8 0%,var(--bg) 42%,#efe8db 100%);
+}
+.page::before,.page::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
+.page::before{
+  opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-size:140px 140px;
+}
+html[data-color="oxblood"] .page::after{
+  opacity:.11;
+  background-image:repeating-linear-gradient(90deg,rgba(255,236,210,.18) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(40,8,12,.16) 0 1px,transparent 1px 4px);
+}
+html[data-color="navy"] .page::before{opacity:.28;mix-blend-mode:soft-light}
+html[data-color="navy"] .page::after{
+  opacity:.16;
+  background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 1px,transparent 1px 5px),repeating-linear-gradient(25deg,rgba(0,0,0,.12) 0 1px,transparent 1px 7px);
+}
+html[data-color="cream"] .page::before{opacity:.18;mix-blend-mode:multiply}
+html[data-color="cream"] .page::after{
+  opacity:.08;
+  background-image:repeating-linear-gradient(0deg,rgba(90,70,40,.12) 0 1px,transparent 1px 5px);
+}
+.inner{
+  position:relative;z-index:1;
+  width:100%;max-width:22.5rem;
+  min-height:calc(100vh - var(--pad-t) - var(--pad-b));
+  min-height:calc(100dvh - var(--pad-t) - var(--pad-b));
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+.wm{display:block;width:168px;height:auto;margin:6px 0 0}
+.wm-ink{display:none}
+html[data-color="cream"] .wm-silver{display:none}
+html[data-color="cream"] .wm-ink{display:block}
+.found,.give,.edition{
+  margin:0;font-family:var(--sans);font-weight:450;
+  letter-spacing:.04em;color:var(--muted);
+}
+.found{margin-top:28px;font-size:12px;line-height:1.4}
+h1{
+  margin:18px 0 0;font-weight:400;font-size:clamp(2.15rem,9.2vw,2.7rem);
+  line-height:1.08;letter-spacing:-.018em;
+}
+.sub{
+  margin:12px 0 0;max-width:18.5rem;
+  font-size:1.12rem;line-height:1.35;color:var(--muted);
+}
+.verse{
+  margin:28px 0 0;padding:0;border:0;max-width:19.5rem;
+}
+.verse p{
+  margin:0;font-style:italic;font-size:1.18rem;line-height:1.42;
+}
+.cite{
+  margin:12px 0 0;font-family:var(--sans);font-style:normal;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+.listen{
+  appearance:none;-webkit-appearance:none;
+  margin:16px 0 0;padding:8px 4px;border:0;background:transparent;
+  color:var(--ink);font-family:var(--sans);font-size:13px;letter-spacing:.08em;
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  min-height:44px;
+}
+.listen i{
+  width:22px;height:22px;border:1px solid var(--hair);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+.listen svg{display:block;width:8px;height:9px;margin-left:1px}
+.listen[aria-pressed="true"] svg{margin-left:0}
+.cta{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;max-width:19.5rem;min-height:52px;margin:28px 0 0;
+  padding:14px 22px;border-radius:999px;text-decoration:none;
+  background:var(--btn);color:var(--btn-ink);
+  font-family:var(--sans);font-size:16px;font-weight:560;letter-spacing:.01em;
+  line-height:1.2;
+}
+.cta:focus-visible,.listen:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.give{margin-top:22px;font-size:13px;line-height:1.4}
+.edition{margin-top:auto;padding-top:28px;font-size:12px;line-height:1.4;letter-spacing:.06em}
+.only-oxblood,.only-navy,.only-cream,.verse-matt,.verse-john{display:none}
+html[data-color="oxblood"] .only-oxblood,
+html[data-color="navy"] .only-navy,
+html[data-color="cream"] .only-cream,
+html[data-color="oxblood"] .verse-matt,
+html[data-color="cream"] .verse-matt,
+html[data-color="navy"] .verse-john{display:block}
+html[data-color="oxblood"] .listen,
+html[data-color="navy"] .listen,
+html[data-color="cream"] .listen{display:inline-flex}
+audio{display:none}
+@media (max-height:700px){
+  .found{margin-top:18px}
+  h1{margin-top:12px}
+  .verse{margin-top:18px}
+  .cta{margin-top:18px}
+  .give{margin-top:14px}
+  .edition{padding-top:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="inner">
+<img class="wm wm-silver" src="/assets/img/wordmark-splash.png" width="720" height="167" alt="NARR0W">
+<img class="wm wm-ink" src="/assets/img/wordmark-splash-ink.png" width="720" height="167" alt="NARR0W">
+<p class="found only-oxblood">You found the Oxblood bookmark.</p>
+<p class="found only-navy">You found the Navy bookmark.</p>
+<p class="found only-cream">You found the Cream bookmark.</p>
+<h1>A gift, for you.</h1>
+<p class="sub">We want you to try NARR0W for 7 days, no cost.</p>
+<figure class="verse verse-matt">
+<p>“Because strait is the gate, and narrow is the way, which leadeth unto life, and few there be that find it.”</p>
+<figcaption class="cite">Matthew 7:14 · KJV</figcaption>
+</figure>
+<figure class="verse verse-john">
+<p>“I am the way, the truth, and the life: no man cometh unto the Father, but by me.”</p>
+<figcaption class="cite">John 14:6 · KJV</figcaption>
+</figure>
+<button class="listen" type="button" aria-pressed="false">
+<i aria-hidden="true"><svg viewBox="0 0 8 10" fill="currentColor"><path d="M0 0.6v8.8L8 5z"/></svg></i>
+<span>Listen</span>
+</button>
+<audio id="matt" preload="none" src="/assets/audio/bookmark/matthew-7-14.mp3"></audio>
+<audio id="john" preload="none" src="/assets/audio/bookmark/john-14-6.mp3"></audio>
+<a class="cta" href="https://apps.apple.com/app/id6761238293">Borrow it free for 7 days</a>
+<p class="give">Give this bookmark to someone</p>
+<p class="edition">Edition 02 coming soon.</p>
+</div>
+</main>
+<script>
+(function(){
+  var color=document.documentElement.getAttribute("data-color")||"oxblood";
+  var audio=document.getElementById(color==="navy"?"john":"matt");
+  var btn=document.querySelector(".listen");
+  var label=btn.querySelector("span");
+  var icon=btn.querySelector("svg");
+  var playPath="M0 0.6v8.8L8 5z";
+  var pausePath="M0.6 0.6h2.2v8.8H0.6zm4.6 0h2.2v8.8H5.2z";
+  function setPlaying(on){
+    btn.setAttribute("aria-pressed",on?"true":"false");
+    label.textContent=on?"Pause":"Listen";
+    icon.querySelector("path").setAttribute("d",on?pausePath:playPath);
+    icon.setAttribute("viewBox",on?"0 0 8 10":"0 0 8 10");
+  }
+  btn.addEventListener("click",function(){
+    if(!audio)return;
+    if(audio.paused){
+      var p=audio.play();
+      if(p&&p.then)p.then(function(){setPlaying(true)}).catch(function(){setPlaying(false)});
+      else setPlaying(true);
+    }else{
+      audio.pause();
+      setPlaying(false);
+    }
+  });
+  audio.addEventListener("ended",function(){setPlaying(false);audio.currentTime=0});
+  audio.addEventListener("pause",function(){if(audio.ended)return;setPlaying(false)});
+  audio.addEventListener("play",function(){setPlaying(true)});
+})();
+</script>
+</body>
+</html>
