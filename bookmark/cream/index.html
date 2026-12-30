@@ -263,7 +263,7 @@ input[type=email],input[type=tel]{
         <video id="app-video" muted playsinline loop hidden></video>
       </div>
     </div>
-    <p class="subhead">You've got the bookmark. Now get the book.</p>
+    <p class="subhead">You've got the bookmark.<br>Now get the book.</p>
     <a class="borrow" href="https://apps.apple.com/app/id6761238293">
       <img src="/assets/img/narr0w-app-icon.png" width="34" height="34" alt="">
       <span>Borrow NARR0W for 7 days</span>
@@ -392,11 +392,10 @@ input[type=email],input[type=tel]{
     var dest=verseRectInPhone();
     var dx=(dest.x+dest.w/2)-(start.x+start.w/2);
     var dy=(dest.y+dest.h/2)-(start.y+start.h/2);
-    var sx=dest.w/start.w;
-    var sy=dest.h/start.h;
+    var scale=Math.min(dest.w/start.w, dest.h/start.h);
     opening.className="opening gone";
     requestAnimationFrame(function(){
-      fly.style.transform="translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")";
+      fly.style.transform="translate("+dx+"px,"+dy+"px) scale("+scale+")";
     });
     setTimeout(function(){ fly.className="verse-fly land"; }, 1180);
     setTimeout(hideOpening, 1850);
