@@ -28,7 +28,8 @@
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/img/bookmark/cream-front-3x.png" as="image">
-<link rel="preload" href="/assets/img/bookmark/app-screen.jpg" as="image">
+<link rel="preload" href="/assets/img/bookmark/app-matthew-7-plain.jpg" as="image">
+<link rel="preload" href="/assets/img/bookmark/app-matthew-7-14-focus.jpg" as="image">
 <link rel="preload" href="/assets/img/narr0w-app-icon.png" as="image">
 <link rel="icon" href="/assets/img/narr0w-app-icon.png">
 <link rel="apple-touch-icon" href="/assets/img/narr0w-app-icon.png">
@@ -38,8 +39,9 @@
 :root{
   --cream:#f6f0e1;
   --ink:#2b2118;
-  --muted:rgba(43,33,24,.62);
-  --line:rgba(43,33,24,.22);
+  --taupe:#c4b49a;
+  --muted:rgba(196,180,154,.82);
+  --line:rgba(246,240,225,.14);
   --sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --pad-x:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));
@@ -47,10 +49,10 @@
   --pad-b:max(16px,env(safe-area-inset-bottom));
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:#120e0b;color:var(--ink)}
-.glow{position:fixed;inset:0;z-index:0;overflow:hidden;background:#120e0b;pointer-events:none}
-.glow img{width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.14);filter:blur(24px);display:block}
-.glow:after{content:"";position:absolute;inset:0;background:rgba(12,9,7,.62)}
+html,body{margin:0;background:#0c0907;color:var(--cream)}
+.glow{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0c0907;pointer-events:none}
+.glow img{width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.2);filter:blur(52px);display:block}
+.glow:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,9,7,.40),rgba(12,9,7,.52))}
 main{position:relative;z-index:1}
 html.hold,html.hold body{overflow:hidden;height:100%}
 body{font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"zero" 1}
@@ -76,7 +78,7 @@ img,video{max-width:100%}
   overflow:hidden;
   pointer-events:none;
   transform-origin:center center;
-  transition:transform 1.8s cubic-bezier(.2,.8,.2,1), opacity .55s cubic-bezier(.2,.8,.2,1);
+  transition:transform 1.8s cubic-bezier(.2,.8,.2,1), opacity .28s cubic-bezier(.2,.8,.2,1);
   will-change:transform, opacity;
 }
 .verse-fly img{
@@ -86,6 +88,7 @@ img,video{max-width:100%}
 }
 .verse-fly.land{opacity:0}
 html.reduce .opening,html.seen .opening,html:not(.js) .opening,html.reduce .verse-fly,html.seen .verse-fly{display:none}
+html.reduce .phone:before,html.seen .phone:before,html:not(.js) .phone:before,.phone.lit:before{display:none}
 .hero{
   height:100svh;
   height:100dvh;
@@ -93,7 +96,7 @@ html.reduce .opening,html.seen .opening,html:not(.js) .opening,html.reduce .vers
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:20px;
+  gap:24px;
   padding:var(--pad-t) var(--pad-x) var(--pad-b);
 }
 .phone{
@@ -124,14 +127,21 @@ html.reduce .opening,html.seen .opening,html:not(.js) .opening,html.reduce .vers
   border-radius:38px;
   overflow:hidden;
   background:#000;
+  position:relative;
 }
 .screen img,.screen video{
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
   object-fit:cover;
   object-position:center top;
   display:block;
 }
+.screen img.plain,.screen img.focus{transition:opacity .6s cubic-bezier(.2,.8,.2,1)}
+.screen img.focus{opacity:0}
+.phone.lit .screen img.focus,html.reduce .screen img.focus,html.seen .screen img.focus,html:not(.js) .screen img.focus{opacity:1}
+.phone.lit .screen img.plain,html.reduce .screen img.plain,html.seen .screen img.plain,html:not(.js) .screen img.plain{opacity:0}
 .borrow{
   flex:0 0 auto;
   width:min(100%, 360px);
@@ -185,66 +195,103 @@ html.reduce .opening,html.seen .opening,html:not(.js) .opening,html.reduce .vers
   font-feature-settings:"lnum" 1;
 }
 .claim{
-  padding:28px var(--pad-x) 40px;
+  padding:56px var(--pad-x) 80px;
   max-width:none;
   margin:0;
-  background:var(--cream);
-  color:var(--ink);
-  border-top:1px solid #565044;
+  background:transparent;
+  color:var(--cream);
 }
-.claim h1,.claim .subline,.claim form,.claim .privacy,.claim .holder,.claim .quiet{max-width:440px;margin-left:auto;margin-right:auto}
+#claim-offer,#claim-done{
+  max-width:440px;
+  margin:0 auto;
+  padding:28px 22px 26px;
+  border-radius:20px;
+  background:rgba(246,240,225,.07);
+  border:1px solid rgba(246,240,225,.10);
+  -webkit-backdrop-filter:blur(22px);
+  backdrop-filter:blur(22px);
+}
 .claim h1{
-  margin:0 0 6px;
+  margin:0 0 8px;
   font-family:var(--serif);
   font-weight:500;
-  font-size:22px;
+  font-size:26px;
   line-height:1.15;
   letter-spacing:-.01em;
+  color:var(--cream);
   font-variant-numeric:lining-nums tabular-nums;
   font-feature-settings:"lnum" 1;
 }
 .subline{
-  margin:0 0 16px;
-  font-size:14px;
-  line-height:1.4;
+  margin:0 0 22px;
+  font-size:15px;
+  line-height:1.45;
   color:var(--muted);
 }
-label{display:block;margin:0 0 6px;font-size:12px;font-weight:600}
-.field{margin:0 0 12px}
+label{display:block;margin:0 0 8px;font-size:12px;font-weight:600;color:var(--cream)}
+.field{margin:0 0 16px}
 input[type=email],input[type=tel]{
   width:100%;
-  min-height:44px;
+  min-height:48px;
   border:1px solid var(--line);
   border-radius:12px;
-  background:#fffdf8;
-  color:var(--ink);
+  background:rgba(8,6,5,.46);
+  color:var(--cream);
   font:500 16px var(--sans);
   padding:10px 12px;
+  caret-color:var(--cream);
+}
+input[type=email]:focus,input[type=tel]:focus{
+  outline:none;
+  border-color:var(--taupe);
+  box-shadow:0 0 0 3px rgba(196,180,154,.28);
+}
+input:-webkit-autofill{
+  -webkit-text-fill-color:var(--cream);
+  box-shadow:0 0 0 1000px #161210 inset;
 }
 .sms{
   display:flex;
   gap:10px;
   align-items:flex-start;
-  margin:4px 0 14px;
+  margin:6px 0 18px;
   font-size:12px;
-  line-height:1.35;
+  line-height:1.4;
   color:var(--muted);
   font-weight:500;
 }
-.sms input{margin-top:2px;width:18px;height:18px;flex:0 0 auto}
+.sms input{
+  appearance:none;
+  -webkit-appearance:none;
+  margin-top:2px;
+  width:18px;height:18px;
+  flex:0 0 auto;
+  border:1px solid rgba(246,240,225,.35);
+  border-radius:4px;
+  background:rgba(8,6,5,.46);
+}
+.sms input:checked{
+  border-color:var(--taupe);
+  background-color:var(--taupe);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%232b2118' stroke-width='2' d='M3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:12px;
+}
+.sms input:focus{outline:none;box-shadow:0 0 0 3px rgba(196,180,154,.28)}
 .mail{
   width:100%;
-  min-height:44px;
-  border:1px solid var(--line);
+  min-height:48px;
+  border:1px solid rgba(246,240,225,.72);
   border-radius:12px;
   background:transparent;
-  color:var(--ink);
+  color:var(--cream);
   font:600 15px var(--sans);
   cursor:pointer;
 }
 .mail:disabled{opacity:.55}
-.privacy,.err{margin:12px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
-.err{color:#6e2c28}
+.privacy,.err{margin:14px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
+.err{color:#e7cfc4}
 .err:empty{display:none}
 .holder{
   margin:0;
@@ -252,16 +299,17 @@ input[type=email],input[type=tel]{
   font-size:34px;
   line-height:1.05;
   font-weight:500;
+  color:var(--cream);
   font-variant-numeric:lining-nums tabular-nums;
   font-feature-settings:"lnum" 1;
 }
-.quiet{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--muted)}
+.quiet{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
 #claim-done[hidden],#claim-offer[hidden],form[hidden]{display:none}
 </style>
 </head>
 <body>
 <div class="glow" aria-hidden="true">
-  <img src="/assets/img/bookmark/app-screen.jpg" width="1500" height="3252" alt="">
+  <img src="/assets/img/bookmark/app-matthew-7-plain.jpg" width="1500" height="3252" alt="">
 </div>
 <div class="opening" id="opening" role="button" tabindex="0" aria-label="Show the NARR0W app">
   <img id="paper" src="/assets/img/bookmark/cream-front-3x.png" width="1890" height="5490" alt="Cream NARR0W bookmark. Matthew 7:14, King James Version.">
@@ -273,7 +321,8 @@ input[type=email],input[type=tel]{
   <section class="hero">
     <div class="phone">
       <div class="screen">
-        <img id="app-screen" src="/assets/img/bookmark/app-screen.jpg" width="1500" height="3252" alt="NARR0W reading Matthew 7:13">
+        <img class="plain" id="app-screen" src="/assets/img/bookmark/app-matthew-7-plain.jpg" width="1500" height="3252" alt="NARR0W reading Matthew 7">
+        <img class="focus" id="app-focus" src="/assets/img/bookmark/app-matthew-7-14-focus.jpg" width="1500" height="3252" alt="NARR0W Matthew 7:14">
         <video id="app-video" muted playsinline loop hidden></video>
       </div>
     </div>
@@ -313,19 +362,27 @@ input[type=email],input[type=tel]{
 </main>
 <script>
 (function(){
-  /* Swap the reading screen here. Leave APP_SCREEN_MP4 empty to use the still. */
-  var APP_SCREEN="/assets/img/bookmark/app-screen.jpg";
+  /* Swap the reading screens here. Leave APP_SCREEN_MP4 empty to use the stills. */
+  var APP_SCREEN_PLAIN="/assets/img/bookmark/app-matthew-7-plain.jpg";
+  var APP_SCREEN_FOCUS="/assets/img/bookmark/app-matthew-7-14-focus.jpg";
   var APP_SCREEN_MP4="";
 
   var screenImg=document.getElementById("app-screen");
+  var focusImg=document.getElementById("app-focus");
   var screenVid=document.getElementById("app-video");
-  if(screenImg) screenImg.src=APP_SCREEN;
+  var phone=document.querySelector(".phone");
+  if(screenImg) screenImg.src=APP_SCREEN_PLAIN;
+  if(focusImg) focusImg.src=APP_SCREEN_FOCUS;
   if(APP_SCREEN_MP4&&screenVid){
     screenVid.src=APP_SCREEN_MP4;
     screenVid.hidden=false;
     if(screenImg) screenImg.hidden=true;
+    if(focusImg) focusImg.hidden=true;
     var play=screenVid.play();
     if(play&&play.catch) play.catch(function(){});
+  }
+  function showFocus(){
+    if(phone&&phone.className.indexOf("lit")===-1) phone.className+=" lit";
   }
 
   var NOLOG=/(?:^|[?&])nolog=1(?:&|$)/.test(location.search);
@@ -367,6 +424,7 @@ input[type=email],input[type=tel]{
     if(fly) fly.hidden=true;
     document.documentElement.className=document.documentElement.className.replace(/\bhold\b/g,"");
     markVisit();
+    showFocus();
   }
   function verseRectFromPaper(){
     var r=paper.getBoundingClientRect();
@@ -381,10 +439,10 @@ input[type=email],input[type=tel]{
   function verseRectInPhone(){
     var screen=document.querySelector(".screen").getBoundingClientRect();
     return {
-      x:screen.left+screen.width*(101/1500),
-      y:screen.top+screen.height*(1010/3252),
-      w:screen.width*(1297/1500),
-      h:screen.height*(361/3252)
+      x:screen.left+screen.width*(100/1500),
+      y:screen.top+screen.height*(1020/3252),
+      w:screen.width*(1290/1500),
+      h:screen.height*(350/3252)
     };
   }
   function playIntro(){
@@ -411,8 +469,12 @@ input[type=email],input[type=tel]{
     requestAnimationFrame(function(){
       fly.style.transform="translate("+dx+"px,"+dy+"px) scale("+scale+")";
     });
-    setTimeout(function(){ fly.className="verse-fly land"; }, 1180);
-    setTimeout(hideOpening, 1850);
+    setTimeout(function(){
+      fly.style.opacity="0";
+      fly.className="verse-fly land";
+    }, 1800);
+    setTimeout(showFocus, 1980);
+    setTimeout(hideOpening, 2700);
   }
   if(!opening||reduce||seen){
     hideOpening();
